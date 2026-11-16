@@ -137,8 +137,11 @@ uv run poe coverage   # the tests, and which lines and branches in src/ they run
 uv run poe metrics    # complexity and maintainability of each function and file in src/
 ```
 
-Look at the output. Which file in `src/` has no coverage at all, and why is that acceptable? Which function is the most
-complex? You learn what the numbers mean later in the course; for now, just see that they are there.
+Look at the output for the package `dice`, the one you ran. Which of its files has no coverage at all, and why is
+that acceptable? Which of its functions is the most complex? The other packages in `src/` belong to later exercises:
+some have no tests yet, and a few functions are marked `FAILED` by complexipy, on purpose. That is code you will
+improve, not an error in your setup. You learn what the numbers mean later in the course; for now, just see that they
+are there.
 
 When the checks find something, `uv run poe fix` lets ruff fix and format what it can.
 
@@ -191,7 +194,8 @@ the new material too.
 
 ## Check and commit
 
-Put your name in `README.md` and commit it together with your test:
+Put your name in `README.md`, as a line `Name: ...` under the first heading, and commit it together with your
+test:
 
 ```bash
 git add README.md tests/dice/test_dice.py
