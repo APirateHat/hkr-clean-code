@@ -84,7 +84,9 @@ measure > metrics/07-after.txt 2>&1
 
 Open `metrics/07-after.txt` and find each number in it. `2>&1` sends the error output to the file too, so that
 nothing is lost. `src/pizzeria/__main__.py` has no tests, before or after, so look at the line for `receipt.py`
-(and any new files of yours) in the coverage table.
+(and any new files of yours) in the coverage table. Two numbers are easy to miss: the number of functions is in
+radon's line *N blocks (classes, functions, methods) analyzed*, and the number of tests in pytest's *collected N
+items*.
 
 ## 2. Measure the code as it was
 
@@ -155,8 +157,9 @@ There is no right answer to each one: the point is to look at a number, and ask 
 Three experiments. Do each on your code as it is now, and undo it afterwards with `git restore`.
 
 **Rename back.** In `src/pizzeria/receipt.py`, rename one of your good names back to a one-letter name, everywhere it
-is used: `total` to `t`, for example. Run `measure`, without saving it. Did any number change? The rename you did
-first in 07, and perhaps the one that helped a reader most, is invisible to every tool here.
+is used: `total` to `t`, for example. Use the editor's rename (F2 in VS Code), which changes every use and nothing
+else. Run `measure`, without saving it. Did any number change? The rename you did first in 07, and perhaps the one
+that helped a reader most, is invisible to every tool here.
 
 **Tests that test nothing.** Remove the word `assert` from every test, so that each test computes its result and
 throws it away:
