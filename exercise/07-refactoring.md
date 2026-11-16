@@ -146,7 +146,8 @@ Look at the three comments in the code:
 ## 6. Name the numbers
 
 **Replace Magic Literal** (in the first edition of Fowler's book: *Replace Magic Number with Symbolic Constant*).
-Give each number with a meaning a name, as a constant at the top of the module, and use the name in the code:
+Give each number with a meaning a name, as a constant at the top of the module, after the imports and before the
+functions, and use the name in the code:
 
 ```python
 DELIVERY_FEE = 49
@@ -178,8 +179,8 @@ def line(text, amount):
     return text.ljust(28) + f"{amount:8.2f}"
 ```
 
-Replace one call site first, run the tests, then the others. The two widths, `28` and `8`, now live in one place,
-which is the point: a wider receipt is one change, not seven.
+Replace one call site first, run the tests, then the others; one commit for the whole step is enough. The two
+widths, `28` and `8`, now live in one place, which is the point: a wider receipt is one change, not seven.
 
 ## 8. Replace the conditional with a lookup
 
@@ -195,7 +196,8 @@ MENU = {
 Replace the chain with a lookup in `MENU`, and do the same for the sizes. The tests protect you, but only as far as
 they reach. What did the old code do with the size `"medium"`, or `"Small"`? What does your new code do? None of the
 tests tries it, so they cannot tell you: you have to read the old code and make sure the new does the same. That is
-the limit of a safety net; when you find such a gap, add a test for it before you refactor. (`dict.get` takes a
+the limit of a safety net; when you find such a gap, add a test for it in `tests/pizzeria/test_receipt.py`, and
+commit it, before you refactor. (`dict.get` takes a
 default, which may help.)
 
 An unknown pizza must still give `ValueError` with the same message, not a `KeyError`: there is a test for that.
