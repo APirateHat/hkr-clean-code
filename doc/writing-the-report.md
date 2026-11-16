@@ -2,7 +2,7 @@
 
 The report in Assignment 3 is a short *technical report*: it tells a reader what you did to a piece of code, what
 you measured, and what you make of it. This article explains what each part should contain and how to write it in
-Markdown, with tables, code, images and diagrams. The task itself and the grading criteria are in Canvas.
+Markdown. The task itself and the grading criteria are in Canvas.
 
 ## Get started
 
@@ -123,134 +123,12 @@ conclusions. Record your screen and your voice, with your face if you like (OBS 
 screen recording built into Windows and macOS). Show code and numbers rather than slides full of text, and keep to
 the time. Upload it where the teacher can watch it through the link, for example YouTube as *unlisted*.
 
-## Markdown: what you need
+## Markdown
 
-The report is a Markdown file, which GitLab and GitHub show as a formatted page. In VS Code, Ctrl+Shift+V
-(Cmd+Shift+V on macOS) opens a preview beside the file. Check the result on your remote as well, since that is
-where the teacher reads it.
-
-### Text
-
-```markdown
-## A heading (two # for the report's headings, three for a sub-heading)
-
-A paragraph is lines of text with an empty line before and after. *Italics* for terms, **bold** sparingly,
-`code` for names from the code such as `Hand.total()`.
-
-- A bullet list
-- with two items
-
-1. A numbered list
-2. with two items
-
-A [link to a page](https://docs.pytest.org/) and a [link to a file in the repo](src/dice/dice.py).
-```
-
-### Code
-
-Code goes in a *fenced block* with the language after the opening fence, which gives it colours:
-
-````markdown
-```python
-def total(self) -> int:
-    return sum(die.value or 0 for die in self.dice)
-```
-````
-
-Show the part that matters, not whole files; link to the file for the rest.
-
-### Tables
-
-```markdown
-| Function             | Cyclomatic before | Cyclomatic after |
-|----------------------|------------------:|-----------------:|
-| `play_round`         |                14 |                4 |
-| `score`              |                11 |                3 |
-```
-
-which shows as:
-
-| Function             | Cyclomatic before | Cyclomatic after |
-|----------------------|------------------:|-----------------:|
-| `play_round`         |                14 |                4 |
-| `score`              |                11 |                3 |
-
-The colon in `--:` aligns a column to the right, which suits numbers. The columns need not line up in the file,
-but it makes the table easier to edit.
-
-### Images
-
-Save the image in `img/` and refer to it with a path relative to `report.md`:
-
-```markdown
-![Coverage before the refactoring: the game loop is never run by a test](img/coverage-before.png)
-```
-
-The text in the brackets is shown if the image cannot be, and is read aloud by screen readers: describe what the
-image shows. Screenshots of a coverage report (`htmlcov/index.html`) or of the game are good images. Keep them
-small, cropped to what matters, and prefer a table to a screenshot of numbers: a table can be read, searched and
-copied.
-
-### Diagrams with Mermaid
-
-GitLab, GitHub and VS Code (with the extension *Markdown Preview Mermaid Support*) draw diagrams from text written
-in a `mermaid` block. A diagram in text is easy to change and its history is in Git, like the code. A flowchart of
-how you worked:
-
-````markdown
-```mermaid
-flowchart LR
-  A[Read the code] --> B[Characterisation tests]
-  B --> C[Refactor in small steps]
-  C --> D{Tests green?}
-  D -- yes --> E[Commit, measure]
-  D -- no --> C
-  E --> C
-```
-````
-
-```mermaid
-flowchart LR
-  A[Read the code] --> B[Characterisation tests]
-  B --> C[Refactor in small steps]
-  C --> D{Tests green?}
-  D -- yes --> E[Commit, measure]
-  D -- no --> C
-  E --> C
-```
-
-A class diagram shows the structure of the code, for example after the refactoring:
-
-````markdown
-```mermaid
-classDiagram
-  Game --> Hand
-  Game --> ScoreCard
-  Hand --> Die
-  class Hand {
-    +roll()
-    +total() int
-  }
-```
-````
-
-```mermaid
-classDiagram
-  Game --> Hand
-  Game --> ScoreCard
-  Hand --> Die
-  class Hand {
-    +roll()
-    +total() int
-  }
-```
-
-A before-and-after pair of class diagrams often says more about a refactoring than a page of text.
-
-### Comments
-
-Text between `<!--` and `-->` is not shown. The template uses comments for its instructions; delete them as you
-replace them with your own text.
+The report is a Markdown file, which GitLab and GitHub show as a formatted page. Everything you need for it, from
+headings and code to tables, images and Mermaid diagrams, is in [Markdown: what you need](markdown.md), and you
+practise it in [03 Markdown](../exercise/03-markdown.md). Check the report on your remote as well as in the editor,
+since that is where the teacher reads it.
 
 ## Before you hand in
 
@@ -263,9 +141,5 @@ replace them with your own text.
 
 ## Read more
 
-- The Markdown guide, basic syntax: https://www.markdownguide.org/basic-syntax/
-- GitLab Flavored Markdown: https://docs.gitlab.com/user/markdown/
-- GitHub, writing on GitHub: https://docs.github.com/en/get-started/writing-on-github
-- Mermaid, the diagram types: https://mermaid.js.org/intro/
-- Mermaid Live Editor, to try a diagram: https://mermaid.live/
+- [Markdown: what you need](markdown.md), with links to the Markdown and Mermaid documentation.
 - OBS Studio, screen recording: https://obsproject.com/

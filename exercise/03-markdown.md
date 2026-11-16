@@ -1,0 +1,151 @@
+# 03 Markdown: document the dice
+
+You write a short Markdown document about the `dice` example in your repo: what the code does, a piece of it, its
+measurements in a table, a screenshot of its test coverage, and two diagrams. It has two purposes. You learn the
+Markdown you need for READMEs and for the report in Assignment 3, and you get to know the example code, the tests
+and the tools a little better on the way. It takes about 30–45 minutes.
+
+## Background
+
+Markdown is how developers write documentation: plain text with a few marks, shown as a formatted page on GitLab and
+GitHub. [Markdown: what you need](../doc/markdown.md) has the syntax for everything in this exercise; keep it open
+beside the file you write.
+
+## Before you start
+
+You have done [02 Get ready](02-get-ready.md): your repo has both remotes and `uv run poe check` passes. Pull the
+latest material first:
+
+```bash
+git pull --no-edit upstream main
+```
+
+In VS Code, install the extension *Markdown Preview Mermaid Support*, so the preview draws diagrams too.
+
+## 1. A file with a structure
+
+Create `markdown-practice.md` in the root of your repo, outside `doc/` and `exercise/`. Give it a title and these
+headings, each with a sentence or two for now:
+
+```markdown
+# The dice example
+
+## What it does
+
+## The code
+
+## Measurements
+
+## Test coverage
+
+## Diagrams
+```
+
+Open the preview beside the file (Ctrl+K V, or Cmd+K V on macOS) and keep it open while you write.
+
+## 2. What it does
+
+Read `src/dice/dice.py` and `src/dice/__main__.py`, and run the program a few times:
+
+```bash
+uv run python -m dice
+```
+
+Under *What it does*, describe the example in your own words: a paragraph, then a bullet list with one item per
+class and what it is responsible for. Write the class and method names as `code`. Link to the two files with
+relative links: from a file in the root, the path to the code is `src/dice/dice.py`. Check in the preview that the
+links open the files.
+
+## 3. The code
+
+Under *The code*, show one method you find interesting in a fenced `python` block, and write a few lines on what it
+does and why. A good candidate: how `Die` gets its random generator, and why the tests need that. Look at
+`tests/dice/test_dice.py` to find out how `FixedRandom` is used.
+
+## 4. Measurements in a table
+
+Measure the code:
+
+```bash
+uv run poe metrics
+```
+
+Under *Measurements*, make a table with one row per method in `dice.py` and three columns: the method, its
+cyclomatic complexity (the number in parentheses from `radon cc`) and its cognitive complexity (the number from
+`complexipy`). Right-align the number columns. Below the table, say in a sentence which command you ran, so that
+someone else can repeat it, and what the numbers tell you about the code. You will make the same kind of table, with
+before and after, in Assignment 3.
+
+## 5. A screenshot of the coverage
+
+Make an HTML coverage report:
+
+```bash
+uv run pytest --cov --cov-report=html
+```
+
+Open `htmlcov/index.html` in your browser, click `dice.py` and take a screenshot of the part that shows the lines
+and their colours. Crop it, save it as `img/coverage.png` in your repo, and show it under *Test coverage* with an
+alt text that says what it shows. Write a sentence on what the report tells you: is there a line no test runs?
+
+## 6. Two diagrams
+
+Under *Diagrams*, draw two Mermaid diagrams of the example:
+
+- **A class diagram** of `Die` and `Hand`: their attributes and methods, and how they relate. A `Hand` is made of
+  `Die` objects.
+- **A flowchart** of what `uv run python -m dice` does, from `main()` to the line it prints.
+
+Check both in the preview. If a diagram does not show, paste it into the [Mermaid Live Editor](https://mermaid.live/)
+to see the error.
+
+<details>
+<summary>One way to draw the class diagram, to compare with yours</summary>
+
+```mermaid
+classDiagram
+  Hand *-- Die
+  class Die {
+    +int sides
+    +int value
+    +roll() int
+  }
+  class Hand {
+    +list dice
+    +roll() list
+    +total() int
+  }
+```
+
+</details>
+
+## Check and commit
+
+`uv run poe check` checks the Python in your Markdown files too, so a code block that is not formatted the way ruff
+wants makes it fail. `uv run poe fix` formats it.
+
+```bash
+uv run poe check
+git add markdown-practice.md img/coverage.png
+git commit -m "Markdown: document the dice example"
+git push
+```
+
+Then open `markdown-practice.md` on your remote in the browser, and check that the table, the image and the
+diagrams show there too. `htmlcov/` is ignored by Git, so only your screenshot is committed.
+
+### Verify
+
+- [ ] `markdown-practice.md` has the headings, a list, inline `code`, links that work, a `python` block, a table, an
+  image and two diagrams.
+- [ ] Everything shows correctly both in the VS Code preview and on your remote.
+- [ ] You can explain what `rng` is for in `Die`, and how the tests use it.
+- [ ] You know which method of `dice.py` is the most complex, by both measures, and why.
+- [ ] `uv run poe check` passes, and your commit is pushed.
+
+## Read more
+
+- [Markdown: what you need](../doc/markdown.md)
+- [Tools: the commands you need](../doc/tools.md), coverage and the metrics
+- The Markdown guide, basic syntax: https://www.markdownguide.org/basic-syntax/
+- Mermaid, class diagrams: https://mermaid.js.org/syntax/classDiagram.html

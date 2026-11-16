@@ -1,0 +1,185 @@
+# Markdown: what you need
+
+Markdown is plain text with a few marks for headings, lists, code and links. It is how developers write
+documentation: `README.md` in every repo, the exercises and articles in this course, and your report in
+Assignment 3. GitLab and GitHub show a Markdown file as a formatted page, and in the file itself it is still
+readable text that Git can compare line by line.
+
+This article is a reference; [03 Markdown](../exercise/03-markdown.md) is the exercise where you try it.
+
+## See the result
+
+- **VS Code:** Ctrl+Shift+V (Cmd+Shift+V on macOS) opens a preview, Ctrl+K V a preview beside the file that
+  updates as you type. Diagrams need the extension *Markdown Preview Mermaid Support*.
+- **GitLab and GitHub:** open the file in the browser after a push. This is where others read it, so check there
+  too: the two services differ a little from each other and from the editor.
+
+## Text
+
+```markdown
+# The title, once at the top
+
+## A heading
+
+### A sub-heading
+
+A paragraph is lines of text with an empty line before and after. A single line break inside a paragraph is
+ignored, so you can break long lines wherever you like.
+
+*Italics* for terms, **bold** sparingly, `code` for names from the code such as `Hand.total()`.
+
+- A bullet list
+- with two items
+  - and an indented one
+
+1. A numbered list
+2. with two items
+
+> A quote.
+```
+
+## Links
+
+```markdown
+A [link to a page](https://docs.pytest.org/) and a [link to a file in the repo](src/dice/dice.py).
+```
+
+A link to a file in the repo is written relative to the file you write in, so it works both on your computer and
+on your remote. From `doc/` to the code you go up one level first: `../src/dice/dice.py`.
+
+## Code
+
+Code goes in a *fenced block*, three backticks before and after, with the language after the opening fence. That
+gives it colours:
+
+````markdown
+```python
+def total(self) -> int:
+    return sum(die.value or 0 for die in self.dice)
+```
+````
+
+Use `bash` for commands, `text` for output, `toml` for `pyproject.toml`. Show the part that matters, not whole
+files, and link to the file for the rest.
+
+## Tables
+
+```markdown
+| Function             | Cyclomatic before | Cyclomatic after |
+|----------------------|------------------:|-----------------:|
+| `play_round`         |                14 |                4 |
+| `score`              |                11 |                3 |
+```
+
+which shows as:
+
+| Function             | Cyclomatic before | Cyclomatic after |
+|----------------------|------------------:|-----------------:|
+| `play_round`         |                14 |                4 |
+| `score`              |                11 |                3 |
+
+The second row separates the header from the rows. A colon in `--:` aligns a column to the right, which suits
+numbers. The columns need not line up in the file, but it makes the table easier to edit.
+
+## Images
+
+Save the image in a directory `img/` and refer to it with a path relative to the Markdown file:
+
+```markdown
+![Coverage report for the dice package: every line is run by a test](img/coverage.png)
+```
+
+The text in the brackets is shown if the image cannot be, and is read aloud by screen readers: describe what the
+image shows. Keep images small and cropped to what matters. Prefer a table to a screenshot of numbers: a table can
+be read, searched and copied.
+
+## Diagrams with Mermaid
+
+GitLab, GitHub and VS Code (with the extension) draw diagrams from text in a `mermaid` block. A diagram in text is
+easy to change and its history is in Git, like the code. Try a diagram in the
+[Mermaid Live Editor](https://mermaid.live/) when it does not come out as you meant.
+
+### Flowchart
+
+A flowchart shows steps and decisions. `LR` draws it from left to right, `TD` from top to bottom:
+
+````markdown
+```mermaid
+flowchart LR
+  A[Read the code] --> B[Characterisation tests]
+  B --> C[Refactor in small steps]
+  C --> D{Tests green?}
+  D -- yes --> E[Commit, measure]
+  D -- no --> C
+  E --> C
+```
+````
+
+```mermaid
+flowchart LR
+  A[Read the code] --> B[Characterisation tests]
+  B --> C[Refactor in small steps]
+  C --> D{Tests green?}
+  D -- yes --> E[Commit, measure]
+  D -- no --> C
+  E --> C
+```
+
+`[text]` is a box, `{text}` a decision, `-->` an arrow and `-- text -->` an arrow with a label.
+
+### Class diagram
+
+A class diagram shows the classes, what they hold and do, and how they relate:
+
+````markdown
+```mermaid
+classDiagram
+  Game *-- ScoreCard
+  Game --> Player
+  class Game {
+    +int round
+    +play_round()
+    +winner() Player
+  }
+```
+````
+
+```mermaid
+classDiagram
+  Game *-- ScoreCard
+  Game --> Player
+  class Game {
+    +int round
+    +play_round()
+    +winner() Player
+  }
+```
+
+`-->` means "uses", `*--` "is made of" (the part lives and dies with the whole). In a class, `+int round` is an
+attribute and `+play_round()` a method; a type after the parentheses is what it returns. A before-and-after pair of
+class diagrams often says more about a refactoring than a page of text.
+
+## Comments and collapsed sections
+
+Text between `<!--` and `-->` is not shown: the report template uses comments for its instructions.
+
+A `<details>` block shows only its summary until the reader clicks it, useful for long output:
+
+```markdown
+<details>
+<summary>The full output of uv run poe metrics</summary>
+
+The text inside, with an empty line before and after.
+
+</details>
+```
+
+## Read more
+
+- The Markdown guide, basic syntax: https://www.markdownguide.org/basic-syntax/
+- GitLab Flavored Markdown: https://docs.gitlab.com/user/markdown/
+- GitHub, writing on GitHub: https://docs.github.com/en/get-started/writing-on-github
+- VS Code, Markdown: https://code.visualstudio.com/docs/languages/markdown
+- Mermaid, flowcharts: https://mermaid.js.org/syntax/flowchart.html
+- Mermaid, class diagrams: https://mermaid.js.org/syntax/classDiagram.html
+- Mermaid Live Editor: https://mermaid.live/
