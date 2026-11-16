@@ -62,7 +62,7 @@ git remote -v
 
 4. Reload your repo in the browser: the template's files are now in it.
 
-## 3. Install and run the checks
+## 3. Install
 
 You are in the root of your repo. Let uv install Python and the tools the project uses:
 
@@ -73,6 +73,8 @@ uv sync
 This reads `pyproject.toml`, installs the Python version in `.python-version` if needed, creates the virtual
 environment `.venv/` and installs the packages in it, at the exact versions in `uv.lock`. The `.venv/` directory is not
 committed (see `.gitignore`); anyone who clones the repo runs `uv sync` instead.
+
+## 4. Run the program and find its files
 
 Start with what the code does: run the example program a few times.
 
@@ -85,8 +87,28 @@ You rolled: 6 5 4 4 4 = 23
 ```
 
 It rolls a hand of five dice and prints them and their sum, and the result is different each time. Keep that in
-mind: how do you write a test for code whose result you cannot know in advance? The
-tests in this repo show one way, and you write one of your own in step 5.
+mind: how do you write a test for code whose result you cannot know in advance? The tests in this repo show one way,
+and you write one of your own in step 6.
+
+Open the repo in your editor (`code .`) and accept the suggested extensions, Python and Ruff. Then find these:
+
+- `src/dice/dice.py`: the example, two small classes `Die` and `Hand`. Note how the random generator is given to
+  them from outside (`rng`): that is what makes random code testable.
+- `src/dice/__main__.py`: the tiny program you just ran. Find the line that creates the `Hand`, and the line
+  that prints.
+- `tests/dice/test_dice.py`: the tests. `FixedRandom` is a stand-in for the random generator that returns the values
+  the test asks for.
+- `doc/report-template.md`: the template for your report in Assignment 3. You copy it to `report.md` when you start
+  on the report; [Writing the report](../doc/writing-the-report.md) explains how.
+- `exercise/` and `doc/`: the exercises and articles. New ones arrive during the course.
+- `CLAUDE.md` and `AGENTS.md`: context for an AI assistant (Claude Code, Codex, Copilot and others), so it helps you
+  learn instead of writing your code. Read `CLAUDE.md` once; it is yours to change.
+
+Read `dice.py` and the test file through: they are short. Each new exercise follows the same pattern, a package in
+`src/` and its tests in a directory in `tests/`, like `dice`. Every package in `src/` is installed in the virtual
+environment, so the tests and `python -m` find it.
+
+## 5. Run the tests and the quality tools
 
 Open `pyproject.toml` and look around:
 
@@ -126,25 +148,7 @@ The commands you need day to day are collected in [Tools](../doc/tools.md). Why 
 the code is organised as it is, is explained in
 [A Python project in 2026](../doc/python-project.md). Read it once you have the repo running.
 
-## 4. Look around
-
-Open the repo in your editor (`code .`) and accept the suggested extensions, Python and Ruff. Then find these:
-
-- `src/dice/dice.py`: the example, two small classes `Die` and `Hand`. Note how the random generator is given to
-  them from outside (`rng`): that is what makes random code testable.
-- `src/dice/__main__.py`: the tiny program you ran, which uses them.
-- `tests/dice/test_dice.py`: the tests. `FixedRandom` is a stand-in for the random generator that returns the values
-  the test asks for.
-- `doc/report-template.md`: the template for your report in Assignment 3. You copy it to `report.md` when you start
-  on the report; [Writing the report](../doc/writing-the-report.md) explains how.
-- `exercise/` and `doc/`: the exercises and articles. New ones arrive during the course.
-- `CLAUDE.md` and `AGENTS.md`: context for an AI assistant (Claude Code, Codex, Copilot and others), so it helps you
-  learn instead of writing your code. Read `CLAUDE.md` once; it is yours to change.
-
-Each new exercise gets its own package in `src/` and its own directory in `tests/`, like `dice`. Every package in
-`src/` is installed in the virtual environment, so the tests and `python -m` find it.
-
-## 5. Write a test of your own
+## 6. Write a test of your own
 
 You saw five dice each time you ran the program. A `Hand` has five dice by default, but no test says so. Add
 one to `tests/dice/test_dice.py`:
@@ -164,7 +168,7 @@ Then run the full check before you commit:
 uv run poe check
 ```
 
-## 6. Pull new material from the template
+## 7. Pull new material from the template
 
 The teacher adds exercises and articles during the course. They arrive in `doc/` and `exercise/`, so leave those
 alone:
