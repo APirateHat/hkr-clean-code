@@ -18,3 +18,4 @@ the template during the course: pull them with `git pull upstream main`.
 ## Refactoring and measuring
 
 - [07 Refactoring in small steps: the pizzeria receipt](07-refactoring.md)
+- [08 Measure the code: the receipt before and after](08-measure.md)
