@@ -63,8 +63,9 @@ Be careful with:
 - Everything is in English: code, comments, docs, commit messages.
 - Python 3.13, managed with uv. Run everything through uv: `uv sync` once, then `uv run poe <task>`
   (`uv run poe` lists them) or `uv run python -m <package>`. Do not use `pip install` or activate the venv by hand.
-- One package per exercise in `src/` (src layout), its tests in `tests/<package>/`. Tests use pytest; random code
-  takes its random generator as a parameter so that tests can control it.
+- The code is in packages in `src/` (src layout), one or more exercises per package, its tests in
+  `tests/<package>/`. Tests use pytest; random code takes its random generator as a parameter so that tests can
+  control it.
 - `uv run poe check` (ruff lint, ruff format check, pytest) should pass before each commit. The settings of every tool
   are in `pyproject.toml`.
 - Small commits with messages that say what changed and why; in TDD, the history shows red, green, refactor.

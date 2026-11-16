@@ -10,7 +10,7 @@ week plan and the deadlines are in Canvas.
 |---|---|
 | [`exercise/`](exercise/README.md) | The exercises, updated from the template |
 | [`doc/`](doc/README.md) | Articles and reading instructions, updated from the template |
-| `src/` | The code, one package per exercise (`src/dice/` is the first example) |
+| `src/` | The code, a package per topic that one or more exercises work on (`src/dice/` is the first example) |
 | `tests/` | The tests, one directory per package (`tests/dice/`) |
 | `report.md` | My report for Assignment 3, copied from [`doc/report-template.md`](doc/report-template.md) when I start on it |
 | `pyproject.toml` | The project: Python version, tools and their settings, the tasks for `uv run poe` |

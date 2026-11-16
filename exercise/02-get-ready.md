@@ -102,9 +102,9 @@ Open the repo in your editor (`code .`) and accept the suggested extensions, Pyt
 - `CLAUDE.md` and `AGENTS.md`: context for an AI assistant (Claude Code, Codex, Copilot and others), so it helps you
   learn instead of writing your code. Read `CLAUDE.md` once; it is yours to change.
 
-Read `dice.py` and the test file through: they are short. Each new exercise follows the same pattern, a package in
-`src/` and its tests in a directory in `tests/`, like `dice`. Every package in `src/` is installed in the virtual
-environment, so the tests and `python -m` find it.
+Read `dice.py` and the test file through: they are short. The later exercises follow the same pattern: the code in a
+package in `src/`, its tests in a directory in `tests/`, like `dice`. Several exercises in a row may work on the same
+package. Every package in `src/` is installed in the virtual environment, so the tests and `python -m` find it.
 
 ## 5. Run the tests and the quality tools
 
