@@ -1,0 +1,244 @@
+# 04 Unit tests and coverage: test the game of Pig
+
+You get the rules of a small dice game, Pig, as code without any tests. You play it by hand to learn the rules, then
+write the unit tests for it with pytest: one rule per test, the start of a game, the errors, and the edge cases. You
+use the coverage report to find what no test runs yet, and then find out why full coverage does not mean that the
+code is right. It takes about 1.5–2 hours. The exercises after this one build on the same game.
+
+## Background
+
+A *unit test* checks a small part of the code, a function or a class, on its own and fast. Each test sets up a
+situation, does one thing, and checks the result:
+
+```python
+def test_hold_adds_the_turn_total_to_the_score():
+    game = PigGame(["Ada", "Bo"])  # arrange: the situation
+    game.turn_total = 7
+
+    game.hold()  # act: the one thing the test is about
+
+    assert game.scores["Ada"] == 7  # assert: what should be true now
+```
+
+This is *arrange, act, assert*. An empty line between the three parts makes a test easy to read. The name of the
+test says what should happen, as a sentence, so that a failing test tells you which rule is broken before you read
+its code.
+
+*Coverage* measures which lines, and which branches of each `if`, the tests run. It finds the code no test has
+touched. It cannot tell you whether the tests check the right things.
+
+## Before you start
+
+You have done [02 Get ready](02-get-ready.md), and your work is committed. Pull the new material, which includes
+the code of this exercise:
+
+```bash
+git pull --no-edit upstream main
+uv sync
+```
+
+## 1. Play the game by hand
+
+The game is in `src/pig/game.py`. Read the docstring of `PigGame`: it has the rules. Then play a few turns in the
+Python interpreter, which runs each line you type:
+
+```bash
+uv run python
+```
+
+```python
+>>> from pig.game import PigGame
+>>> game = PigGame(["Ada", "Bo"], goal=20)
+>>> game.player
+'Ada'
+>>> game.roll()
+4
+>>> game.turn_total
+4
+>>> game.hold()
+>>> game.scores
+{'Ada': 4, 'Bo': 0}
+>>> game.player
+'Bo'
+```
+
+Your rolls are different, since the die is random. Go on until someone wins, and try what happens when you roll a 1,
+when you roll or hold after the game is over, and when you create a game with one player. Quit with `exit()`.
+
+<details>
+<summary>Nothing happens in Git Bash when you start <code>uv run python</code></summary>
+
+Some versions of Git Bash cannot run an interactive program directly. Start it through `winpty`, which comes with
+Git Bash: `winpty uv run python`. Or use the terminal in VS Code.
+
+</details>
+
+## 2. Make a test list
+
+Read `game.py` through, and write down what to test, one line per behaviour, before you write any test. Start
+from the rules in the docstring, then add what the code does beyond them, for example:
+
+- A new game: who starts, the scores, the goal.
+- A roll from 2 to 6 adds to the turn total; a 1 loses it and ends the turn.
+- Holding adds the turn total to the score and ends the turn; the turn goes round to the first player again.
+- Reaching the goal wins, and then nothing more can be done.
+- The games that cannot be created.
+
+Keep the list in a comment at the top of the test file, or in a note of your own, and tick off each line as you go.
+
+## 3. The first tests, and a fixture
+
+Create the directory `tests/pig/` and the file `tests/pig/test_game.py`. Start with the tests of a new game:
+
+```python
+"""Tests for pig.game."""
+
+import pytest
+
+from pig.game import PigGame
+
+
+@pytest.fixture
+def game():
+    """A two-player game with a low goal, so that a few rolls can win it."""
+    return PigGame(["Ada", "Bo"], goal=20)
+
+
+def test_the_first_player_starts(game):
+    assert game.player == "Ada"
+```
+
+A *fixture* is a function that sets up what the tests need. pytest calls it for each test that has a parameter with
+its name, so every test gets a new game of its own. Add a test that the scores start at zero, one that a new game is
+not over, and one that the goal is 100 when none is given. Run them:
+
+```bash
+uv run pytest tests/pig -v
+```
+
+`-v` lists each test by name. Run only the tests whose names contain a word with `-k`, for example `-k goal`.
+
+## 4. Control the die
+
+A test of `roll()` needs to know what the die shows. As in the `dice` example, the game takes the die from outside,
+so a test can give it a stand-in that rolls what the test asks for. Add this class to your test file:
+
+```python
+class FakeDie:
+    """A stand-in for dice.Die whose rolls are given in advance."""
+
+    def __init__(self, *values: int) -> None:
+        self.values = list(values)
+
+    def roll(self) -> int:
+        return self.values.pop(0)
+```
+
+The game only calls `roll()` on its die, so anything with that method will do. Give it to the game in the test,
+`game.die = FakeDie(5, 1)`, or when the game is created, `PigGame(["Ada", "Bo"], die=FakeDie(5, 1))`.
+
+Now write the tests of the rules on your list: a roll that adds, rolls that add up during a turn, a 1 that loses the
+turn total and passes the turn, a hold that adds to the score, a hold without any roll. Use arrange, act, assert,
+and one behaviour per test.
+
+## 5. Many cases with `parametrize`
+
+A roll of 2, 3, 4, 5 or 6 should all behave the same. Rather than five copies of one test, give pytest the values:
+
+```python
+@pytest.mark.parametrize("value", [2, 3, 4, 5, 6])
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
+    game.die = FakeDie(value)
+
+    game.roll()
+
+    assert game.turn_total == value
+```
+
+pytest runs it once per value, and `-v` shows each as its own test. Use `parametrize` once more yourself: that the
+turn goes round to the first player again, with 2, 3 and 4 players.
+
+## 6. The errors
+
+Some games cannot be created, and nothing can be done once the game is over. The code raises an exception, and a
+test checks that it does with `pytest.raises`:
+
+```python
+def test_pig_needs_at_least_two_players():
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame(["Ada"])
+```
+
+The test passes only if the code inside the `with` raises a `ValueError` whose message matches. Test every
+`raise` in `game.py`, and the cases next to each limit: is zero players handled the same as one?
+
+## 7. Find what no test runs
+
+Make the coverage report in HTML, as in [03 Markdown](03-markdown.md):
+
+```bash
+uv run pytest --cov --cov-report=html
+```
+
+Open `htmlcov/index.html` and click `game.py`. Green lines are run by a test, red lines are not, and a yellow line
+is an `if` where the tests only took one of the two ways. `uv run poe coverage` shows the same in the terminal: the
+`Missing` column has the lines no test ran, and an arrow such as `55->56` a jump from one line to another that no
+test made.
+
+Write the tests that are missing until `src/pig/game.py` has 100 % coverage, lines and branches.
+
+## 8. Full coverage, and still a bug
+
+You have 100 % coverage. Every line has run, and every `if` has gone both ways. Is the code right?
+
+Look at your list again, and at the edges of each rule. The docstring says that the first player whose score
+*reaches* the goal wins. Do your tests say what happens when a hold gives a score exactly at the goal, 20 in your
+fixture? Write that test:
+
+```python
+def test_a_score_exactly_at_the_goal_wins(game):
+    game.die = FakeDie(6, 6, 4, 4)
+    for _ in range(4):
+        game.roll()
+
+    game.hold()
+
+    assert game.winner == "Ada"
+```
+
+It fails: you have found a bug. Read what pytest says, find the line in `game.py`, fix it, and run the tests until
+they pass. You wrote the test before you fixed the code, so you have seen it fail for the right reason: that is the
+start of the next exercise, test-driven development.
+
+Think about these, and write a few lines on them under *8 Today I learned* in your `report.md`:
+
+- Coverage ran the line with the bug, and both of its branches. Why did that not find it?
+- What does 100 % coverage tell you, and what does it not? Is a low coverage more or less informative than a high?
+- Which other edges of the rules would you test: a hold with a turn total of zero, a goal of 1?
+
+## Check and commit
+
+```bash
+uv run poe check
+git add tests/pig/test_game.py src/pig/game.py report.md
+git commit -m "Pig: unit tests of the rules, and the bug at the goal fixed"
+git push
+```
+
+### Verify
+
+- [ ] `tests/pig/test_game.py` tests every rule in the docstring, uses a fixture, `parametrize` and `pytest.raises`.
+- [ ] Each test has one behaviour, a name that says what should happen, and arrange, act, assert.
+- [ ] `uv run poe coverage` shows 100 % for `src/pig/game.py`, lines and branches.
+- [ ] The test of a score exactly at the goal passes, after it failed on the code you were given.
+- [ ] You can explain why full coverage did not find the bug.
+- [ ] `uv run poe check` passes, and your commit is pushed.
+
+## Read more
+
+- pytest, how to write and report assertions: https://docs.pytest.org/en/stable/how-to/assert.html
+- pytest, fixtures: https://docs.pytest.org/en/stable/how-to/fixtures.html
+- pytest, parametrizing tests: https://docs.pytest.org/en/stable/how-to/parametrize.html
+- Coverage.py, branch coverage: https://coverage.readthedocs.io/en/latest/branch.html
+- Martin Fowler, Test coverage: https://martinfowler.com/bliki/TestCoverage.html
+- [Tools: the commands you need](../doc/tools.md)
