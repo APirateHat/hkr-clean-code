@@ -74,6 +74,20 @@ This reads `pyproject.toml`, installs the Python version in `.python-version` if
 environment `.venv/` and installs the packages in it, at the exact versions in `uv.lock`. The `.venv/` directory is not
 committed (see `.gitignore`); anyone who clones the repo runs `uv sync` instead.
 
+Start with what the code does: run the example program a few times.
+
+```bash
+uv run python -m dice
+```
+
+```text
+You rolled: 6 5 4 4 4 = 23
+```
+
+It rolls a hand of five dice and prints them and their sum, and the result is different each time. Keep that in
+mind: how do you write a test for code whose result you cannot know in advance? The
+tests in this repo show one way, and you write one of your own in step 5.
+
 Open `pyproject.toml` and look around:
 
 - `[dependency-groups]` lists the tools: pytest, coverage, ruff, radon, complexipy and poe.
@@ -118,7 +132,7 @@ Open the repo in your editor (`code .`) and accept the suggested extensions, Pyt
 
 - `src/dice/dice.py`: the example, two small classes `Die` and `Hand`. Note how the random generator is given to
   them from outside (`rng`): that is what makes random code testable.
-- `src/dice/__main__.py`: a tiny program that uses them. Run it with `uv run python -m dice`.
+- `src/dice/__main__.py`: the tiny program you ran, which uses them.
 - `tests/dice/test_dice.py`: the tests. `FixedRandom` is a stand-in for the random generator that returns the values
   the test asks for.
 - `doc/report-template.md`: the template for your report in Assignment 3. You copy it to `report.md` when you start
@@ -132,7 +146,8 @@ Each new exercise gets its own package in `src/` and its own directory in `tests
 
 ## 5. Write a test of your own
 
-A `Hand` has five dice by default, but no test says so. Add one to `tests/dice/test_dice.py`:
+You saw five dice each time you ran the program. A `Hand` has five dice by default, but no test says so. Add
+one to `tests/dice/test_dice.py`:
 
 ```python
 def test_hand_has_five_dice_by_default():
