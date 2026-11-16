@@ -12,3 +12,4 @@ the template during the course: pull them with `git pull upstream main`.
 ## Testing
 
 - [04 Unit tests and coverage: test the game of Pig](04-unit-tests.md)
+- [05 TDD: a computer player, test first](05-tdd.md)
