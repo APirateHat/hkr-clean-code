@@ -40,7 +40,7 @@ help = "Measure the code: complexity and maintainability"
 sequence = [
     { cmd = "radon cc --show-complexity --average src" },
     { cmd = "radon mi --show src" },
-    { cmd = "complexipy src" },
+    { cmd = "complexipy --ignore-complexity src" },   # mark functions above 15, but do not fail
 ]
 
 # ---------------------------------------------------------------------------------------------------------------------

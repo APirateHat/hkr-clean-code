@@ -155,6 +155,9 @@ uv run radon mi --show src/dice            # maintainability index per file, 0 t
 uv run complexipy src/dice                 # cognitive complexity per function
 ```
 
+complexipy marks a function whose cognitive complexity is above 15, its default limit, as `FAILED`. In
+`uv run poe metrics` that is a finding to read, not an error: the task measures the code, it does not stop you.
+
 Measure before you change the code, save the output, and measure again afterwards; that is how you show an
 improvement in Assignment 3. For example: `uv run poe metrics > metrics-before.txt`.
 

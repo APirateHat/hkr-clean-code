@@ -14,3 +14,7 @@ the template during the course: pull them with `git pull upstream main`.
 - [04 Unit tests and coverage: test the game of Pig](04-unit-tests.md)
 - [05 TDD: a computer player, test first](05-tdd.md)
 - [06 Testing hard-to-test code: Pig in the terminal](06-hard-to-test-code.md)
+
+## Refactoring and measuring
+
+- [07 Refactoring in small steps: the pizzeria receipt](07-refactoring.md)
