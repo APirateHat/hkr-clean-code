@@ -171,7 +171,9 @@ Run the test again: it passes. You have pinned down one path through the game.
 ## 5. Pin down every path
 
 Write a test for each of these, in the same way. When the output is long and the test is about its end, check only
-that part, with `assert output.endswith(...)` or `assert "..." in output`.
+that part, with `assert output.endswith(...)` or `assert "..." in output`. ruff allows 100 characters per line, and
+`uv run poe format` does not split a long string: split it yourself into several strings inside parentheses, as in
+step 4.
 
 - A 1 loses the turn total, for you and for the computer.
 - An answer that is neither `r` nor `h`. What does the game do with `x`, an empty answer, `H`, ` h `? Use
@@ -211,7 +213,8 @@ character of the output.
 Undo the change, `git restore src/pig_cli/play.py`, and think about what else would break them:
 
 - They know the code calls `random.randint` and `time.sleep` by name: that is how the code is written, not what it
-  does. Change the die to `random.choice(range(1, 7))` and every test fails, although the game is the same.
+  does. Change the die to `random.choice(range(1, 7))` and most tests fail, although the game is the same;
+  the rest pass by luck, or because they never roll.
 - They know the order in which the dice are used, and how many questions are asked.
 - They say nothing about whether the game is right, only that it does what it did.
 
@@ -264,9 +267,9 @@ def computer_turn(roll=roll_die, pause=0.5):
         value = roll()
 ```
 
-Do the same for the pause, and pass both on from `play`, with the same defaults, so that a test of a whole game can
-set them too. The characterisation tests still pass: `roll_die` calls `random.randint` when it runs, so the stub
-there still reaches the game.
+Do the same for the pause, which only `computer_turn` has, and pass both on from `play`, with the same defaults,
+so that a test of a whole game can set them too. The characterisation tests still pass: `roll_die` calls
+`random.randint` when it runs, so the stub there still reaches the game.
 
 This is dependency injection, the same as in `dice` and `pig`, with a function in place of an object: a test can
 pass any function that returns a number. You could pass a `random.Random` instead, as `dice` does. Then the game no
@@ -311,7 +314,8 @@ def test_your_rolls_add_up_and_a_hold_adds_them_to_your_score():
 ```
 
 Write `dice(*values)` in the same way, for the die. Write unit tests of both turns: rolls that add up, a hold, a 1,
-the computer at its limit and at the goal. Let `play` return the winner, and test a whole game with stand-ins too.
+the computer at its limit and at the goal. Let `play` return the winner, `"you"` or `"computer"`, and test a whole
+game with stand-ins too.
 Add type hints and docstrings to the functions you have changed.
 
 ```bash
