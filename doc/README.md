@@ -4,3 +4,6 @@ Articles and reading instructions for the course. The teacher adds them during t
 `git pull upstream main`.
 
 - [A Python project in 2026: the tools and the structure we use, and why](python-project.md)
+- [Software testing: why, what and how](software-testing.md)
+- [Unit testing with pytest](unit-testing.md)
+- [Test-driven development](test-driven-development.md)
