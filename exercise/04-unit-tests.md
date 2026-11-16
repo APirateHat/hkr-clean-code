@@ -180,8 +180,9 @@ Make the coverage report in HTML, as in [03 Markdown](03-markdown.md):
 uv run pytest --cov --cov-report=html
 ```
 
-Open `htmlcov/index.html` and click `game.py`. Green lines are run by a test, red lines are not, and a yellow line
-is an `if` where the tests only took one of the two ways. `uv run poe coverage` shows the same in the terminal: the
+Open `htmlcov/index.html` and click the row `src/pig/game.py` (the report lists every package; the others are for
+later). Green lines are run by a test, red lines are not, and a yellow line is an `if` where the tests only took one
+of the two ways. `uv run poe coverage` shows the same in the terminal, in the row for `src/pig/game.py`: the
 `Missing` column has the lines no test ran, and an arrow such as `55->56` a jump from one line to another that no
 test made.
 
