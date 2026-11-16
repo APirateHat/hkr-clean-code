@@ -98,8 +98,6 @@ Open the repo in your editor (`code .`) and accept the suggested extensions, Pyt
   that prints.
 - `tests/dice/test_dice.py`: the tests. `FixedRandom` is a stand-in for the random generator that returns the values
   the test asks for.
-- `doc/report-template.md`: the template for your report in Assignment 3. You copy it to `report.md` when you start
-  on the report; [Writing the report](../doc/writing-the-report.md) explains how.
 - `exercise/` and `doc/`: the exercises and articles. New ones arrive during the course.
 - `CLAUDE.md` and `AGENTS.md`: context for an AI assistant (Claude Code, Codex, Copilot and others), so it helps you
   learn instead of writing your code. Read `CLAUDE.md` once; it is yours to change.

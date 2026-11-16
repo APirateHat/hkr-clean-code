@@ -6,8 +6,8 @@ Markdown. The task itself and the grading criteria are in Canvas.
 
 ## Get started
 
-The template is [`doc/report-template.md`](report-template.md). Copy it to the root of your repo when you start on
-the report, and write in the copy:
+The template is [`doc/report-template.md`](report-template.md). You copy it to the root of your repo in
+[03 Markdown](../exercise/03-markdown.md), and write in the copy:
 
 ```bash
 cp doc/report-template.md report.md

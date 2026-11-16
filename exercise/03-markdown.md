@@ -1,9 +1,10 @@
-# 03 Markdown: document the dice
+# 03 Markdown: document the dice, and start the report
 
 You write a short Markdown document about the `dice` example in your repo: what the code does, a piece of it, its
-measurements in a table, a screenshot of its test coverage, and two diagrams. It has two purposes. You learn the
-Markdown you need for READMEs and for the report in Assignment 3, and you get to know the example code, the tests
-and the tools a little better on the way. It takes about 30–45 minutes.
+measurements in a table, a screenshot of its test coverage, and two diagrams. You learn the Markdown you need for
+READMEs and for the report in Assignment 3, and you get to know the example code, the tests and the tools a little
+better on the way. Last, you set up the report itself, so that you can write in it as the course goes. It takes about
+45–60 minutes.
 
 ## Background
 
@@ -119,6 +120,27 @@ classDiagram
 
 </details>
 
+## 7. Start your report
+
+The report in Assignment 3 is written in Markdown too, in `report.md` in the root of your repo. Set it up now, and
+write in it as you go: a few notes after each exercise are much easier than a whole report at the end.
+
+1. Copy the template, and write in the copy, never in `doc/`:
+
+   ```bash
+   cp doc/report-template.md report.md
+   ```
+
+2. Open both side by side in the preview. The headings are fixed and the comments say what each part should
+   contain. Keep the comments for now; you delete them when you are done.
+3. Put your name on the `Name:` line. The title and the video come later.
+4. Read [Writing the report for Assignment 3](../doc/writing-the-report.md): who the reader is, what each part
+   contains, how you refer to sources, and the checklist before you hand in.
+5. Write your first notes in the report, a few lines as bullets that you rewrite into prose later:
+   - Under *8 Today I learned*: what was new to you so far, in the tools, the tests or Markdown.
+   - Under *2 The code before*: what you think makes code hard to read, test and change, before the course tells
+     you. It is interesting to compare with what you think at the end.
+
 ## Check and commit
 
 `uv run poe check` checks the Python in your Markdown files too, so a code block that is not formatted the way ruff
@@ -126,8 +148,8 @@ wants makes it fail. `uv run poe fix` formats it.
 
 ```bash
 uv run poe check
-git add markdown-practice.md img/coverage.png
-git commit -m "Markdown: document the dice example"
+git add markdown-practice.md img/coverage.png report.md
+git commit -m "Markdown: document the dice example, and start the report"
 git push
 ```
 
@@ -141,11 +163,14 @@ diagrams show there too. `htmlcov/` is ignored by Git, so only your screenshot i
 - [ ] Everything shows correctly both in the VS Code preview and on your remote.
 - [ ] You can explain what `rng` is for in `Die`, and how the tests use it.
 - [ ] You know which method of `dice.py` is the most complex, by both measures, and why.
+- [ ] `report.md` is in the root, with your name and your first notes, and shows on your remote.
+- [ ] You know what each part of the report should contain, and where to read about it.
 - [ ] `uv run poe check` passes, and your commit is pushed.
 
 ## Read more
 
 - [Markdown: what you need](../doc/markdown.md)
+- [Writing the report for Assignment 3](../doc/writing-the-report.md)
 - [Tools: the commands you need](../doc/tools.md), coverage and the metrics
 - The Markdown guide, basic syntax: https://www.markdownguide.org/basic-syntax/
 - Mermaid, class diagrams: https://mermaid.js.org/syntax/classDiagram.html

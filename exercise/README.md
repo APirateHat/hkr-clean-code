@@ -7,4 +7,4 @@ the template during the course: pull them with `git pull upstream main`.
 
 - [01 Lab environment: terminal, Git, uv and an editor](01-lab-environment.md)
 - [02 Get ready: your own exercise repo](02-get-ready.md)
-- [03 Markdown: document the dice](03-markdown.md)
+- [03 Markdown: document the dice, and start the report](03-markdown.md)
