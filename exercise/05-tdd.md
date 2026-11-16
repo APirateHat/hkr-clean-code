@@ -65,11 +65,12 @@ def fake_die():
     return FakeDie
 ```
 
-pytest reads `conftest.py` by itself and gives its fixtures to every test in the directory. In `test_game.py`, a test
-that used `FakeDie(5, 1)` now asks for the fixture as a parameter and calls it:
+pytest reads `conftest.py` by itself and gives its fixtures to every test in the directory. The `...` in the
+class above stands for the whole class from 04; it is no longer in `test_game.py`. A test that used
+`FakeDie(5, 1)` now asks for the fixture as a parameter and calls it, for example (your test names may differ):
 
 ```python
-def test_a_one_loses_the_turn_total_and_ends_the_turn(game, fake_die):
+def test_a_one_loses_the_turn_total(game, fake_die):
     game.die = fake_die(5, 1)
 ```
 
@@ -181,11 +182,14 @@ green; refactor if there is something to improve, and commit that too. Some hint
 
 - **Item 2** makes `return True` wrong, so you need a real comparison. Set the situation in the arrange part of the
   test, `game.turn_total = 20`.
-- **Item 3** may pass at once. A test that passes at once is fine, it confirms the design, but check that it can
-  fail: change `>=` to `>` in your code for a moment. Commit the test as a green step. It is a good place for
+- **Item 3** may pass at once, and so may items 5 and 7. A test that passes at once is fine, it confirms the design
+  rather than drives it, but check that it can fail: move the edge of your comparison for a moment (`<` to `<=`, or
+  `>=` to `>`) and see a test go red. Commit the test as a green step. It is a good place for
   `parametrize`.
 - **Item 4** is a default value for `limit`.
 - **Item 6** needs the player's score: `game.scores[game.player]` and `game.goal`. Item 7 checks the edge next to it.
+  The condition may get longer than the 120 characters ruff allows: break it over lines inside parentheses, or leave
+  it to the refactoring in step 5, which splits it.
 
 Keep the steps small. If a test needs more than a few lines of new code, the step is too big: write a smaller test
 first.
