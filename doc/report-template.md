@@ -1,4 +1,4 @@
-# Assignment 3: <the title of your report>
+# Assignment 3: *the title of your report*
 
 <!--
 The template for your report in Assignment 3. When you start on the report, copy it to the root of your repo:
@@ -13,10 +13,10 @@ What each part should contain, how to show measurements, figures and references,
 explained in doc/writing-the-report.md. The grading criteria are in Canvas.
 -->
 
-- **Name:** <your name>
-- **Email:** <your email>
-- **Education program:** <your program>
-- **Video:** <link to your video, 5–7 minutes>
+- **Name:** *your name*
+- **Email:** *your email*
+- **Education program:** *your program*
+- **Video:** *link to your video, 5–7 minutes*
 
 ## 1 Introduction
 
