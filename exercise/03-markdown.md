@@ -71,6 +71,10 @@ Measure the code:
 uv run poe metrics
 ```
 
+The output covers every package in `src/`; look only at the lines for `src/dice/dice.py`. `radon cc` lists the
+classes too (`C Die`), skip those rows. complexipy writes a method as `Die::roll` where radon writes `Die.roll`, and
+sorts by the number, not by the order in the file.
+
 Under *Measurements*, make a table with one row per method in `dice.py` and three columns: the method, its
 cyclomatic complexity (the number in parentheses from `radon cc`) and its cognitive complexity (the number from
 `complexipy`). Right-align the number columns. Below the table, say in a sentence which command you ran, so that
@@ -85,9 +89,10 @@ Make an HTML coverage report:
 uv run pytest --cov --cov-report=html
 ```
 
-Open `htmlcov/index.html` in your browser, click `dice.py` and take a screenshot of the part that shows the lines
-and their colours. Crop it, save it as `img/coverage.png` in your repo, and show it under *Test coverage* with an
-alt text that says what it shows. Write a sentence on what the report tells you: is there a line no test runs?
+Open `htmlcov/index.html` in your browser, click the row `src/dice/dice.py` and take a screenshot of the part that
+shows the lines and their colours (Win+Shift+S on Windows, Cmd+Shift+4 on macOS, lets you select an area). Make the
+directory first, `mkdir img`, save the image as `img/coverage.png` in your repo, and show it under *Test coverage*
+with an alt text that says what it shows. Write a sentence on what the report tells you: is there a line no test runs?
 
 ## 6. Two diagrams
 
