@@ -108,7 +108,8 @@ complex? You learn what the numbers mean later in the course; for now, just see 
 
 When the checks find something, `uv run poe fix` lets ruff fix and format what it can.
 
-Why these tools and not others, and why the code is organised as it is, is explained in
+The commands you need day to day are collected in [Tools](../doc/tools.md). Why these tools and not others, and why
+the code is organised as it is, is explained in
 [A Python project in 2026](../doc/python-project.md). Read it once you have the repo running.
 
 ## 4. Look around
