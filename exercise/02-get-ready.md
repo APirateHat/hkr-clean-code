@@ -1,0 +1,236 @@
+# 02 Get ready: your own exercise repo
+
+You set up the repo you work in for both modules. You clone the course template, push it to a remote of your own,
+install the tools, and run the tests, the linter and the code metrics on a small example. You also learn how to pull
+new exercises from the template. At the end you write a test of your own and commit it.
+
+## Background
+
+The template is a small Python project that is already set up. It is split in two parts:
+
+| The teacher updates (do not edit) | You write |
+|---|---|
+| `doc/`, `exercise/` | everything else: `src/`, `tests/`, `report.md`, `README.md`, `CLAUDE.md`, `pyproject.toml` and the other config files |
+
+The files you get in your part at the start are given once and never updated by the teacher, so they are yours to
+change.
+
+Your repo has two remotes:
+
+- `upstream` is the template, where you pull new exercises and articles from. Since you never edit the teacher's
+  files, a pull from `upstream` does not give you conflicts.
+- `origin` is your own repo on GitHub, GitLab or a similar service. You push your work there. It is where the teacher
+  looks at your work, and in the end where you hand in Assignment 3.
+
+```mermaid
+flowchart LR
+  T[template<br>upstream] -- git pull upstream main --> L[your repo<br>on your computer]
+  L -- git push --> O[your own remote<br>origin]
+```
+
+## Before you start
+
+You need the tools from [01 Lab environment](01-lab-environment.md): a bash terminal (Git Bash on Windows), Git, uv,
+and an account with an SSH key on GitHub or GitLab.
+
+## 1. Clone the template
+
+You are in the terminal, in the directory where you keep your course work. Clone the template into a directory named
+`clean-code`, then rename its remote from `origin` to `upstream`, since it is where new material comes from:
+
+```bash
+git clone https://gitlab.com/mikael-roos/clean-code/exercise.git clean-code
+cd clean-code
+git remote rename origin upstream
+git remote -v
+```
+
+`git remote -v` shows `upstream` and the address of the template.
+
+## 2. Push to your own remote
+
+1. Create a new, **empty** repo on GitHub, GitLab or a similar service. Do not add a README, `.gitignore` or licence;
+   the template already has them.
+2. Make sure the teacher can read it. A **public** repo is simplest. If you want it private, give the teacher read
+   access; the user names are in Canvas.
+3. Add it as `origin` and push. You are still in the root of your repo:
+
+   ```bash
+   git remote add origin <url-of-your-repo>
+   git push -u origin main
+   ```
+
+4. Reload your repo in the browser: the template's files are now in it.
+
+## 3. Install and run the checks
+
+You are in the root of your repo. Let uv install Python and the tools the project uses:
+
+```bash
+uv sync
+```
+
+This reads `pyproject.toml`, installs the Python version in `.python-version` if needed, creates the virtual
+environment `.venv/` and installs the packages in it, at the exact versions in `uv.lock`. The `.venv/` directory is not
+committed (see `.gitignore`); anyone who clones the repo runs `uv sync` instead.
+
+Open `pyproject.toml` and look around:
+
+- `[dependency-groups]` lists the tools: pytest, coverage, ruff, radon, complexipy and poe.
+- `[tool.poe.tasks]` gives each tool a short name, a *task*.
+- `[tool.pytest.ini_options]`, `[tool.ruff]` and the others are the settings of each tool.
+
+List the tasks, then run the check:
+
+```bash
+uv run poe
+uv run poe check
+```
+
+`uv run` runs a command inside the project's virtual environment, so you never need to activate it. `check` runs
+three tasks, all of which should pass:
+
+| Task | Tool | What it does |
+|---|---|---|
+| `uv run poe lint` | ruff | Finds errors and code smells: unused imports, bad names, too complex functions |
+| `uv run poe format-check` | ruff | Checks that the code follows one format |
+| `uv run poe test` | pytest | Runs every test in `tests/` |
+
+Two more tasks measure the code:
+
+```bash
+uv run poe coverage   # the tests, and which lines and branches in src/ they run
+uv run poe metrics    # complexity and maintainability of each function and file in src/
+```
+
+Look at the output. Which file in `src/` has no coverage at all, and why is that acceptable? Which function is the most
+complex? You learn what the numbers mean later in the course; for now, just see that they are there.
+
+When the checks find something, `uv run poe fix` lets ruff fix and format what it can.
+
+## 4. Look around
+
+Open the repo in your editor (`code .`) and accept the suggested extensions, Python and Ruff. Then find these:
+
+- `src/dice/dice.py`: the example, two small classes `Die` and `Hand`. Note how the random generator is given to
+  them from outside (`rng`): that is what makes random code testable.
+- `src/dice/__main__.py`: a tiny program that uses them. Run it with `uv run python -m dice`.
+- `tests/dice/test_dice.py`: the tests. `FixedRandom` is a stand-in for the random generator that returns the values
+  the test asks for.
+- `report.md`: your report for Assignment 3, with its headings. You write it at the end of the course.
+- `exercise/` and `doc/`: the exercises and articles. New ones arrive during the course.
+- `CLAUDE.md` and `AGENTS.md`: context for an AI assistant (Claude Code, Codex, Copilot and others), so it helps you
+  learn instead of writing your code. Read `CLAUDE.md` once; it is yours to change.
+
+Each new exercise gets its own package in `src/` and its own directory in `tests/`, like `dice`. Every package in
+`src/` is installed in the virtual environment, so the tests and `python -m` find it.
+
+## 5. Write a test of your own
+
+A `Hand` has five dice by default, but no test says so. Add one to `tests/dice/test_dice.py`:
+
+```python
+def test_hand_has_five_dice_by_default():
+    assert len(Hand().dice) == 5
+```
+
+Run the tests: they pass. Now check that the test can fail: change the default `count` in `Hand.__init__` to `6` and
+run the tests again. The new test fails and pytest shows you why. Change it back and run them once more. A test you
+have never seen fail might not test anything.
+
+Then run the full check before you commit:
+
+```bash
+uv run poe check
+```
+
+## 6. Pull new material from the template
+
+The teacher adds exercises and articles during the course. They arrive in `doc/` and `exercise/`, so leave those
+alone:
+
+- **Do not edit, move or delete** anything in `doc/` or `exercise/`. If you change a file there and the teacher
+  changes it too, the pull stops with a merge conflict.
+- **Want to take notes on an exercise?** Write them in a file of your own outside those directories, for example
+  `notes.md` in the root.
+- **Commit your own work before you pull**, so your changes and the teacher's come in as separate commits.
+
+Pull from the root of your repo:
+
+```bash
+git pull upstream main
+```
+
+You get "Already up to date" if nothing is new. Later in the course you have commits of your own when you pull. Then
+Git merges the new material with your work and makes a *merge commit*. It may open an editor with a message for it;
+the message is fine as it is, so save and close the editor. In Vim, the default editor of Git Bash, type `:wq` and
+press Enter. To skip the editor, pull with `git pull --no-edit upstream main`. Push afterwards, so your remote has
+the new material too.
+
+## Check and commit
+
+Put your name in `README.md` and commit it together with your test:
+
+```bash
+git add README.md tests/dice/test_dice.py
+git commit -m "Get ready: my own exercise repo and a first test"
+git push
+```
+
+### Verify
+
+- [ ] `git log` shows your commit on top of the template's history, and your remote in the browser shows it too.
+- [ ] `git remote -v` shows `upstream` (the template) and `origin` (your own repo).
+- [ ] `uv run poe check` passes, and `uv run poe coverage` and `uv run poe metrics` print their reports.
+- [ ] You have seen your new test fail and pass.
+- [ ] You can say which files you may edit, and why that keeps `git pull upstream main` free of conflicts.
+
+<details>
+<summary><code>git push</code> says "Permission denied (publickey)"</summary>
+
+Your repo address is an SSH address, but your SSH key is not added to GitHub or GitLab. Add your key (see 01 Lab
+environment), or switch to the HTTPS address:
+
+```bash
+git remote set-url origin <https-url-of-your-repo>
+```
+
+</details>
+
+<details>
+<summary><code>uv sync</code> fails to download Python or the packages</summary>
+
+uv needs the internet the first time. Check your connection and run it again. Behind a proxy, set `HTTPS_PROXY`
+before you run it.
+
+</details>
+
+<details>
+<summary><code>ModuleNotFoundError: No module named 'dice'</code></summary>
+
+The project is not installed in the virtual environment, or you run Python outside it. Run `uv sync` in the root of
+the repo, and run the code with `uv run`, for example `uv run python -m dice`.
+
+</details>
+
+<details>
+<summary><code>git pull upstream main</code> gives a merge conflict</summary>
+
+You have edited a file the teacher also changed, one in `doc/` or `exercise/`. Take the teacher's version of that
+file and finish the merge:
+
+```bash
+git checkout --theirs <file>
+git add <file>
+git commit
+```
+
+</details>
+
+## Read more
+
+- uv, working on projects: https://docs.astral.sh/uv/guides/projects/
+- pytest, get started: https://docs.pytest.org/en/stable/getting-started.html
+- ruff, the linter and the formatter: https://docs.astral.sh/ruff/
+- Poe the Poet, tasks in `pyproject.toml`: https://poethepoet.natn.io/
+- Git remotes: https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes

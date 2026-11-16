@@ -1,0 +1,9 @@
+# Exercises
+
+Do them in order; each builds on the ones before. An exercise marked *optional* is extra. New exercises arrive from
+the template during the course: pull them with `git pull upstream main`.
+
+## Get started
+
+- [01 Lab environment: terminal, Git, uv and an editor](01-lab-environment.md)
+- [02 Get ready: your own exercise repo](02-get-ready.md)
