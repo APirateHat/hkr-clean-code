@@ -45,6 +45,12 @@ uv run python -c "import sys; print(sys.version); print(sys.prefix)"
 The second line should end in `.venv` inside your repo. `uv python list` shows the Python versions uv knows about,
 and `uv python install 3.13` installs one.
 
+**Activating the environment is optional.** The classic way is to activate `.venv/` (`source .venv/bin/activate`,
+or `source .venv/Scripts/activate` in Git Bash on Windows) and then type `pytest` or `python` directly. VS Code may
+do it for you in its terminal: the prompt then starts with `(clean-code-exercise)`. It is the same environment, so
+both ways work. This course writes `uv run` everywhere, since it works the same in every terminal, whether you
+remembered to activate or not, and keeps the environment in step with `uv.lock`.
+
 ### Add and remove packages
 
 ```bash
