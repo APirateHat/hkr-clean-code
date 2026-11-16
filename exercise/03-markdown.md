@@ -133,7 +133,7 @@ write in it as you go: a few notes after each exercise are much easier than a wh
 
 2. Open both side by side in the preview. The headings are fixed and the comments say what each part should
    contain. Keep the comments for now; you delete them when you are done.
-3. Put your name on the `Name:` line. The title and the video come later.
+3. Fill in your name, email and education program at the top. The title and the video come later.
 4. Read [Writing the report for Assignment 3](../doc/writing-the-report.md): who the reader is, what each part
    contains, how you refer to sources, and the checklist before you hand in.
 5. Write your first notes in the report, a few lines as bullets that you rewrite into prose later:
