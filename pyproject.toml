@@ -56,6 +56,7 @@ branch = true
 [tool.ruff]
 line-length = 100
 src = ["src", "tests"]
+extend-exclude = ["doc", "exercise"]   # the teacher's material, updated from the template
 
 [tool.ruff.lint]
 # pycodestyle, pyflakes, isort, pep8-naming, pyupgrade, bugbear, simplify, complexity (mccabe)

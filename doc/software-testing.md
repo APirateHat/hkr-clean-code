@@ -28,9 +28,9 @@ same three parts, often called **Arrange, Act, Assert**:
 
 ```python
 def test_hand_total_is_the_sum_of_the_dice():
-    hand = Hand(count=3, rng=FixedRandom(1, 5, 6))   # Arrange: set up what the test needs
-    hand.roll()                                       # Act: do the thing being tested
-    assert hand.total() == 12                         # Assert: check the result
+    hand = Hand(count=3, rng=FixedRandom(1, 5, 6))  # Arrange: set up what the test needs
+    hand.roll()  # Act: do the thing being tested
+    assert hand.total() == 12  # Assert: check the result
 ```
 
 A test checks an **expected result** that you decided on beforehand. It does not ask the code what the answer is;

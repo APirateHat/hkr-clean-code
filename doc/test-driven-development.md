@@ -90,7 +90,9 @@ def to_roman(n):
     return result
 
 
-@pytest.mark.parametrize(("number", "roman"), [(1, "I"), (2, "II"), (3, "III"), (5, "V"), (10, "X")])
+@pytest.mark.parametrize(
+    ("number", "roman"), [(1, "I"), (2, "II"), (3, "III"), (5, "V"), (10, "X")]
+)
 def test_to_roman(number, roman):
     assert to_roman(number) == roman
 ```
