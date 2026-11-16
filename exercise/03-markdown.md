@@ -137,7 +137,7 @@ write in it as you go: a few notes after each exercise are much easier than a wh
 4. Read [Writing the report for Assignment 3](../doc/writing-the-report.md): who the reader is, what each part
    contains, how you refer to sources, and the checklist before you hand in.
 5. Write your first notes in the report, a few lines as bullets that you rewrite into prose later:
-   - Under *8 Today I learned*: what was new to you so far, in the tools, the tests or Markdown.
+   - Under *9 Today I learned*: what was new to you so far, in the tools, the tests or Markdown.
    - Under *2 The code before*: what you think makes code hard to read, test and change, before the course tells
      you. It is interesting to compare with what you think at the end.
 
