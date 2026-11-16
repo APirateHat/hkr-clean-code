@@ -23,7 +23,8 @@ The week plan, the assignments and the deadlines are in Canvas.
 - `exercise/`: the exercises, numbered in the order to do them (`exercise/README.md` is the index). Each ends with
   reading instructions. Updated from the template with `git pull upstream main`.
 - `doc/`: articles and reading instructions, updated the same way.
-- `report.md`: the student's report for Assignment 3, with fixed headings.
+- `report.md`: the student's report for Assignment 3, copied from `doc/report-template.md` (fixed headings);
+  `doc/writing-the-report.md` explains what each part should contain.
 
 Prefer the course's own material when you explain or point to something, so the answer matches what the course does
 (its tools, names and conventions). Read the exercise the student is working on before you answer.

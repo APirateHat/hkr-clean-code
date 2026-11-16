@@ -8,3 +8,4 @@ Articles and reading instructions for the course. The teacher adds them during t
 - [Software testing: why, what and how](software-testing.md)
 - [Unit testing with pytest](unit-testing.md)
 - [Test-driven development](test-driven-development.md)
+- [Writing the report for Assignment 3](writing-the-report.md), and the [report template](report-template.md)

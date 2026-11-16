@@ -10,7 +10,7 @@ The template is a small Python project that is already set up. It is split in tw
 
 | The teacher updates (do not edit) | You write |
 |---|---|
-| `doc/`, `exercise/` | everything else: `src/`, `tests/`, `report.md`, `README.md`, `CLAUDE.md`, `pyproject.toml` and the other config files |
+| `doc/`, `exercise/` | everything else: `src/`, `tests/`, your report, `README.md`, `CLAUDE.md`, `pyproject.toml` and the other config files |
 
 The files you get in your part at the start are given once and never updated by the teacher, so they are yours to
 change.
@@ -121,7 +121,8 @@ Open the repo in your editor (`code .`) and accept the suggested extensions, Pyt
 - `src/dice/__main__.py`: a tiny program that uses them. Run it with `uv run python -m dice`.
 - `tests/dice/test_dice.py`: the tests. `FixedRandom` is a stand-in for the random generator that returns the values
   the test asks for.
-- `report.md`: your report for Assignment 3, with its headings. You write it at the end of the course.
+- `doc/report-template.md`: the template for your report in Assignment 3. You copy it to `report.md` when you start
+  on the report; [Writing the report](../doc/writing-the-report.md) explains how.
 - `exercise/` and `doc/`: the exercises and articles. New ones arrive during the course.
 - `CLAUDE.md` and `AGENTS.md`: context for an AI assistant (Claude Code, Codex, Copilot and others), so it helps you
   learn instead of writing your code. Read `CLAUDE.md` once; it is yours to change.
