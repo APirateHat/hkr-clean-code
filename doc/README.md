@@ -2,3 +2,5 @@
 
 Articles and reading instructions for the course. The teacher adds them during the course; pull them with
 `git pull upstream main`.
+
+- [A Python project in 2026: the tools and the structure we use, and why](python-project.md)

@@ -108,6 +108,9 @@ complex? You learn what the numbers mean later in the course; for now, just see 
 
 When the checks find something, `uv run poe fix` lets ruff fix and format what it can.
 
+Why these tools and not others, and why the code is organised as it is, is explained in
+[A Python project in 2026](../doc/python-project.md). Read it once you have the repo running.
+
 ## 4. Look around
 
 Open the repo in your editor (`code .`) and accept the suggested extensions, Python and Ruff. Then find these:
@@ -229,6 +232,7 @@ git commit
 
 ## Read more
 
+- [A Python project in 2026: the tools and the structure we use, and why](../doc/python-project.md)
 - uv, working on projects: https://docs.astral.sh/uv/guides/projects/
 - pytest, get started: https://docs.pytest.org/en/stable/getting-started.html
 - ruff, the linter and the formatter: https://docs.astral.sh/ruff/
