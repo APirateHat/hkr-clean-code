@@ -61,8 +61,9 @@ Read `src/quiz/quiz.py` from top to bottom, and `src/quiz/questions.json`. Make 
 - **What makes it hard to test?** For each thing, write down how a test could get around it today, from the
   outside, and which seam would make it easier later. Think of the keyboard and the screen, the random order, the
   clock, the file, the date, and the variables at the top of the module.
-- **Which smells does it have?** Name each one with the names from 07, with the line. Look for every kind from the
-  table in 07, and one more: a function that does several unrelated things (*mixed responsibilities*).
+- **Which smells does it have?** Name each one with the names from 07, with the line. Look for every kind from the table
+  in 07 (not every kind is there), and one more: a function that does several unrelated things (*mixed
+  responsibilities*).
 
 These lists are the start of part *2 The code before* of your report, and your plan for the refactoring. Keep them,
 for example as notes in `report.md`.
@@ -87,7 +88,8 @@ measure > metrics/a3-before.txt 2>&1
 ```
 
 There are no tests of the quiz yet, so pytest runs the other tests, and coverage warns that *Module quiz was never
-imported*: its coverage is 0 %, the first number in your table. Which functions have the highest cyclomatic and
+imported* and reports no data: there is no line for `quiz.py`, which means its coverage is 0 %, the first number in
+your table. Which functions have the highest cyclomatic and
 cognitive complexity? Does that match what you found when you read the code?
 
 Commit the measurements, and tag the commit. It has the code exactly as you got it, so the tag marks where your work
@@ -137,23 +139,29 @@ def play(monkeypatch, capsys, tmp_path):
     return run
 ```
 
-What each stand-in does:
+What each stand-in does, and the rest of the harness:
 
 - `monkeypatch.chdir(tmp_path)` runs the test in a new, empty directory that pytest makes for it, so the game writes
   its `highscores.json` there, and each test starts with no highscores.
 - `random.shuffle` does nothing, so the questions and their options come in the order of `questions.json`, and the
   test knows which letter is right. `random.sample`, which the joker uses, takes the first ones.
-- `time.time` is a clock that moves two seconds each time the code looks at it. A side effect you will see:
+- `time.time` is a clock that moves two seconds each time the code looks at it, so every answer is fast. A test of a
+  slow answer needs a clock of its own, with bigger steps. A side effect you will see:
   `date.today()` also asks `time.time()`, so the date in the highscores is 1970-01-01 in the tests.
+- When the answers run out, `input()` raises `EOFError`, and `contextlib.suppress` stops the game there without
+  failing the test. So end a whole game with the answer to *Play again?*, `"n"`: without it the test still passes,
+  but the game was cut off before its end.
 
-Now write one test that plays a whole game, in one category, and answers every question right. Read
-`questions.json` to find the right letters: with no shuffling, a game is the first five questions of the category,
-with the options in the order of the file. Start by printing the output, `print(out)` and
-`uv run pytest tests/quiz -s`, to see what the game does, then turn what you see into asserts: the number of right
-answers, the points for one of them, the final score, the line with the verdict. Check the highscore file too.
+Now write one test that plays a whole game, in one category, and answers every question right. Read `questions.json` to
+find the right letters: with no shuffling, a game is the first five questions of the category, with the options in the
+order of the file. Start by printing the output, `print(out)` and `uv run pytest tests/quiz -s`, to see what the game
+does, then turn what you see into asserts: the number of right answers, the points for one of them, the final score, the
+line with the verdict. Check the highscore file too.
 
-When it passes, check that it tests something: change a number in `quiz.py`, the bonus for a fast answer for
-example, and see the test go red. Then undo the change with `git restore src/quiz/`.
+When it passes, check that it tests something: change a number in `quiz.py`, the bonus for a fast answer for example,
+and see the test go red. Then undo the change with `git restore src/quiz/`. (If the test stays red after the restore,
+which can happen when the change and the restore come within the same second, delete `src/quiz/__pycache__` and run it
+again.)
 
 Run it with coverage, and look at what it leaves out:
 
@@ -163,7 +171,7 @@ uv run pytest tests/quiz --cov=quiz --cov-branch --cov-report=term-missing
 
 Each line in the *Missing* column is a path through the game that no test pins down yet: a wrong answer, the joker,
 a slow answer, the other verdicts, a second game, the highscore list when it is full. That list is where the
-assignment goes on.
+assignment goes on. When you write a second test file, move the fixture to `tests/quiz/conftest.py`, as in 05.
 
 ## 5. From here: the assignment
 
