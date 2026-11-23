@@ -227,8 +227,39 @@ The text inside, with an empty line before and after.
 </details>
 ```
 
+## Flavours: what works where
+
+The core of Markdown is a standard, *CommonMark*. GitHub and GitLab each extend it, as *GitHub Flavored Markdown* and
+*GitLab Flavored Markdown*, and the two share most of their extensions. Everything earlier in this article works in
+both, and the tables are one of those extensions. A few more that work in both:
+
+```markdown
+- [x] A task list: a list with boxes, ticked with an x
+- [ ] Like the checklists at the end of the exercises
+
+~~Struck out~~ text, and a bare address like https://docs.pytest.org/ becomes a link by itself.
+
+Inline math $a^2 + b^2 = c^2$, and an emoji :tada: written as a short code.
+
+> [!NOTE]
+> An alert: a quote with a type, shown as a coloured box. NOTE, TIP, IMPORTANT, WARNING and CAUTION.
+```
+
+Where they differ:
+
+- **Alerts** come from GitHub. Where they are not supported, as in older GitLab versions or the VS Code preview
+  without an extension, they show as an ordinary quote with `[!NOTE]` in it: still readable, but not a box.
+- **References to the service**: `#12` links to issue 12 in both, `!3` to merge request 3 on GitLab, and `@name`
+  mentions a user, who gets a notification. They mean nothing outside the service, so avoid them in a report.
+- **The VS Code preview** shows CommonMark with tables and some of the rest, not everything. What counts is how the
+  file looks where others read it: check on your remote.
+
+Keep to the part they share, and the file reads well everywhere, also as plain text.
+
 ## Read more
 
+- CommonMark, the standard: https://commonmark.org/
+- GitHub Flavored Markdown, the specification: https://github.github.com/gfm/
 - The Markdown guide, basic syntax: https://www.markdownguide.org/basic-syntax/
 - GitLab Flavored Markdown: https://docs.gitlab.com/user/markdown/
 - GitHub, writing on GitHub: https://docs.github.com/en/get-started/writing-on-github
