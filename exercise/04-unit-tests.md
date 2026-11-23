@@ -199,8 +199,9 @@ The test sets up its own game, and has an empty line between arrange and assert.
 ## 6. Control the die
 
 A test of `roll()` needs to know what the die shows. As in the `dice` example, the game takes the die from outside,
-so a test can give it a stand-in that rolls what the test asks for. Add this class to your test file, below the
-imports:
+so a test can give it a stand-in that rolls what the test asks for.
+
+Add this class to `tests/pig/test_game.py`, between the imports and the fixture:
 
 ```python
 class FakeDie:
@@ -213,9 +214,15 @@ class FakeDie:
         return self.values.pop(0)
 ```
 
-The game only calls `roll()` on its die, so anything with that method will do. Give it to the game in the test,
-`game.die = FakeDie(5, 1)`, or when the game is created, `PigGame(["Ada", "Bo"], die=FakeDie(5, 1))`. The first roll
-is then a 5, the second a 1.
+The game only calls `roll()` on its die, so anything with that method will do. A test gives the game a `FakeDie`
+with the rolls it wants, in one of two ways:
+
+```python
+game.die = FakeDie(5, 1)                         # in a test that uses the fixture
+game = PigGame(["Ada", "Bo"], die=FakeDie(5, 1))  # when the test creates its own game
+```
+
+The first roll is then a 5, the second a 1.
 
 ## 7. Write the tests of the rules
 
