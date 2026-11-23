@@ -362,6 +362,40 @@ uv run pytest tests/pig -v -k roll_from
 
 `-v` shows each value as a test of its own, such as `test_a_roll_from_2_to_6_adds_to_the_turn_total[2]`.
 
+### Several values per case
+
+When each case needs more than one value, such as the rolls and the turn total they give, name the parameters in a
+tuple and give each case as a tuple, one row per case. The list reads as a table:
+
+```python
+@pytest.mark.parametrize(
+    ("rolls", "turn_total"),
+    [
+        ([4], 4),
+        ([5, 3], 8),
+        ([6, 6, 6], 18),
+        ([2, 2, 2, 2, 2, 2], 12),  # many small rolls
+    ],
+)
+def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total):
+    game.die = FakeDie(*rolls)
+
+    for _ in rolls:
+        game.roll()
+
+    assert game.turn_total == turn_total
+```
+
+`FakeDie(*rolls)` gives the values of the list one by one, as if you had written `FakeDie(5, 3)`. A comment at the
+end of a row says why the case is there, when it is not obvious.
+
+In `tests/pig/test_game.py`, replace `test_rolls_add_up_during_a_turn` from step 7 with this test, which tries more
+cases. Run it:
+
+```bash
+uv run pytest tests/pig -v -k add_up
+```
+
 ## 9. Write a parametrized test
 
 Write one parametrized test yourself: the turn goes round to the first player again, with 2, 3 and 4 players. Add
@@ -447,6 +481,8 @@ def test_no_hold_after_the_game_is_over(game):
   `ValueError`. Copy a few words from the `raise` in `game.py`.
 - **After the game is over.** Play a game to its end first, in the arrange: with the goal 20 in the fixture, a few
   rolls of 6 and a hold. Which exception does `game.py` raise then?
+- **A table of errors.** The three tests of `ValueError` differ only in the players or the goal, and the message.
+  When they work, try to make them one test with a table, as in step 8.
 
 Try each on your own first. If you are stuck, compare with a solution:
 
@@ -486,6 +522,29 @@ def test_a_goal_of_1_is_allowed():
 
     assert game.goal == 1
 ```
+
+</details>
+
+<details>
+<summary>The errors of a new game, as one table</summary>
+
+```python
+@pytest.mark.parametrize(
+    ("players", "goal", "message"),
+    [
+        (["Ada"], 100, "at least 2 players"),
+        ([], 100, "at least 2 players"),  # none at all, the other side of the limit
+        (["Ada", "Ada"], 100, "different names"),
+        (["Ada", "Bo"], 0, "at least 1"),
+    ],
+)
+def test_a_new_game_that_cannot_be_created(players, goal, message):
+    with pytest.raises(ValueError, match=message):
+        PigGame(players, goal=goal)
+```
+
+One test, four rows: a new error is one more row. Which do you find easier to read, the table or the separate tests?
+Either is fine to keep.
 
 </details>
 
