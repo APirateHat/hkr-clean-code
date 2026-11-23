@@ -1,49 +1,114 @@
-# Assignment 3: *the title of your report*
+# My view on clean code: *a title of your own*
 
 <!--
 The template for your report in Assignment 3: copy it to report.md in the root of your repo and write there, never
 in this file. Keep the headings. Replace each comment with your text.
 
-doc/writing-the-report.md explains what each part should contain, and the criteria each part is graded against.
+You write the report as you go: most exercises end with a step "Your findings on ..." that tells you which chapter
+to add a few lines to. Bullets are fine while you work; rewrite them into prose before you hand in.
+
+Every claim about your own work needs evidence that only you have: a commit (its SHA, linked), a line of code, a
+number you measured, a mistake you made. A general definition without an example of your own does not count.
+
+doc/writing-the-report.md explains what each part should contain, and how it is graded.
 -->
 
 - **Name:** *your name*
 - **Email:** *your email*
 - **Education program:** *your program*
+- **Group in Assignment 2:** *the group, and a link to its repo*
 - **Video:** *link to your video, 5–7 minutes*
 
-## 1 Introduction
+## 1 What I think clean code is, version 1
 
-<!-- What the report is about, and the question you look into. -->
+<!--
+Written at the end of exercise 03, before the course has said much about clean code, and committed on its own.
+Do not change it afterwards: chapter 10 compares with it, and the commit shows when it was written.
 
-## 2 The code before
+What makes code easy or hard to read, test and change, in your own words, from the code you have met so far.
+-->
 
-<!-- The two code bases as you got them, and what made them hard to read, test and change. -->
+## 2 The project and its tools
 
-## 3 How I worked
+<!--
+How a Python project is set up in the course, and the tools that keep it in order: uv, poe, ruff, pytest, coverage.
+Which helped you, which got in your way, and which would you keep in your next project?
+-->
 
-<!-- How you put the code under test and refactored it, step by step, and why. -->
+### What I did
 
-## 4 Results
+### An open question
 
-<!-- The measurements before and after, in tables, and how to repeat them. -->
+### What I think now
 
-## 5 Clean code and programming principles
+## 3 Unit tests
 
-<!-- Clean code and the principles from the lectures, in your own words, with examples from your code. -->
+<!-- Writing tests: what to test, arrange-act-assert, fixtures, test doubles, coverage and what it does not show. -->
 
-## 6 Discussion
+### What I did
 
-<!-- What the results say, and do not say, about sustainable code, set against the literature. -->
+### An open question
 
-## 7 Conclusions
+### What I think now
 
-<!-- Short answers to the question in the Introduction. -->
+## 4 TDD
 
-## 8 References
+<!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
 
-<!-- The sources you refer to in the text. -->
+### What I did
 
-## 9 Today I learned
+### An open question
 
-<!-- A few lines on what you take with you from the course. -->
+### What I think now
+
+## 5 Clean code
+
+<!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 6 Metrics
+
+<!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 7 Teamwork in Assignment 2
+
+<!--
+How your group split the work, worked in one repo (branches, merge requests, reviews, conflicts) and talked to each
+other. Back it with the history: `git shortlog -sn` and `git log --oneline --graph`. What was your own part?
+-->
+
+## 8 My own refactoring
+
+<!--
+A small refactoring of your own, in this repo: the code before, the tests you put around it first, the steps, and
+the code after, measured before and after. Link the commits, and the tags before and after.
+-->
+
+## 9 Optional parts
+
+<!--
+For grade 4 and 5: one or two of the optional parts that doc/writing-the-report.md lists, such as a larger
+refactoring, a tool we did not choose tried against ours, or a TDD kata. Leave the chapter out if you do none.
+-->
+
+## 10 What I think clean code is, version 2
+
+<!--
+Written last. What you think clean code is now, set next to version 1: what changed, what did not, and why. Point to
+the chapters that changed your mind.
+-->
+
+## 11 References
+
+<!-- The sources you refer to in the text: at least one from the course and one from outside it. -->

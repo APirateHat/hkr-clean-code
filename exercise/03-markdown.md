@@ -138,14 +138,22 @@ write in it as you go: a few notes after each exercise are much easier than a wh
    ```
 
 2. Open both side by side in the preview. The headings are fixed and the comments say what each part should
-   contain. Keep the comments for now; you delete them when you are done.
-3. Fill in your name, email and education program at the top. The title and the video come later.
+   contain. Keep the comments for now; you delete them when you are done. Most of the coming exercises end with a
+   step *Your findings on ...* that says which chapter to add a few lines to, so the report grows as you go.
+3. Fill in your name, email and education program at the top. The title, the group and the video come later.
 4. Read [Writing the report for Assignment 3](../doc/writing-the-report.md): who the reader is, what each part
    contains, how you refer to sources, and the checklist before you hand in.
-5. Write your first notes in the report, a few lines as bullets that you rewrite into prose later:
-   - Under *9 Today I learned*: what was new to you so far, in the tools, the tests or Markdown.
-   - Under *2 The code before*: what you think makes code hard to read, test and change, before the course tells
-     you. It is interesting to compare with what you think at the end.
+5. Under *2 The project and its tools*, write a few lines as bullets on what was new to you so far: uv, poe, ruff,
+   the tests or Markdown. You rewrite them into prose later.
+
+## 8. What I think clean code is, version 1
+
+Under *1 What I think clean code is, version 1*, write a paragraph in your own words: what makes code easy or hard to
+read, test and change, from the code you have met so far. Do it before the course tells you: there is no right
+answer, and no need to read up on it first.
+
+You do not change this paragraph later. The last chapter of the report, version 2, sets what you think at the end
+next to it, and the commit below shows when version 1 was written.
 
 ## Check and commit
 
@@ -155,7 +163,7 @@ wants makes it fail. `uv run poe fix` formats it.
 ```bash
 uv run poe check
 git add markdown-practice.md img/coverage.png report.md
-git commit -m "Markdown: document the dice example, and start the report"
+git commit -m "Markdown: document the dice example, and start the report with version 1"
 git push
 ```
 
@@ -169,7 +177,8 @@ diagrams show there too. `htmlcov/` is ignored by Git, so only your screenshot i
 - [ ] Everything shows correctly both in the VS Code preview and on your remote.
 - [ ] You can explain what `rng` is for in `Die`, and how the tests use it.
 - [ ] You know which method of `dice.py` is the most complex, by both measures, and why.
-- [ ] `report.md` is in the root, with your name and your first notes, and shows on your remote.
+- [ ] `report.md` is in the root, with your name, your first notes and version 1 of what you think clean code is,
+  and shows on your remote.
 - [ ] You know what each part of the report should contain, and where to read about it.
 - [ ] `uv run poe check` passes, and your commit is pushed.
 
