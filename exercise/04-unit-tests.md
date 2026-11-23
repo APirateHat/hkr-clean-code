@@ -532,7 +532,8 @@ of the two ways. `uv run poe coverage` shows the same in the terminal, in the ro
 `Missing` column has the lines no test ran, and an arrow such as `55->56` a jump from one line to another that no
 test made.
 
-Write the tests that are missing until `src/pig/game.py` has 100 % coverage, lines and branches.
+Check that `src/pig/game.py` has 100 % coverage, lines and branches. If it has not, find the red and yellow lines,
+and write the tests that are missing until it has.
 
 ## 13. Full coverage, and still a bug
 
@@ -540,7 +541,9 @@ You have 100 % coverage. Every line has run, and every `if` has gone both ways. 
 
 Look at your list again, and at the edges of each rule. The docstring says that the first player whose score
 *reaches* the goal wins. Do your tests say what happens when a hold gives a score exactly at the goal, 20 in your
-fixture? Write that test:
+fixture? None of the tests so far does: the game that is over in step 11 ends at 24.
+
+Add this test to `tests/pig/test_game.py`. Four rolls of 6, 6, 4 and 4 make 20, and the hold should win the game:
 
 ```python
 def test_a_score_exactly_at_the_goal_wins(game):
@@ -551,6 +554,12 @@ def test_a_score_exactly_at_the_goal_wins(game):
     game.hold()
 
     assert game.winner == "Ada"
+```
+
+Run it:
+
+```bash
+uv run pytest tests/pig -v -k exactly
 ```
 
 It fails: you have found a bug. Read what pytest says, find the line in `game.py`, fix it, and run the tests until
