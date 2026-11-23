@@ -62,6 +62,25 @@ def total(self) -> int:
 Use `bash` for commands, `text` for output, `toml` for `pyproject.toml`. Show the part that matters, not whole
 files, and link to the file for the rest.
 
+### A diff
+
+To show a change, before and after, use the language `diff`. Lines that start with `-` were removed and are shown in
+red, lines with `+` were added and are shown in green, and lines with a space are unchanged context:
+
+````markdown
+```diff
+ def total(self) -> int:
+     """The sum of the dice, 0 before the first roll."""
+-    return sum(die.value for die in self.dice)
++    return sum(die.value or 0 for die in self.dice)
+```
+````
+
+Git makes one for you: `git diff` shows what you have changed but not committed, and `git show <commit>` what a
+commit changed. Copy the lines that matter into the block; leave out the `diff --git` and `index` header lines. A diff
+is the clearest way to show a refactoring or a bug fix in a report: the reader sees exactly what changed, and nothing
+else.
+
 ## Tables
 
 ```markdown
