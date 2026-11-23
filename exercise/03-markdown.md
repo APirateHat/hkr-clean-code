@@ -92,7 +92,8 @@ uv run pytest --cov --cov-report=html
 Open `htmlcov/index.html` in your browser, click the row `src/dice/dice.py` and take a screenshot of the part that
 shows the lines and their colours (Win+Shift+S on Windows, Cmd+Shift+4 on macOS, lets you select an area). Make the
 directory first, `mkdir img`, save the image as `img/coverage.png` in your repo, and show it under *Test coverage*
-with an alt text that says what it shows. Write a sentence on what the report tells you: is there a line no test runs?
+with an alt text that says what it shows, and a caption under it, *Figure 1. …* (see
+[A caption](../doc/markdown.md#a-caption)). Write a sentence on what the report tells you: is there a line no test runs?
 
 ## 6. Two diagrams
 
@@ -164,7 +165,7 @@ diagrams show there too. `htmlcov/` is ignored by Git, so only your screenshot i
 ### Verify
 
 - [ ] `markdown-practice.md` has the headings, a list, inline `code`, links that work, a `python` block, a table, an
-  image and two diagrams.
+  image with a caption and two diagrams.
 - [ ] Everything shows correctly both in the VS Code preview and on your remote.
 - [ ] You can explain what `rng` is for in `Die`, and how the tests use it.
 - [ ] You know which method of `dice.py` is the most complex, by both measures, and why.

@@ -93,6 +93,22 @@ The text in the brackets is shown if the image cannot be, and is read aloud by s
 image shows. Keep images small and cropped to what matters. Prefer a table to a screenshot of numbers: a table can
 be read, searched and copied.
 
+### A caption
+
+Markdown has no caption of its own. Write it as a line in italics directly under the image, with an empty line
+between them, and number the figures so that the text can refer to them:
+
+```markdown
+![Coverage report for the dice package: every line is run by a test](img/coverage.png)
+
+*Figure 1. The coverage report for `dice.py`. Every line is green: the tests run all of it, the error for a die
+with too few sides too.*
+```
+
+It shows the same way in the VS Code preview, on GitLab and on GitHub. The alt text and the caption do different
+jobs: the alt text replaces the image for someone who cannot see it, the caption is for every reader and says what
+to notice. In the text, refer to the figure by its number: "as Figure 1 shows, …".
+
 ## Diagrams with Mermaid
 
 GitLab, GitHub and VS Code (with the extension) draw diagrams from text in a `mermaid` block. A diagram in text is
