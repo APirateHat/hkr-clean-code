@@ -566,7 +566,10 @@ It fails: you have found a bug. Read what pytest says, find the line in `game.py
 they pass. You wrote the test before you fixed the code, so you have seen it fail for the right reason: that is the
 start of the next exercise, test-driven development.
 
-Think about these, and write a few lines on them under *9 Today I learned* in your `report.md`:
+## 14. Your findings on unit tests
+
+Write a few lines under *9 Today I learned* in your `report.md`, on what you saw in this exercise. Some questions to
+start from:
 
 - Coverage ran the line with the bug, and both of its branches. Why did that not find it?
 - What does 100 % coverage tell you, and what does it not? Is a low coverage more or less informative than a high?
