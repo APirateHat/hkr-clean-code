@@ -208,7 +208,11 @@ In Assignment 3, part *4 Results* of your report is a table like yours, of your 
 code, with the commands and the tags that repeat it. Part *6 Discussion* is where you weigh the numbers against your
 experience and the literature, the way you did in steps 4 and 5.
 
-Write a few lines under *9 Today I learned* in your `report.md`:
+## 7. Your findings on metrics
+
+Write a few lines in your `report.md`, under *6 Metrics*, on what you saw in this exercise: what you did, with a commit
+or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some questions to
+start from:
 
 - Which number surprised you most, and what explained it?
 - Which change in 07 made the code better without moving any number?

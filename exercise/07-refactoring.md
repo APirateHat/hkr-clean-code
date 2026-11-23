@@ -239,14 +239,18 @@ git diff --stat 07-before 07-after
 The log should read as a list of named refactorings, each a small step. The diff should show changes in
 `src/pizzeria/` but not in `tests/pizzeria/`: the tests are the same, and they still pass.
 
-Write a few lines under *9 Today I learned* in your `report.md`:
+## 11. Your findings on refactoring
+
+Write a few lines in your `report.md`, under *5 Clean code*, on what you saw in this exercise: what you did, with a
+commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some questions
+to start from:
 
 - Which refactoring made the biggest difference to how easy the code is to read? Which made the smallest?
 - Did a step ever go red? What had you missed, and did you undo or debug?
 - Where did the tests not protect you, and how did you notice?
 
-The names of the smells and the refactorings are what *3 How I worked* in the report asks for. Practise them here,
-so that they come naturally when you write about your own refactoring in Assignment 3.
+Use the names of the smells and the refactorings when you write. Practise them here, so that they come naturally
+when you write about your own refactoring in *8 My own refactoring*.
 
 ## Check and commit
 

@@ -348,7 +348,11 @@ In Assignment 2 your group meets the same problem on a bigger scale: the Yatzy g
 with a Textual user interface and random dice. The order is the same: characterisation tests first, then seams and
 unit tests, small steps with green tests. In Assignment 3 you do the same on your own, and measure the result.
 
-Write a few lines under *9 Today I learned* in your `report.md`:
+## 11. Your findings on testable code
+
+Write a few lines in your `report.md`, under *3 Unit tests*, on what you saw in this exercise: what you did, with a
+commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some questions
+to start from:
 
 - Which of the five problems in step 2 was the hardest to get around, and which seam solved it?
 - Which characterisation tests would you keep now that the unit tests exist, and which would you delete? Why?

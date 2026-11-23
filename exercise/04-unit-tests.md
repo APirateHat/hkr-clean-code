@@ -568,8 +568,9 @@ start of the next exercise, test-driven development.
 
 ## 14. Your findings on unit tests
 
-Write a few lines under *9 Today I learned* in your `report.md`, on what you saw in this exercise. Some questions to
-start from:
+Write a few lines in your `report.md`, under *3 Unit tests*, on what you saw in this exercise: what you did, with a
+commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some questions
+to start from:
 
 - Coverage ran the line with the bug, and both of its branches. Why did that not find it?
 - What does 100 % coverage tell you, and what does it not? Is a low coverage more or less informative than a high?

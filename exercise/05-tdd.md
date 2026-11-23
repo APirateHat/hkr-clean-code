@@ -283,7 +283,11 @@ git log --oneline
 Your history should read as the work went: a refactoring of the tests, then red, green and refactor for each item on
 the list. That is what the teacher looks for in the history of Assignment 2.
 
-Write a few lines under *3 How I worked* or *9 Today I learned* in your `report.md`:
+## 9. Your findings on TDD
+
+Write a few lines in your `report.md`, under *4 TDD*, on what you saw in this exercise: what you did, with a commit or a
+line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some questions to start
+from:
 
 - Where did the tests decide the design: the names, the parameters, the split into `HoldAt` and `play_turn`?
 - Was any step too big, so that you were red for long? What did you do?
