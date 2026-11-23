@@ -224,15 +224,29 @@ game = PigGame(["Ada", "Bo"], die=FakeDie(5, 1))  # when the test creates its ow
 
 The first roll is then a 5, the second a 1.
 
-## 7. Write the tests of the rules
-
-Write the tests of the rules on your list, with the `FakeDie`. Add this as a start:
+Here is the first test of a rule, with a `FakeDie`. Add it to your file and run it:
 
 ```python
 def test_a_roll_adds_to_the_turn_total(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(5)
 
+    game.roll()
 
+    assert game.turn_total == 5
+```
+
+It has three parts, each separated by an empty line:
+
+- **Arrange**: set up what the test needs. The fixture gives the game, and the `FakeDie` decides that the roll is
+  a 5.
+- **Act**: do the one thing the test is about, here a roll.
+- **Assert**: check the result. The die showed a 5, so the turn total is 5.
+
+## 7. Write the tests of the rules
+
+Write the rest of the tests of the rules on your list in the same way. Add this as a start:
+
+```python
 def test_rolls_add_up_during_a_turn(game):
     pytest.fail("write this test")
 
@@ -252,7 +266,6 @@ def test_a_hold_without_any_roll_passes_the_turn(game):
 Use arrange, act, assert, and one behaviour per test: the name says what the test checks, and the test checks
 that and nothing more. For each test, decide first what the die shows, then what the game should look like after.
 
-- **A roll adds to the turn total.** One roll that is not a 1.
 - **Rolls add up during a turn.** Two rolls, and the turn total is their sum.
 - **A 1 loses the turn total and passes the turn.** A roll first, so there is something to lose. Two asserts are
   fine here: they check the two halves of one rule.
@@ -260,20 +273,6 @@ that and nothing more. For each test, decide first what the die shows, then what
 - **A hold without any roll passes the turn.** No `FakeDie` needed.
 
 Try each on your own first. If you are stuck, compare with a solution:
-
-<details>
-<summary>A roll adds to the turn total</summary>
-
-```python
-def test_a_roll_adds_to_the_turn_total(game):
-    game.die = FakeDie(5)
-
-    game.roll()
-
-    assert game.turn_total == 5
-```
-
-</details>
 
 <details>
 <summary>Rolls add up during a turn</summary>
@@ -352,8 +351,8 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
     assert game.turn_total == value
 ```
 
-pytest runs it once per value, and `-v` shows each as its own test. It replaces your
-`test_a_roll_adds_to_the_turn_total` from the last step, which only tried a 5: remove that one.
+pytest runs it once per value, and `-v` shows each as its own test. It replaces the
+`test_a_roll_adds_to_the_turn_total` from step 6, which only tried a 5: remove that one.
 
 ## 9. Write a parametrized test
 
