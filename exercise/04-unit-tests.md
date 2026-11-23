@@ -98,9 +98,9 @@ from the rules in the docstring, then add what the code does beyond them, for ex
 
 Keep the list in a comment at the top of the test file, or in a note of your own, and tick off each line as you go.
 
-## 4. The first tests, and a fixture
+## 4. The first test, and a fixture
 
-Create the directory `tests/pig/` and the file `tests/pig/test_game.py`. Start with the tests of a new game:
+Create the directory `tests/pig/` and the file `tests/pig/test_game.py`. Start with a fixture and one test:
 
 ```python
 """Tests for pig.game."""
@@ -133,7 +133,9 @@ uv run pytest tests/pig -v
 example `-k goal`. `uv run poe test` runs all the tests; when you choose what to run, call pytest directly, since
 `poe test` is pytest with a name.
 
-Now write three tests of a new game yourself. Add them to the file as a start, below the first test:
+## 5. Write the tests of a new game
+
+Now write three tests of a new game yourself. Add this to the file, below the first test, as a start:
 
 ```python
 def test_the_scores_start_at_zero(game):
@@ -194,10 +196,11 @@ The test sets up its own game, and has an empty line between arrange and assert.
 
 </details>
 
-## 5. Control the die
+## 6. Control the die
 
 A test of `roll()` needs to know what the die shows. As in the `dice` example, the game takes the die from outside,
-so a test can give it a stand-in that rolls what the test asks for. Add this class to your test file:
+so a test can give it a stand-in that rolls what the test asks for. Add this class to your test file, below the
+imports:
 
 ```python
 class FakeDie:
@@ -211,13 +214,124 @@ class FakeDie:
 ```
 
 The game only calls `roll()` on its die, so anything with that method will do. Give it to the game in the test,
-`game.die = FakeDie(5, 1)`, or when the game is created, `PigGame(["Ada", "Bo"], die=FakeDie(5, 1))`.
+`game.die = FakeDie(5, 1)`, or when the game is created, `PigGame(["Ada", "Bo"], die=FakeDie(5, 1))`. The first roll
+is then a 5, the second a 1.
 
-Now write the tests of the rules on your list: a roll that adds, rolls that add up during a turn, a 1 that loses the
-turn total and passes the turn, a hold that adds to the score, a hold without any roll. Use arrange, act, assert,
-and one behaviour per test.
+## 7. Write the tests of the rules
 
-## 6. Many cases with `parametrize`
+Write the tests of the rules on your list, with the `FakeDie`. Add this as a start:
+
+```python
+def test_a_roll_adds_to_the_turn_total(game):
+    pytest.fail("write this test")
+
+
+def test_rolls_add_up_during_a_turn(game):
+    pytest.fail("write this test")
+
+
+def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
+    pytest.fail("write this test")
+
+
+def test_a_hold_adds_the_turn_total_to_the_score(game):
+    pytest.fail("write this test")
+
+
+def test_a_hold_without_any_roll_passes_the_turn(game):
+    pytest.fail("write this test")
+```
+
+Use arrange, act, assert, and one behaviour per test: the name says what the test checks, and the test checks
+that and nothing more. For each test, decide first what the die shows, then what the game should look like after.
+
+- **A roll adds to the turn total.** One roll that is not a 1.
+- **Rolls add up during a turn.** Two rolls, and the turn total is their sum.
+- **A 1 loses the turn total and passes the turn.** A roll first, so there is something to lose. Two asserts are
+  fine here: they check the two halves of one rule.
+- **A hold adds the turn total to the score.** A roll, then a hold.
+- **A hold without any roll passes the turn.** No `FakeDie` needed.
+
+Try each on your own first. If you are stuck, compare with a solution:
+
+<details>
+<summary>A roll adds to the turn total</summary>
+
+```python
+def test_a_roll_adds_to_the_turn_total(game):
+    game.die = FakeDie(5)
+
+    game.roll()
+
+    assert game.turn_total == 5
+```
+
+</details>
+
+<details>
+<summary>Rolls add up during a turn</summary>
+
+```python
+def test_rolls_add_up_during_a_turn(game):
+    game.die = FakeDie(5, 3)
+
+    game.roll()
+    game.roll()
+
+    assert game.turn_total == 8
+```
+
+</details>
+
+<details>
+<summary>A 1 loses the turn total and passes the turn</summary>
+
+```python
+def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
+    game.die = FakeDie(5, 1)
+    game.roll()
+
+    game.roll()
+
+    assert game.turn_total == 0
+    assert game.player == "Bo"
+```
+
+The first roll is part of the arrange: it sets up a turn total to lose. The act is the roll of the 1.
+
+</details>
+
+<details>
+<summary>A hold adds the turn total to the score</summary>
+
+```python
+def test_a_hold_adds_the_turn_total_to_the_score(game):
+    game.die = FakeDie(5)
+    game.roll()
+
+    game.hold()
+
+    assert game.scores["Ada"] == 5
+```
+
+</details>
+
+<details>
+<summary>A hold without any roll passes the turn</summary>
+
+```python
+def test_a_hold_without_any_roll_passes_the_turn(game):
+    game.hold()
+
+    assert game.scores["Ada"] == 0
+    assert game.player == "Bo"
+```
+
+Nothing to arrange beyond the fixture, so the test starts with the act.
+
+</details>
+
+## 8. Many cases with `parametrize`
 
 A roll of 2, 3, 4, 5 or 6 should all behave the same. Rather than five copies of one test, give pytest the values:
 
@@ -231,13 +345,46 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
     assert game.turn_total == value
 ```
 
-pytest runs it once per value, and `-v` shows each as its own test.
+pytest runs it once per value, and `-v` shows each as its own test. It replaces your
+`test_a_roll_adds_to_the_turn_total` from the last step, which only tried a 5: remove that one.
 
-Write one parametrized test yourself:
+## 9. Write a parametrized test
 
-- The turn goes round to the first player again, with 2, 3 and 4 players.
+Write one parametrized test yourself: the turn goes round to the first player again, with 2, 3 and 4 players. Add
+this as a start:
 
-## 7. The errors
+```python
+@pytest.mark.parametrize("count", [2, 3, 4])
+def test_the_turn_goes_round_to_the_first_player_again(count):
+    pytest.fail("write this test")
+```
+
+- The fixture has two players, so the test creates a game of its own, with `count` players.
+- A hold without any roll passes the turn, as your last test showed. How many holds bring the turn back to the first
+  player?
+
+Try it on your own first. If you are stuck, compare with a solution:
+
+<details>
+<summary>The turn goes round to the first player again</summary>
+
+```python
+@pytest.mark.parametrize("count", [2, 3, 4])
+def test_the_turn_goes_round_to_the_first_player_again(count):
+    players = [f"Player {n}" for n in range(1, count + 1)]
+    game = PigGame(players)
+
+    for _ in range(count):
+        game.hold()
+
+    assert game.player == "Player 1"
+```
+
+The names are made from `count`, so that one test works for any number of players.
+
+</details>
+
+## 10. The errors
 
 Some games cannot be created, and nothing can be done once the game is over. The code raises an exception, and a
 test checks that it does with `pytest.raises`:
@@ -248,14 +395,116 @@ def test_pig_needs_at_least_two_players():
         PigGame(["Ada"])
 ```
 
-The test passes only if the code inside the `with` raises a `ValueError` whose message matches.
+The test passes only if the code inside the `with` raises a `ValueError` whose message matches. Add it to your file
+and run it.
 
-Write the tests of the errors:
+## 11. Write the tests of the errors
 
-- Every `raise` in `game.py`: read the code to find them all.
-- The cases next to each limit: is zero players handled the same as one?
+Read `game.py` and find every `raise`: each one needs a test. Add this as a start:
 
-## 8. Find what no test runs
+```python
+def test_pig_needs_at_least_two_players_also_with_none():
+    pytest.fail("write this test")
+
+
+def test_the_players_need_different_names():
+    pytest.fail("write this test")
+
+
+def test_the_goal_must_be_at_least_1():
+    pytest.fail("write this test")
+
+
+def test_a_goal_of_1_is_allowed():
+    pytest.fail("write this test")
+
+
+def test_no_roll_after_the_game_is_over(game):
+    pytest.fail("write this test")
+
+
+def test_no_hold_after_the_game_is_over(game):
+    pytest.fail("write this test")
+```
+
+- **The limits.** A test of a limit tries both sides of it: zero players as well as one, a goal of 0 that is refused
+  and a goal of 1 that is allowed.
+- **The message.** `match` checks part of the message, so that the test knows it is this error and not another
+  `ValueError`. Copy a few words from the `raise` in `game.py`.
+- **After the game is over.** Play a game to its end first, in the arrange: with the goal 20 in the fixture, a few
+  rolls of 6 and a hold. Which exception does `game.py` raise then?
+
+Try each on your own first. If you are stuck, compare with a solution:
+
+<details>
+<summary>At least two players, also with none</summary>
+
+```python
+def test_pig_needs_at_least_two_players_also_with_none():
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame([])
+```
+
+</details>
+
+<details>
+<summary>The players need different names</summary>
+
+```python
+def test_the_players_need_different_names():
+    with pytest.raises(ValueError, match="different names"):
+        PigGame(["Ada", "Ada"])
+```
+
+</details>
+
+<details>
+<summary>The goal must be at least 1, and 1 is allowed</summary>
+
+```python
+def test_the_goal_must_be_at_least_1():
+    with pytest.raises(ValueError, match="at least 1"):
+        PigGame(["Ada", "Bo"], goal=0)
+
+
+def test_a_goal_of_1_is_allowed():
+    game = PigGame(["Ada", "Bo"], goal=1)
+
+    assert game.goal == 1
+```
+
+</details>
+
+<details>
+<summary>No roll or hold after the game is over</summary>
+
+```python
+def test_no_roll_after_the_game_is_over(game):
+    game.die = FakeDie(6, 6, 6, 6)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.roll()
+
+
+def test_no_hold_after_the_game_is_over(game):
+    game.die = FakeDie(6, 6, 6, 6)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.hold()
+```
+
+Four sixes are 24, over the goal of 20, so Ada wins on the hold. The two tests share their arrange: a second
+fixture, `won_game`, could hold it.
+
+</details>
+
+## 12. Find what no test runs
 
 Make the coverage report in HTML, as in [03 Markdown](03-markdown.md):
 
@@ -271,7 +520,7 @@ test made.
 
 Write the tests that are missing until `src/pig/game.py` has 100 % coverage, lines and branches.
 
-## 9. Full coverage, and still a bug
+## 13. Full coverage, and still a bug
 
 You have 100 % coverage. Every line has run, and every `if` has gone both ways. Is the code right?
 
