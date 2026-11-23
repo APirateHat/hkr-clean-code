@@ -123,21 +123,76 @@ def test_the_first_player_starts(game):
 A *fixture* is a function that sets up what the tests need. pytest calls it for each test that has a parameter with
 its name, so every test gets a new game of its own.
 
-Add three tests of a new game:
-
-- The scores start at zero.
-- A new game is not over.
-- The goal is 100 when none is given. The fixture gives a goal, so this test creates a game of its own.
-
-Run them:
+Run the test:
 
 ```bash
 uv run pytest tests/pig -v
 ```
 
-`-v` lists each test by name. Run only the tests whose names contain a word with `-k`, for example `-k goal`.
-`uv run poe test` runs all the tests; when you choose what to run, call pytest directly, since `poe test` is pytest
-with a name.
+`-v` lists each test by name, with `PASSED` or `FAILED`. Run only the tests whose names contain a word with `-k`, for
+example `-k goal`. `uv run poe test` runs all the tests; when you choose what to run, call pytest directly, since
+`poe test` is pytest with a name.
+
+Now write three tests of a new game yourself. Add them to the file as a start, below the first test:
+
+```python
+def test_the_scores_start_at_zero(game):
+    pytest.fail("write this test")
+
+
+def test_a_new_game_is_not_over(game):
+    pytest.fail("write this test")
+
+
+def test_the_goal_is_100_when_none_is_given():
+    pytest.fail("write this test")
+```
+
+Run the tests: the three new ones fail, with your message. `pytest.fail` marks a test that is not written yet, so
+it cannot pass by mistake. Replace it, one test at a time, with what the test checks, and run the tests after each:
+
+- **The scores start at zero.** What does `game.scores` hold for a new game?
+- **A new game is not over.** Which method of `PigGame` tells you?
+- **The goal is 100 when none is given.** The fixture gives a goal, so this test creates a game of its own, without
+  one, and does not take `game` as a parameter.
+
+Try each on your own first. If you are stuck, compare with a solution:
+
+<details>
+<summary>The scores start at zero</summary>
+
+```python
+def test_the_scores_start_at_zero(game):
+    assert game.scores == {"Ada": 0, "Bo": 0}
+```
+
+Comparing the whole dict checks both players, and that there are no others.
+
+</details>
+
+<details>
+<summary>A new game is not over</summary>
+
+```python
+def test_a_new_game_is_not_over(game):
+    assert not game.is_over()
+```
+
+</details>
+
+<details>
+<summary>The goal is 100 when none is given</summary>
+
+```python
+def test_the_goal_is_100_when_none_is_given():
+    game = PigGame(["Ada", "Bo"])
+
+    assert game.goal == 100
+```
+
+The test sets up its own game, and has an empty line between arrange and assert.
+
+</details>
 
 ## 5. Control the die
 
