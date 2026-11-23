@@ -351,8 +351,16 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
     assert game.turn_total == value
 ```
 
-pytest runs it once per value, and `-v` shows each as its own test. It replaces the
-`test_a_roll_adds_to_the_turn_total` from step 6, which only tried a 5: remove that one.
+pytest runs it once per value: the parameter `value` gets 2 the first time, then 3, and so on. The test covers
+what `test_a_roll_adds_to_the_turn_total` from step 6 did, which only tried a 5.
+
+In `tests/pig/test_game.py`, replace `test_a_roll_adds_to_the_turn_total` with this test. Then run the tests:
+
+```bash
+uv run pytest tests/pig -v -k roll_from
+```
+
+`-v` shows each value as a test of its own, such as `test_a_roll_from_2_to_6_adds_to_the_turn_total[2]`.
 
 ## 9. Write a parametrized test
 
