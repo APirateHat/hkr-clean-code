@@ -129,6 +129,8 @@ uv run pytest tests/pig -v
 ```
 
 `-v` lists each test by name. Run only the tests whose names contain a word with `-k`, for example `-k goal`.
+`uv run poe test` runs all the tests; when you choose what to run, call pytest directly, since `poe test` is pytest
+with a name.
 
 ## 5. Control the die
 
