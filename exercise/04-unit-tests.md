@@ -121,8 +121,15 @@ def test_the_first_player_starts(game):
 ```
 
 A *fixture* is a function that sets up what the tests need. pytest calls it for each test that has a parameter with
-its name, so every test gets a new game of its own. Add a test that the scores start at zero, one that a new game is
-not over, and one that the goal is 100 when none is given. Run them:
+its name, so every test gets a new game of its own.
+
+Add three tests of a new game:
+
+- The scores start at zero.
+- A new game is not over.
+- The goal is 100 when none is given. The fixture gives a goal, so this test creates a game of its own.
+
+Run them:
 
 ```bash
 uv run pytest tests/pig -v
