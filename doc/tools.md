@@ -173,7 +173,8 @@ improvement in Assignment 3. For example: `uv run poe metrics > metrics-before.t
 | `git diff` | What you changed and not yet staged |
 
 Commit your own work before you pull from `upstream`, and never edit `doc/` or `exercise/`. See
-[02 Get ready](../exercise/02-get-ready.md) for why.
+[02 Get ready](../exercise/02-get-ready.md) for why. More, also on branches and merge requests in a group:
+[Git: the commands we use, and working in a group](git.md).
 
 ## When something goes wrong
 
