@@ -1,8 +1,10 @@
 # Writing the report for Assignment 3
 
-The report in Assignment 3 is a short *technical report*: it tells a reader what you did to a piece of code, what
-you measured, and what you make of it. This article explains what each part should contain, how to write it, and
-the criteria each part is graded against. What you hand in and how is in the assignment in Canvas.
+The report in Assignment 3 is *your view on clean code*: what you think makes code clean and sustainable, and why,
+backed by what you did in the course. It is an argument, written in the first person, that rests on evidence only
+you have: your commits, your tests, your numbers, your mistakes, and your group's work in Assignment 2. This article
+explains what each part should contain, how to write it, and how it is graded. What you hand in and how is in the
+assignment in Canvas.
 
 ## Get started
 
@@ -11,147 +13,146 @@ The template is [`doc/report-template.md`](report-template.md). You copy it to t
 
 ```bash
 cp doc/report-template.md report.md
-git add report.md
-git commit -m "Report: start from the template"
 ```
 
 Never write in `doc/report-template.md` itself: it belongs to the template and may be updated. Put the images of
-your report in a directory `img/` in the root. Write the report as you go, not at the end: a few notes in each part
-after each working session are worth far more than your memory of them two weeks later.
+your report in a directory `img/` in the root.
+
+**Write the report as you go.** Most exercises end with a step *Your findings on ...*, that tells you which chapter
+to add a few lines to. Bullets are fine while you work; you rewrite them into prose at the end. A few notes after
+each exercise are worth far more than your memory of them weeks later, and a report that has grown in the history of
+`report.md` over the weeks shows that the work is your own.
+
+| Exercise | Chapter |
+|---|---|
+| 03 Markdown | 1 What I think clean code is, version 1, and 2 The project and its tools |
+| 04 Unit tests, 06 Hard-to-test code | 3 Unit tests |
+| 05 TDD | 4 TDD |
+| 07 Refactoring | 5 Clean code |
+| 08 Measure | 6 Metrics |
+| 09 Assignment 3 | 8 My own refactoring |
+| Assignment 2 | 7 Teamwork in Assignment 2, and evidence for every concept chapter |
+
+## Evidence
+
+Every claim about your own work needs evidence that only you have, and that the reader can check:
+
+- **A commit**, linked, with its short SHA: "the red test came first ([`3f2a9c1`](https://...))".
+- **A line of code**, as a short excerpt or a link to the line on GitLab or GitHub.
+- **A number you measured**, with the command and the version of the code (a commit or a tag).
+- **A mistake you made**, and how you found it: a test that went red, a bug the coverage did not show.
+- **Something your group discussed or decided**, with the merge request or the commit where it shows.
+
+A general definition without an example of your own does not count. "Small functions are easier to test" is a
+claim anyone can write; "`score_upper` went from 40 lines to 6, and its tests from none to twelve ([`a81c0d4`](...))"
+is evidence. When you link to your group's repo from Assignment 2, make sure the teacher can read it.
 
 ## How the report is graded
 
-The grade is U, 3, 4 or 5. Five parts of the report, and the video, each have criteria for 3, 4 and 5, given
-under each part below. The criteria for 4 come in addition to those for 3, and those for 5 in addition to those
-for 4. Where a part has no criterion for 4 or 5, meeting the one for 3 is enough for every grade.
+The grade is U, 3, 4 or 5.
 
-**Your grade is the highest level that every part reaches.** One part at 3 makes the grade 3, however good the
-others are, so a report that is even across the parts pays off.
+| Grade | Criteria |
+|---|---|
+| 3 | Every chapter has content, and the comments are gone. Each concept chapter (2–6) has at least one piece of evidence from your own work, an open question, and a position of your own on it. Version 1 and version 2 are there, the teamwork is described with evidence from the history, and your own refactoring is done and described. The text refers to at least one source from the course and one from outside it, and every source is in *11 References*. The code passes `uv run poe check`. |
+| 4 | As for 3, plus one optional part. The chapters hang together: the text shows how one concept made another possible, for example how the tests made the refactoring safe, and how the metrics did, or did not, show it. |
+| 5 | As for 4, plus one more optional part, or one done in depth. The text is well written, and takes a position where your experience and the literature disagree. |
 
-The graded parts are *2 The code before*, *3 How I worked*, *4 Results*, *5 Clean code and programming principles*,
-*6 Discussion* and the video. In addition, for any grade:
+The grade is U if something required for 3 is missing, or the work is not your own as the assignment in Canvas
+describes. You then get feedback and can hand in again at a re-examination.
 
-- Every part of the template has content, and the comments are gone.
-- The text refers to at least four sources, and every one of them is in *8 References*.
-- The code you refactored passes `uv run poe check`.
-- The work is your own, as the assignment in Canvas describes.
-
-The grade is U if one of these is missing, or if a part does not meet its criterion for 3. You then get feedback
-and can hand in again at a re-examination.
+Grade 3 is within reach for everyone who does the exercises and writes the *Your findings* steps as they go: most of
+the material is then already there.
 
 ## Who you write for
 
 Write for a fellow student who knows Python and has taken a programming course, but has not seen your code or this
-assignment. They should be able to follow what you did, check your numbers and judge your conclusions without
-asking you. That reader decides most choices: explain the terms the course introduced (cyclomatic complexity,
-characterisation test) the first time you use them, show code rather than describe it, and give numbers rather than
-adjectives.
+course. They should be able to follow what you did, check your evidence and judge your positions without asking you.
+Explain the terms the course introduced (characterisation test, cyclomatic complexity, seam) the first time you use
+them, show code rather than describe it, and give numbers rather than adjectives.
 
-A technical report is factual and to the point. You may write "I", since it is your work; avoid filler such as
-"in today's society, code is everywhere".
+Write "I", since it is your view. Avoid filler such as "in today's society, code is everywhere", and avoid general
+praise of good practice: the reader wants to know what *you* saw and what *you* think.
 
 ## The parts, one by one
 
-The headings are fixed and numbered. The rough lengths below are for guidance; the whole report is often 6–10 pages
-when printed, figures and tables included.
+The headings are fixed and numbered. The whole report is often 5–7 pages when printed, figures and tables included.
 
-### Name, email, program and video
+### Name, email, program, group and video
 
-At the top, where the reader looks first. Make sure the video link works for someone who is not logged in.
+At the top, where the reader looks first. Make sure the links work for someone who is not logged in.
 
-### 1 Introduction (half a page)
+### 1 What I think clean code is, version 1 (a paragraph)
 
-What the report is about: the code you worked with, the question you look into, and how the report is organised.
-The question can be as simple as "how much more sustainable did the code become, and how well do the metrics show
-it?". End with one or two sentences on what the reader will find, so they know where the report is going.
+Written at the end of exercise 03, before the course has said much about clean code, and committed then. You do not
+change it afterwards: there is no right answer, and its point is to show where you started. The commit shows when
+it was written.
 
-### 2 The code before (1 page)
+### 2–6 The concept chapters (about half a page to a page each)
 
-The starting point: Assignment 2's code base and the code for your own refactoring. What does it do, and what made
-it hard to read, test and change? Show a short excerpt of each problem, not whole files. The figures belong in
-Results; here you describe what you saw when you read the code.
+*2 The project and its tools*, *3 Unit tests*, *4 TDD*, *5 Clean code* and *6 Metrics* have the same three parts:
 
-| Grade | Criterion |
+- **What I did.** What you did with the concept, in the exercises and in Assignment 2, with evidence. Choose the one
+  or two examples that say the most, rather than all of them.
+- **An open question.** A question about the concept that the textbook does not settle, and that your work gave you
+  reason to think about. Choose one of the questions below, or ask your own.
+- **What I think now.** Your position on the question, argued from your evidence, with a source from the course (a
+  lecture, a slide deck, an article in `doc/`) and preferably one from outside it.
+
+Questions to start from:
+
+| Chapter | Open questions |
 |---|---|
-| 3 | Both code bases are described, with what made them hard to read, test and change, and short excerpts. |
-| 4 | The problems are named with the course's concepts, the code smells (*long function*, *duplicated code*, *mixed responsibilities*, *magic numbers*), each with an excerpt. |
-| 5 | As for 4. |
+| 2 The project and its tools | Which tool would you keep in your next project, and which would you swap for one of the alternatives we did not choose? Did a tool ever stop you from doing something you should have done, or let you get away with something you should not? |
+| 3 Unit tests | Which tests found the bugs: the tests through the user interface, or the unit tests? Which tests survived the refactoring, and which had to change? What does 100 % coverage tell you, and what does it not? |
+| 4 TDD | Was your red commit real test-first, or did you know the code already? When did writing the test first slow you down, and would you work that way in a hackathon? |
+| 5 Clean code | Show a place where you broke a rule on purpose, and defend it. Would a new member of your group read your code after the refactoring faster than before? |
+| 6 Metrics | Which number improved without the code getting better? Which metric would you drop, and which would you keep in a real project? |
 
-### 3 How I worked (1–2 pages)
+### 7 Teamwork in Assignment 2 (half a page to a page)
 
-How you got from before to after:
+How your group split the work, worked in one repo, and talked to each other: the branches and merge requests, the
+reviews, the conflicts, in Git and between people. Back it with the history:
 
-- How you put the code under test: which characterisation tests, what was hard to test, and the seams you opened.
-- The refactorings, in the order you made them, with their names where they have one (*extract function*, *replace
-  magic number with constant*, *introduce parameter*). Show one or two of them as before-and-after excerpts.
-- The tools: which commands you ran, and the settings if you changed any.
-- How the commit history shows the work. Link to a few commits rather than retelling all of them.
+```bash
+git shortlog -sn --no-merges
+git log --oneline --graph
+```
 
-The test of this part: could another student repeat your steps from it?
+Say what your own part was, and what you would do differently in the next group project.
 
-| Grade | Criterion |
-|---|---|
-| 3 | The tests and the refactorings are described in the order you made them, so that another student could repeat them. The commit history shows small steps with the tests green, and the code is clearly easier to read and change than before. |
-| 4 | Each refactoring is motivated by the problem it solves, a named code smell, and the text shows how the tests made the change safe. |
-| 5 | The text shows deliberate trade-offs: what you chose not to change, or to solve differently, and why. |
+### 8 My own refactoring (about a page)
 
-### 4 Results (1–2 pages)
+A small refactoring of your own, in this repo: a piece of code you put under test and made cleaner. Not large, but
+complete:
 
-The measurements, before and after, in tables. Typical measures: cyclomatic and cognitive complexity of the worst
-functions, maintainability index per file, linter warnings, test coverage, number of lines, number of tests. Say
-how you measured (the command, the version of the code: a commit or a tag), so that someone else can repeat it.
+- The code before, and what made it hard to read, test or change, named with the code smells from 07.
+- The tests you put around it first, and how you checked that they test something.
+- The refactorings, in small steps with the tests green, named, a commit each.
+- The code after, and the numbers before and after, measured as in 08, with the tags.
 
-Describe what the numbers show ("the most complex function went from 14 to 4"), but save the interpretation for the
-Discussion. A table with a short paragraph of text is easier to read than either alone.
+Link the commits and the tags. The chapter can be evidence in *5 Clean code* and *6 Metrics* too: point to it from
+there rather than telling it twice.
 
-| Grade | Criterion |
-|---|---|
-| 3 | The measurements before and after, of both code bases, are in tables, with the commands and the versions of the code that repeat them. |
-| 4 | The text explains what each measure captures, and points out the changes that matter most. |
-| 5 | As for 4. |
+### 9 Optional parts (for grade 4 and 5)
 
-### 5 Clean code and programming principles (1–2 pages)
+Each optional part is a piece of work of its own, with evidence, and a few paragraphs on what it showed you. Choose
+from:
 
-What makes code clean and sustainable, in your own words, and how it shows in your code. Start from the lectures
-*Good and clean code* and *Software development philosophies and principles*: what "clean code" means, and the
-principles programmers use to argue for one solution over another, such as DRY, KISS, YAGNI, separation of concerns
-and the Zen of Python. Choose the principles that matter in your code, and refer to the sources.
+- **A larger refactoring**: the code in [09 Assignment 3](../exercise/09-assignment-3.md), all the way, measured
+  before and after.
+- **Try an alternative**: a tool we did not choose, against ours, on the same code: `unittest` against pytest, make
+  against poe, pip and venv against uv, pylint against ruff.
+- **A TDD kata**: a small problem solved test first, where the history shows red, green, refactor.
+- **Your own code from another course**: the course's tools on it, and what they show.
 
-The strongest examples are your own: a piece of code that broke a principle and how your refactoring fixed it, or a
-place where following one principle meant giving up another, such as removing duplication (DRY) at the cost of a
-harder-to-read abstraction (KISS).
+Leave the chapter out if you do none.
 
-| Grade | Criterion |
-|---|---|
-| 3 | Clean code, and at least three principles from the lectures, are described in your own words, with references. |
-| 4 | Each principle is connected to a concrete example in your own code or in the group's code from Assignment 2. |
-| 5 | The text discusses where the principles pull in different directions in your code, how you chose between them, and sets your choice against the literature. |
+### 10 What I think clean code is, version 2 (half a page)
 
-### 6 Discussion (1–2 pages)
+Written last. What you think clean code is now, set next to version 1: what changed, what did not, and why. Point
+to the chapters, and the evidence, that changed your mind. If nothing changed, say why your first view held up.
 
-The heart of the report. What do your results say about sustainable code, and what do they not say? Questions to
-start from:
-
-- Did the code become easier to read, test and change, in your own experience? Do the numbers agree?
-- Which measures told you something useful, and which were misleading or easy to game?
-- What did the tests make possible, and where did they get in the way?
-- What does the literature (the lectures' sources, books, articles) say, and does your experience match it?
-
-Weigh the three against each other: your measurements, your experience and the literature. Disagreements between
-them are the most interesting things to write about.
-
-| Grade | Criterion |
-|---|---|
-| 3 | The text discusses what the results mean for sustainable code, with support from the literature. |
-| 4 | The discussion builds on your own results: what the measurements show and where they fall short, with examples from your code. |
-| 5 | The discussion weighs your measurements, your experience and the literature against each other, and reaches conclusions of its own, including where they disagree. |
-
-### 7 Conclusions (half a page)
-
-Short answers to the question in the Introduction, and what you would do differently next time. No new material
-here: everything you conclude should be backed by what you wrote earlier in the report.
-
-### 8 References
+### 11 References
 
 The sources you refer to in the text, in one consistent style. A simple author-year style works well:
 
@@ -159,7 +160,7 @@ The sources you refer to in the text, in one consistent style. A simple author-y
 Refactoring is "a change made to the internal structure of software to make it easier to understand and cheaper
 to modify without changing its observable behavior" (Fowler, 2018, ch. 2).
 
-## 8 References
+## 11 References
 
 - Fowler, M. (2018). *Refactoring: Improving the Design of Existing Code* (2nd ed.). Addison-Wesley.
 - Campbell, G. A. (2017). *Cognitive Complexity*. SonarSource.
@@ -167,45 +168,39 @@ to modify without changing its observable behavior" (Fowler, 2018, ch. 2).
 ```
 
 Each source in the list is referred to in the text, and each reference in the text is in the list. A web page needs
-its author or organisation, title, year and address. Tool documentation counts as a source when you use what it
-says.
-
-### 9 Today I learned (a few lines)
-
-What you take with you from the course, in your own words: an insight, a habit you will keep, something that
-surprised you. This part is personal and short.
+its author or organisation, title, year and address. The course's lectures, slide decks and articles in `doc/`
+count as sources, and so does tool documentation when you use what it says.
 
 ## The video
 
-The video is the oral part: 5–7 minutes where you show your code before and after and present your main
-conclusions. Record your screen and your voice, with your face if you like (OBS Studio is free, and so is the
-screen recording built into Windows and macOS). Show code and numbers rather than slides full of text, and keep to
-the time. Upload it where the teacher can watch it through the link, for example YouTube as *unlisted*.
-
-| Grade | Criterion |
-|---|---|
-| 3 | The video is 5–7 minutes, shows your code before and after, and presents your main conclusions. |
-| 4 | As for 3. |
-| 5 | As for 3. |
+The video is the oral part: 5–7 minutes where you present your view on clean code and show two pieces of your
+evidence on the screen, for example a commit, a test or a table of numbers, and say what they show. Record your
+screen and your voice, with your face if you like (OBS Studio is free, and so is the screen recording built into
+Windows and macOS). Show code and history rather than slides full of text, and keep to the time. Upload it where the
+teacher can watch it through the link, for example YouTube as *unlisted*.
 
 ## Markdown
 
 The report is a Markdown file, which GitLab and GitHub show as a formatted page. Everything you need for it, from
-headings and code to tables, images and Mermaid diagrams, is in [Markdown: what you need](markdown.md), and you
-practise it in [03 Markdown](../exercise/03-markdown.md). Check the report on your remote as well as in the editor,
-since that is where the teacher reads it.
+headings and code to tables, images, captions, links to commits and references, is in
+[Markdown: what you need](markdown.md), and you practise it in [03 Markdown](../exercise/03-markdown.md). Check the
+report on your remote as well as in the editor, since that is where the teacher reads it.
 
 ## Before you hand in
 
-- [ ] Every part has content, under the template's headings, and the comments are gone.
-- [ ] Your name, email, program and a working link to the video are at the top.
-- [ ] Go through the criteria under each part: which level does each part reach?
-- [ ] Every number in Results can be repeated: the command and the version of the code are given.
-- [ ] At least four sources are referred to, and every one of them is in References, and the other way round.
+- [ ] Every chapter has content, under the template's headings, and the comments are gone.
+- [ ] Version 1 is as you committed it in exercise 03.
+- [ ] Each concept chapter has evidence from your own work, an open question and your position on it.
+- [ ] The links to commits, lines and your group's repo work for someone who is not logged in.
+- [ ] Your own refactoring is committed and tagged, and `uv run poe check` passes.
+- [ ] Sources from the course and from outside it are referred to, and every one of them is in References, and the
+      other way round.
+- [ ] Your name, email, program, group and a working link to the video are at the top.
 - [ ] The report looks right on GitLab or GitHub: tables, code, images and diagrams.
 - [ ] Everything is committed and pushed, and the repo can be read through the link you hand in.
 
 ## Read more
 
 - [Markdown: what you need](markdown.md), with links to the Markdown and Mermaid documentation.
+- [Git: the commands we use, and working in a group](git.md), for the history you use as evidence.
 - OBS Studio, screen recording: https://obsproject.com/

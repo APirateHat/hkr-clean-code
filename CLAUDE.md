@@ -13,8 +13,9 @@ The examination has two parts that touch this repo:
 
 - **Assignment 2** is done in a group, in a separate repo, and examined at an oral seminar. The exercises here give
   the skills it needs.
-- **Assignment 3** is individual and done in this repo: the student refactors a small piece of code (tests,
-  refactoring, measurements before and after) and writes a technical report in `report.md`, with a short video.
+- **Assignment 3** is individual and done in this repo: a report in `report.md`, *my view on clean code*, written
+  as the exercises go and backed by the student's own evidence (commits, tests, numbers, Assignment 2), with a small
+  refactoring of their own and a short video.
 
 The week plan, the assignments and the deadlines are in Canvas.
 
@@ -24,7 +25,8 @@ The week plan, the assignments and the deadlines are in Canvas.
   reading instructions. Updated from the template with `git pull upstream main`.
 - `doc/`: articles and reading instructions, updated the same way.
 - `report.md`: the student's report for Assignment 3, copied from `doc/report-template.md` (fixed headings);
-  `doc/writing-the-report.md` explains what each part should contain.
+  `doc/writing-the-report.md` explains what each part should contain. The report is the student's own words: ask
+  questions and give feedback, do not write it.
 
 Prefer the course's own material when you explain or point to something, so the answer matches what the course does
 (its tools, names and conventions). Read the exercise the student is working on before you answer.

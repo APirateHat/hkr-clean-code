@@ -63,7 +63,7 @@ Refactoring changes the structure of the code without changing what it does (Fow
 Each source in the list is referred to in the text, and each reference in the text is in the list. For a web page,
 add the address, as a link. Markdown also has footnotes, `[^1]`, shown on GitLab and GitHub but not in the VS Code
 preview without an extension: the author-year style works everywhere. How the report does it:
-[References in the report](writing-the-report.md#8-references).
+[References in the report](writing-the-report.md#11-references).
 
 ## Code
 
