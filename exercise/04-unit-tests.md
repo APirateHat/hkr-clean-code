@@ -37,10 +37,22 @@ git pull --no-edit upstream main
 uv sync
 ```
 
-## 1. Play the game by hand
+## 1. Play the game
 
-The game is in `src/pig/game.py`. Read the docstring of `PigGame`: it has the rules. Then play a few turns in the
-Python interpreter, which runs each line you type:
+Start with the game as a program, the way you ran the dice in 02:
+
+```bash
+uv run python -m pig_cli
+```
+
+Play a game against the computer: `r` to roll, `h` to hold, `Ctrl-C` to quit in the middle. This is a quick version
+of Pig in the terminal, which you come back to in [06](06-hard-to-test-code.md). It has its own copy of the rules.
+
+## 2. Play the rules by hand
+
+The code you test in this exercise is the rules alone, without a user interface: `src/pig/game.py`. Read the
+docstring of `PigGame`. It is the specification: where the game and the docstring disagree, the docstring is right.
+Then play a few turns in the Python interpreter, which runs each line you type:
 
 ```bash
 uv run python
@@ -69,11 +81,11 @@ when you roll or hold after the game is over, and when you create a game with on
 <summary>Nothing happens in Git Bash when you start <code>uv run python</code></summary>
 
 Some versions of Git Bash cannot run an interactive program directly. Start it through `winpty`, which comes with
-Git Bash: `winpty uv run python`. Or use the terminal in VS Code.
+Git Bash: `winpty uv run python`, or `winpty uv run python -m pig_cli` for the game. Or use the terminal in VS Code.
 
 </details>
 
-## 2. Make a test list
+## 3. Make a test list
 
 Read `game.py` through, and write down what to test, one line per behaviour, before you write any test. Start
 from the rules in the docstring, then add what the code does beyond them, for example:
@@ -86,7 +98,7 @@ from the rules in the docstring, then add what the code does beyond them, for ex
 
 Keep the list in a comment at the top of the test file, or in a note of your own, and tick off each line as you go.
 
-## 3. The first tests, and a fixture
+## 4. The first tests, and a fixture
 
 Create the directory `tests/pig/` and the file `tests/pig/test_game.py`. Start with the tests of a new game:
 
@@ -118,7 +130,7 @@ uv run pytest tests/pig -v
 
 `-v` lists each test by name. Run only the tests whose names contain a word with `-k`, for example `-k goal`.
 
-## 4. Control the die
+## 5. Control the die
 
 A test of `roll()` needs to know what the die shows. As in the `dice` example, the game takes the die from outside,
 so a test can give it a stand-in that rolls what the test asks for. Add this class to your test file:
@@ -141,7 +153,7 @@ Now write the tests of the rules on your list: a roll that adds, rolls that add 
 turn total and passes the turn, a hold that adds to the score, a hold without any roll. Use arrange, act, assert,
 and one behaviour per test.
 
-## 5. Many cases with `parametrize`
+## 6. Many cases with `parametrize`
 
 A roll of 2, 3, 4, 5 or 6 should all behave the same. Rather than five copies of one test, give pytest the values:
 
@@ -158,7 +170,7 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
 pytest runs it once per value, and `-v` shows each as its own test. Use `parametrize` once more yourself: that the
 turn goes round to the first player again, with 2, 3 and 4 players.
 
-## 6. The errors
+## 7. The errors
 
 Some games cannot be created, and nothing can be done once the game is over. The code raises an exception, and a
 test checks that it does with `pytest.raises`:
@@ -172,7 +184,7 @@ def test_pig_needs_at_least_two_players():
 The test passes only if the code inside the `with` raises a `ValueError` whose message matches. Test every
 `raise` in `game.py`, and the cases next to each limit: is zero players handled the same as one?
 
-## 7. Find what no test runs
+## 8. Find what no test runs
 
 Make the coverage report in HTML, as in [03 Markdown](03-markdown.md):
 
@@ -188,7 +200,7 @@ test made.
 
 Write the tests that are missing until `src/pig/game.py` has 100 % coverage, lines and branches.
 
-## 8. Full coverage, and still a bug
+## 9. Full coverage, and still a bug
 
 You have 100 % coverage. Every line has run, and every `if` has gone both ways. Is the code right?
 

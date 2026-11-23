@@ -36,9 +36,9 @@ git pull --no-edit upstream main
 uv sync
 ```
 
-The code is a new package, `src/pig_cli/`. It does not use your `pig` package; it has its own copy of the rules, as
-code written in a hurry often has. From now on it is yours: you change it in this exercise, and the template never
-changes it again.
+The code is the game you played at the start of [04](04-unit-tests.md), the package `src/pig_cli/`. It does not use
+your `pig` package; it has its own copy of the rules, as code written in a hurry often has. From now on it is yours:
+you change it in this exercise, and the template never changes it again.
 
 ## 1. Play the game
 
