@@ -176,8 +176,11 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
     assert game.turn_total == value
 ```
 
-pytest runs it once per value, and `-v` shows each as its own test. Use `parametrize` once more yourself: that the
-turn goes round to the first player again, with 2, 3 and 4 players.
+pytest runs it once per value, and `-v` shows each as its own test.
+
+Write one parametrized test yourself:
+
+- The turn goes round to the first player again, with 2, 3 and 4 players.
 
 ## 7. The errors
 
@@ -190,8 +193,12 @@ def test_pig_needs_at_least_two_players():
         PigGame(["Ada"])
 ```
 
-The test passes only if the code inside the `with` raises a `ValueError` whose message matches. Test every
-`raise` in `game.py`, and the cases next to each limit: is zero players handled the same as one?
+The test passes only if the code inside the `with` raises a `ValueError` whose message matches.
+
+Write the tests of the errors:
+
+- Every `raise` in `game.py`: read the code to find them all.
+- The cases next to each limit: is zero players handled the same as one?
 
 ## 8. Find what no test runs
 
