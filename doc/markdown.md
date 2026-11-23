@@ -47,6 +47,24 @@ A [link to a page](https://docs.pytest.org/) and a [link to a file in the repo](
 A link to a file in the repo is written relative to the file you write in, so it works both on your computer and
 on your remote. From `doc/` to the code you go up one level first: `../src/dice/dice.py`.
 
+### References to sources
+
+When you build on what someone else wrote, refer to the source in the text and list it at the end of the document.
+Markdown has no system for this, so write it by hand in a simple author-year style:
+
+```markdown
+Refactoring changes the structure of the code without changing what it does (Fowler, 2018).
+
+## References
+
+- Fowler, M. (2018). *Refactoring: Improving the Design of Existing Code* (2nd ed.). Addison-Wesley.
+```
+
+Each source in the list is referred to in the text, and each reference in the text is in the list. For a web page,
+add the address, as a link. Markdown also has footnotes, `[^1]`, shown on GitLab and GitHub but not in the VS Code
+preview without an extension: the author-year style works everywhere. How the report does it:
+[References in the report](writing-the-report.md#8-references).
+
 ## Code
 
 Code goes in a *fenced block*, three backticks before and after, with the language after the opening fence. That
