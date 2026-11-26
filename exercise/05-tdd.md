@@ -44,6 +44,15 @@ green. `strict=True` makes the opposite an error: when your code makes the test 
 2. **Green.** Write the code and remove the mark. Run: the test passes. Commit.
 3. **Refactor.** With every test green, as usual. Commit.
 
+You run the tests many times in each cycle. The commands, to come back to:
+
+```bash
+uv run pytest tests/pig -v                # the tests of pig, one line per test
+uv run pytest tests/pig -v -k hold_at     # only the tests whose name contains hold_at
+uv run pytest tests/pig -v --runxfail     # as if no test were marked xfail
+uv run poe check                          # lint, format and all the tests: before each commit
+```
+
 The mark hides why a test fails, and a typo in the test makes it fail too: that is why you run it without the mark
 first. To see the real failure again later, `uv run pytest tests/pig --runxfail` ignores the mark. In Assignment 2,
 your group's history should show the new feature built the same way: a commit that adds the mark, then a commit that
@@ -93,7 +102,13 @@ def test_a_one_loses_the_turn_total(game, fake_die):
     game.die = fake_die(5, 1)
 ```
 
-Run the tests: they pass, as before. Commit:
+Run the tests:
+
+```bash
+uv run pytest tests/pig -v
+```
+
+They pass, as before. Commit:
 
 ```bash
 git add tests/pig/
@@ -187,8 +202,14 @@ class HoldAt:
         raise NotImplementedError
 ```
 
-Run the test again. Now it fails inside the test, on `NotImplementedError`: the decision is missing, and that is
-what the test asks for. Mark the test as expected to fail:
+Run the test again:
+
+```bash
+uv run pytest tests/pig -v
+```
+
+Now it fails inside the test, on `NotImplementedError`: the decision is missing, and that is what the test asks for.
+Mark the test as expected to fail:
 
 ```python
 @pytest.mark.xfail(strict=True, reason="HoldAt does not decide yet")
@@ -196,7 +217,8 @@ def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
     assert HoldAt(20).wants_to_roll(game)
 ```
 
-Run it: `XFAIL`, and `uv run poe check` passes. Commit the red step, the test and the skeleton together:
+Run it again, with the same command: the test is `XFAIL`, and the run is green. Commit the red step, the test and the
+skeleton together:
 
 ```bash
 uv run poe check
@@ -211,7 +233,13 @@ git commit -m "Red: HoldAt rolls when the turn total is 0"
 ```
 
 `return True` looks like cheating, and it is on purpose (*fake it*): the test passes, and the next test will force
-real code. Remove the mark from the test, and run the tests: they pass. Had you left the mark, pytest would say so:
+real code. Remove the mark from the test, and run the tests:
+
+```bash
+uv run pytest tests/pig -v
+```
+
+They pass. Had you left the mark, pytest would say so:
 
 ```text
 [XPASS(strict)] HoldAt does not decide yet
@@ -265,8 +293,8 @@ with two small methods, one for each reason. Then look at the tests: are there t
 value, which `parametrize` could make one? Do the names say what should happen? Add type hints and docstrings to
 `computer.py`, as in `game.py`.
 
-Run the tests after each change; they stay green all the way. A refactoring that turns a test red was not a
-refactoring: undo it and take a smaller step. Commit:
+Run the tests after each change, `uv run pytest tests/pig -v`; they stay green all the way. A refactoring that turns
+a test red was not a refactoring: undo it and take a smaller step. Commit:
 
 ```bash
 uv run poe check
