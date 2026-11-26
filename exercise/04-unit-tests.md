@@ -621,11 +621,35 @@ Run it:
 uv run pytest tests/pig -v -k exactly
 ```
 
-It fails: you have found a bug. Read what pytest says, find the line in `game.py`, fix it, and run the tests until
-they pass. You wrote the test before you fixed the code, so you have seen it fail for the right reason: that is the
-start of the next exercise, test-driven development.
+It fails: you have found a bug. Read what pytest says: which value did the test expect, and which did it get?
 
-## 14. Your findings on unit tests
+## 14. Fix the bug
+
+Open `src/pig/game.py`, and find the line in `hold` that decides whether the player has won. Why does a score of 20
+not win when the goal is 20? Fix the line, and run all the tests of `pig`:
+
+```bash
+uv run pytest tests/pig -v
+```
+
+They should all pass: the new test, which shows that the bug is gone, and the old ones, which show that the fix broke
+nothing else.
+
+<details>
+<summary>The fix</summary>
+
+The game compares with `>`, so the score has to pass the goal, not reach it. It should be `>=`:
+
+```python
+        if self.scores[self.player] >= self.goal:
+```
+
+</details>
+
+You wrote the test before you fixed the code, so you have seen it fail for the right reason: that is the start of the
+next exercise, test-driven development.
+
+## 15. Your findings on unit tests
 
 Write a few lines in your `report.md`, under *3 Unit tests*, on what you saw in this exercise: what you did, with a
 commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some questions
