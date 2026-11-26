@@ -168,8 +168,9 @@ is merged unless it is green. TDD is one way to get that suite; it is not the on
   *characterisation tests* that pin down what it does, then refactor under their protection. The new feature you add
   is built with TDD, and your commit history shows it: a commit with a failing test, a commit that makes it pass, a
   commit that refactors.
-- A useful habit for the history: commit at each green, and when you want to show the red step, commit the failing
-  test on its own with a message that says so.
+- A useful habit for the history: commit each step, with a message that starts with it. The red commit marks the
+  failing test `@pytest.mark.xfail(strict=True)`, so that `poe check` stays green, and the green commit removes the
+  mark with the code. [05 TDD](../exercise/05-tdd.md) shows how.
 
 ## Read more
 

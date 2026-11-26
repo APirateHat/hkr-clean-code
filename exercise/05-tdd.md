@@ -26,9 +26,28 @@ Green: HoldAt rolls below its limit
 Refactor: name the two reasons to hold
 ```
 
-A red commit has a failing test, so `uv run poe check` fails on it: that is the point of it. Run `uv run poe lint` and
-`uv run poe format-check` before a red commit, and push only after a green one, so that your remote always ends on
-working code. In Assignment 2, your group's history should show the new feature built the same way.
+A red commit has a test that fails, but every commit should still pass `uv run poe check`, so that you can push after
+each step, and the others in a group never pull broken code. pytest has a mark for that, `xfail`, *expected to fail*:
+
+```python
+@pytest.mark.xfail(strict=True, reason="HoldAt does not hold yet")
+def test_hold_at_20_holds_when_the_turn_total_is_20(game):
+    ...
+```
+
+pytest still runs the test. It fails, as expected, and is reported as `XFAIL` instead of `FAILED`, so the run stays
+green. `strict=True` makes the opposite an error: when your code makes the test pass, pytest reports
+`XPASS(strict)` and fails, until you remove the mark. A cycle then goes:
+
+1. **Red.** Write the test and run it: `FAILED`. Read the message, and check that it fails for the reason you expect.
+   Then add the mark, run again, `XFAIL`, and commit.
+2. **Green.** Write the code and remove the mark. Run: the test passes. Commit.
+3. **Refactor.** With every test green, as usual. Commit.
+
+The mark hides why a test fails, and a typo in the test makes it fail too: that is why you run it without the mark
+first. To see the real failure again later, `uv run pytest tests/pig --runxfail` ignores the mark. In Assignment 2,
+your group's history should show the new feature built the same way: a commit that adds the mark, then a commit that
+removes it with the code.
 
 ## Before you start
 
@@ -140,16 +159,21 @@ def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
     assert HoldAt(20).wants_to_roll(game)
 ```
 
-Run it, `uv run pytest tests/pig -v`. It fails: there is no `pig.computer`. That is a fine first red; read the
-message, it says exactly what is missing. Commit the red step:
+Run it:
 
 ```bash
-uv run poe lint
-git add tests/pig/test_computer.py
-git commit -m "Red: HoldAt rolls when the turn total is 0"
+uv run pytest tests/pig -v
 ```
 
-**Green.** Create `src/pig/computer.py` with the simplest code that makes the test pass:
+It fails before the test even runs: pytest cannot import the file, since there is no `pig.computer`.
+
+```text
+E   ModuleNotFoundError: No module named 'pig.computer'
+```
+
+That is a fine first red, and the message says exactly what is missing. But an `xfail` mark cannot help here: the
+mark is on the test, and pytest never gets that far. Give the test something to call, a *skeleton*. Create
+`src/pig/computer.py` with the class and the method that the test asks for, and no logic at all:
 
 ```python
 """Computer players for Pig."""
@@ -160,16 +184,47 @@ class HoldAt:
         self.limit = limit
 
     def wants_to_roll(self, game):
+        raise NotImplementedError
+```
+
+Run the test again. Now it fails inside the test, on `NotImplementedError`: the decision is missing, and that is
+what the test asks for. Mark the test as expected to fail:
+
+```python
+@pytest.mark.xfail(strict=True, reason="HoldAt does not decide yet")
+def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
+    assert HoldAt(20).wants_to_roll(game)
+```
+
+Run it: `XFAIL`, and `uv run poe check` passes. Commit the red step, the test and the skeleton together:
+
+```bash
+uv run poe check
+git add tests/pig/test_computer.py src/pig/computer.py
+git commit -m "Red: HoldAt rolls when the turn total is 0"
+```
+
+**Green.** Make the test pass with the simplest code. In `wants_to_roll`, replace `raise NotImplementedError` with:
+
+```python
         return True
 ```
 
 `return True` looks like cheating, and it is on purpose (*fake it*): the test passes, and the next test will force
-real code. Run the tests, then commit the green step:
+real code. Remove the mark from the test, and run the tests: they pass. Had you left the mark, pytest would say so:
+
+```text
+[XPASS(strict)] HoldAt does not decide yet
+FAILED tests/pig/test_computer.py::test_hold_at_20_rolls_when_the_turn_total_is_0
+```
+
+Commit the green step, the code and the test without its mark. Every commit passes `check`, so you can push:
 
 ```bash
 uv run poe check
-git add src/pig/computer.py
+git add src/pig/computer.py tests/pig/test_computer.py
 git commit -m "Green: HoldAt rolls when the turn total is 0"
+git push
 ```
 
 **Refactor.** Look at the code and the test: is there a name to improve, something duplicated? Not yet. Go on to
@@ -177,19 +232,21 @@ the next item.
 
 ## 4. Red, green, through the list
 
-Take items 2–7 one at a time, each in its own cycle: write the test, see it fail, commit red; make it pass, commit
-green; refactor if there is something to improve, and commit that too. Some hints:
+Take items 2–7 one at a time, each in its own cycle: write the test, see it fail and read why, mark it and commit
+red; make it pass, remove the mark and commit green; refactor if there is something to improve, and commit that too.
+Some hints:
 
 - **Item 2** makes `return True` wrong, so you need a real comparison. Set the situation in the arrange part of the
-  test, `game.turn_total = 20`.
-- **Item 3** may pass at once, and so may items 5 and 7. A test that passes at once is fine, it confirms the design
-  rather than drives it, but check that it can fail: move the edge of your comparison for a moment (`<` to `<=`, or
-  `>=` to `>`) and see a test go red. Commit the test as a green step. It is a good place for
-  `parametrize`.
+  test, `game.turn_total = 20`. The module and the method exist now, so the test fails on its `assert`, and the mark
+  works at once.
+- **Item 3** may pass at once, and so may items 5 and 7. A test that passes at once is not red, and if you mark it,
+  `XPASS(strict)` tells you so. It is still fine, it confirms the design rather than drives it, but check that it can
+  fail: move the edge of your comparison for a moment (`<` to `<=`, or `>=` to `>`) and see a test go red. Commit the
+  test without a mark, as a green step. It is a good place for `parametrize`.
 - **Item 4** is a default value for `limit`.
 - **Item 6** needs the player's score: `game.scores[game.player]` and `game.goal`. Item 7 checks the edge next to it.
-  The condition may get longer than the 120 characters ruff allows: break it over lines inside parentheses, or leave
-  it to the refactoring in step 5, which splits it.
+  The condition may get longer than the 100 characters ruff allows in this repo: break it over lines inside
+  parentheses, or leave it to the refactoring in step 5, which splits it.
 
 Keep the steps small. If a test needs more than a few lines of new code, the step is too big: write a smaller test
 first.
@@ -219,7 +276,16 @@ git commit -m "Refactor: name the two reasons to hold"
 
 ## 6. Play a turn
 
-Now the function that plays a turn, items 8–11, in the same cycle. Import it in the test file, and use the fake die:
+Now the function that plays a turn, items 8–11, in the same cycle. Import it in the test file, next to `HoldAt`. The
+first test meets the same problem as in step 3: while `play_turn` does not exist, the import stops the whole file,
+and every test in it errors. Add a skeleton to `computer.py` first, then mark the test:
+
+```python
+def play_turn(game, strategy):
+    raise NotImplementedError
+```
+
+The first test, with the fake die:
 
 ```python
 def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
@@ -281,7 +347,13 @@ git log --oneline
 ```
 
 Your history should read as the work went: a refactoring of the tests, then red, green and refactor for each item on
-the list. That is what the teacher looks for in the history of Assignment 2.
+the list. The commits that add or remove an `xfail` mark show the cycles on their own:
+
+```bash
+git log --oneline -G xfail -- tests/pig
+```
+
+A red, then its green, item after item. That is what the teacher looks for in the history of Assignment 2.
 
 ## 9. Your findings on TDD
 
@@ -310,7 +382,8 @@ git push
 - [ ] `FakeDie` is in `tests/pig/conftest.py`, and both test files use it through the `fake_die` fixture.
 - [ ] `tests/pig/test_computer.py` has a test for each item on the list, and they pass.
 - [ ] `src/pig/computer.py` has `HoldAt` and `play_turn`, with names that say why the player holds.
-- [ ] `git log --oneline` shows red, green and refactor commits, one cycle after another.
+- [ ] `git log --oneline` shows red, green and refactor commits, one cycle after another. Each red commit adds an
+      `xfail(strict=True)` mark, and the green commit after it removes it.
 - [ ] `uv run poe coverage` shows 100 % for `src/pig/computer.py`.
 - [ ] You know which of your strategies wins most, and how you found out.
 - [ ] `uv run poe check` passes, and your commits are pushed.
@@ -319,6 +392,7 @@ git push
 
 - [Test-driven development](../doc/test-driven-development.md), the cycle, an example, and the research
 - [Unit testing with pytest](../doc/unit-testing.md), fixtures and `conftest.py`
+- pytest, `xfail` and `--runxfail`: https://docs.pytest.org/en/stable/how-to/skipping.html
 - Kent Beck, *Test-Driven Development: By Example* (Addison-Wesley, 2002)
 - Kent Beck, Canon TDD: https://tidyfirst.substack.com/p/canon-tdd
 - Martin Fowler, Test Driven Development: https://martinfowler.com/bliki/TestDrivenDevelopment.html
