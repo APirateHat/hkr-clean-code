@@ -75,7 +75,7 @@ praise of good practice: the reader wants to know what *you* saw and what *you* 
 
 ## The parts, one by one
 
-The headings are fixed and numbered. The whole report is often 5 to 7 pages when printed, figures and tables included.
+The headings are fixed and numbered. The whole report is often 5 to 10 pages when printed, figures and tables included.
 
 ### Name, email, program, group and video
 
