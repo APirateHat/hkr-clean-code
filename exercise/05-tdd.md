@@ -395,9 +395,14 @@ def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
     assert game.player == "Bo"
 ```
 
-The fake die makes the turn the same every time: it rolls 6, 6 and 6 (18, under the limit), then 4 (22), and holds.
-If `play_turn` rolls once too often, the fake die runs out of values and the test fails with an `IndexError`: that
-is a useful failure too. Run the tests:
+The fake die gives the values 6, 6, 6 and 4, in that order, so the turn is the same every time. After three sixes
+the turn total is 18, under the limit, so the player rolls again. The 4 makes it 22, and the player holds.
+
+The fake die has only those four values. If your `play_turn` asks for a fifth roll, for example because it does not
+stop at the limit, the fake die has no value left to give, and the test fails with
+`IndexError: pop from empty list`. That error means that `play_turn` rolled too many times.
+
+Run the tests:
 
 ```bash
 uv run pytest tests/pig -v
