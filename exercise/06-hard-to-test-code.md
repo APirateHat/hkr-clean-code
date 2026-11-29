@@ -119,7 +119,31 @@ Delete the naive test; you start over in the next step, in a file of its own.
 
 The safest place to start is from the outside: run the whole program, as a player would, and look only at what it
 prints. pytest has two built-in fixtures for that. `monkeypatch` replaces something for one test and puts it back
-afterwards, and `capsys` captures what the code printed. Create `tests/pig_cli/test_characterisation.py`:
+afterwards, and `capsys` captures what the code printed. Here they are on their own, on a function much smaller than
+the game:
+
+```python
+import random
+
+
+def roll_and_print():
+    print("You rolled a", random.randint(1, 6))
+
+
+def test_roll_and_print(monkeypatch, capsys):
+    monkeypatch.setattr("random.randint", lambda a, b: 4)
+
+    roll_and_print()
+
+    assert capsys.readouterr().out == "You rolled a 4\n"
+```
+
+The test asks for the fixtures by naming them as parameters. `monkeypatch.setattr` takes the name of what to replace
+and what to put there, here a function that always returns 4; when the test is over, `random.randint` is the real one
+again. `capsys.readouterr().out` is everything printed so far.
+
+The harness for the game does the same, with three things replaced instead of one. Create
+`tests/pig_cli/test_characterisation.py`:
 
 ```python
 """Characterisation tests for pig_cli: they pin down what the game does today, bugs and all."""
