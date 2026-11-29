@@ -113,7 +113,7 @@ that makes it hard to test. You should find at least these:
 | `time.sleep(0.5)` | Each roll of the computer makes the tests half a second slower |
 | `scores`, a global | The functions return nothing; the result is in a global that one test leaves behind for the next |
 
-Delete the naive test; you start over in the next step, in a file of its own.
+Delete the naive test; you start over in a file of its own.
 
 ## 3. A harness for the whole game
 
@@ -227,8 +227,8 @@ Run the test again: it passes. You have pinned down one path through the game.
 
 Write a test for each of these, in the same way. When the output is long and the test is about its end, check only
 that part, with `assert output.endswith(...)` or `assert "..." in output`. ruff allows 100 characters per line, and
-`uv run poe format` does not split a long string: split it yourself into several strings inside parentheses, as in
-step 4.
+`uv run poe format` does not split a long string: split it yourself into several strings inside parentheses, one
+line each.
 
 - A 1 loses the turn total, for you and for the computer.
 - An answer that is neither `r` nor `h`. What does the game do with `x`, an empty answer, `H`, ` h `? Use
@@ -241,7 +241,7 @@ step 4.
 
 Some of what you find may look like a bug: any answer but `h` rolls, and `Y` quits although the question offers `y`.
 A characterisation test pins it down anyway, with a name that says what happens, such as
-`test_any_answer_but_h_rolls`. Whether it is a bug is a decision for later, with a test that shows it first, as in 04.
+`test_any_answer_but_h_rolls`. Whether it is a bug is a decision for later, with a test that shows it first.
 Changing behaviour and changing structure are different steps.
 
 Run the coverage, and look at the line for `src/pig_cli/play.py`:
@@ -431,7 +431,7 @@ Write a few lines in your `report.md`, under *3 Unit tests*, on what you saw in 
 commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some questions
 to start from:
 
-- Which of the five problems in step 2 was the hardest to get around, and which seam solved it?
+- Which of the things that made the code hard to test was the hardest to get around, and which seam solved it?
 - Which characterisation tests would you keep now that the unit tests exist, and which would you delete? Why?
 - When is `monkeypatch` the right tool, and when is it a sign that the code should change?
 
