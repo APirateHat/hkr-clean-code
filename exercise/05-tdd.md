@@ -307,9 +307,10 @@ first.
 
 ## 5. Refactor, with the tests green
 
-After item 7 all the tests are green, and it is time to clean up. Read your code as someone who has not seen it.
-Below are three things to look at, one at a time. Change what your code needs, and commit each change. Run the tests
-after each change; they stay green all the way:
+After item 7 all the tests are green, and it is time to clean up. A *refactoring* changes how the code is written, its
+names and its parts, but not what it does. Read your code as someone who has not seen it. Below are three things to look
+at, one at a time. Change what your code needs, and commit each change. Run the tests after each change; they stay green
+all the way:
 
 ```bash
 uv run pytest tests/pig -v
