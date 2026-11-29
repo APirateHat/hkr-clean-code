@@ -271,7 +271,7 @@ when you write about your own refactoring in *8 My own refactoring*.
 ```bash
 uv run poe check
 git add report.md
-git commit -m "Report: today I learned, refactoring the receipt"
+git commit -m "Report: my findings on refactoring the receipt"
 git push
 git push origin 07-after
 ```
