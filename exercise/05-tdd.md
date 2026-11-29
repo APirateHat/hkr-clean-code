@@ -469,6 +469,8 @@ the turn to Bo.
 
 ## 7. A whole game
 
+### The last test
+
 Item 12 puts it together: two computer players play until someone wins. The die is real here, so the test cannot
 know who wins, only that the game ends and that the winner reached the goal:
 
@@ -483,25 +485,51 @@ def test_a_game_between_two_computer_players_ends():
     assert game.scores[game.winner] >= 100
 ```
 
-Then use your code for something: which is the better strategy, holding at 20 or at 25? Let them play 1000 games in
-the interpreter, `uv run python`:
+### Which strategy is best?
+
+Then use your code for something: which is the better strategy, holding at 20 or at 25? Write a small program that
+lets them play 1000 games and counts the wins. Create `src/pig/tournament.py`:
 
 ```python
+"""Let two computer players play many games of Pig, and count the wins."""
+
 from pig.computer import HoldAt, play_turn
 from pig.game import PigGame
 
-wins = {20: 0, 25: 0}
-for n in range(1000):
-    names = ["twenty", "twenty-five"] if n % 2 == 0 else ["twenty-five", "twenty"]
-    game = PigGame(names)
-    players = {"twenty": HoldAt(20), "twenty-five": HoldAt(25)}
-    while not game.is_over():
-        play_turn(game, players[game.player])
-    wins[players[game.winner].limit] += 1
-print(wins)
+GAMES = 1000
+LIMITS = (20, 25)
+
+
+def main() -> None:
+    wins = {limit: 0 for limit in LIMITS}
+    for n in range(GAMES):
+        limits = LIMITS if n % 2 == 0 else LIMITS[::-1]
+        players = {f"hold at {limit}": HoldAt(limit) for limit in limits}
+        game = PigGame(list(players))
+        while not game.is_over():
+            play_turn(game, players[game.player])
+        wins[players[game.winner].limit] += 1
+    print(wins)
+
+
+if __name__ == "__main__":
+    main()
 ```
 
-The two take turns to start, since the first player has an advantage. Try other limits. Which wins most?
+The two take turns to start, since the first player has an advantage. Run the program:
+
+```bash
+uv run python -m pig.tournament
+```
+
+It prints the wins for each limit, for example `{20: 521, 25: 479}`. Change `LIMITS` and run it again. Which limit
+wins most? Commit the program when you are done:
+
+```bash
+uv run poe check
+git add src/pig/tournament.py
+git commit -m "A tournament between two computer players"
+```
 
 ## 8. Look at the history
 
