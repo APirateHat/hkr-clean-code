@@ -117,6 +117,8 @@ git commit -m "Refactor: share the fake die through conftest.py"
 
 ## 2. The feature and the test list
 
+### The feature
+
 The computer player is a *strategy*: an object that looks at the game and decides whether the current player rolls
 again. A well-known one for Pig is *hold at 20*: roll until the turn total is 20 or more, then hold. You build two
 things:
@@ -134,6 +136,8 @@ from pig.computer import HoldAt, play_turn
 game = PigGame(["Ada", "Bo"])
 play_turn(game, HoldAt(20))  # Ada's turn, played by the computer
 ```
+
+### The test list
 
 Each item on the test list is a behaviour, and becomes a test. The items go from the simplest case to the hardest, and
 each asks for a little more code than the one before, so take them in order. In the list, *rolls* means that
