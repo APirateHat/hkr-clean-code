@@ -216,10 +216,12 @@ report on your remote as well as in the editor, since that is where the teacher 
 - [ ] Version 1 is as you committed it in exercise 03.
 - [ ] Each concept chapter has evidence from your own work, an open question and your position on it.
 - [ ] The links to commits, lines and your group's repo work for someone who is not logged in.
-- [ ] Your own refactoring is committed and tagged, and `uv run poe check` passes.
+- [ ] Your own refactoring is committed, the tags `a3-before` and `a3-after` are pushed, and `uv run poe check`
+      passes.
 - [ ] Sources from the course and from outside it are referred to, and every one of them is in References, and the
       other way round.
-- [ ] Your name, email, program, group and a working link to the video are at the top.
+- [ ] Your name, email, program, group and a link to the video are at the top, and the video plays for
+      someone who is not logged in.
 - [ ] The report looks right on GitLab or GitHub: tables, code, images and diagrams.
 - [ ] Everything is committed and pushed, and the repo can be read through the link you hand in.
 
