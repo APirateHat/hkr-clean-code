@@ -112,17 +112,25 @@ Questions to start from:
 | 6 Clean code | Show a place where you broke a rule on purpose, and defend it. Would a new member of your group read your code after the refactoring faster than before? |
 | 7 Metrics | Which number improved without the code getting better? Which metric would you drop, and which would you keep in a real project? |
 
-### 8 Teamwork in Assignment 2 (half a page to a page)
+### 8 Teamwork in Assignment 2 (about a page)
 
-How your group split the work, worked in one repo, and talked to each other: the branches and merge requests, the
-reviews, the conflicts, in Git and between people. Back it with the history:
+Your own observations of your work and your group's work in Assignment 2. Not a log of who did what, but what you
+saw:
+
+- **Your part,** and how the group split the work and worked in one repo: the branches, the merge requests and the
+  reviews.
+- **What was hard or a challenge,** in the code or between you: a merge conflict, a test that would not go green, a
+  decision you disagreed on, a part that took longer than planned. What you did about it.
+- **A part of your own work you are pleased with,** and why: a test, a seam, a review comment, a fix.
+- **What you would do differently** in the next group project.
+
+Write it from your diary, and back it with the history of the group's repo, with links to commits and merge
+requests:
 
 ```bash
 git shortlog -sn --no-merges
 git log --oneline --graph
 ```
-
-Say what your own part was, and what you would do differently in the next group project.
 
 ### 9 My own refactoring (about a page)
 

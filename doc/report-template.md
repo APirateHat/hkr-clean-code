@@ -98,8 +98,8 @@ characterisation tests, seams, test doubles and monkeypatch.
 ## 8 Teamwork in Assignment 2
 
 <!--
-How your group split the work, worked in one repo (branches, merge requests, reviews, conflicts) and talked to each
-other. Back it with the history: `git shortlog -sn` and `git log --oneline --graph`. What was your own part?
+What you saw of your own and your group's work: what was hard or a challenge, in the code and between you, and a
+part of your own work you are pleased with. From your diary and the group's history.
 -->
 
 ## 9 My own refactoring
