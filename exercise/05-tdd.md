@@ -118,8 +118,15 @@ git commit -m "Refactor: share the fake die through conftest.py"
 ## 2. The feature and the test list
 
 The computer player is a *strategy*: an object that looks at the game and decides whether the current player rolls
-again. A well-known one for Pig is *hold at 20*: roll until the turn total is 20 or more, then hold. A function plays
-a whole turn with a strategy. When you are done, it can be used like this:
+again. A well-known one for Pig is *hold at 20*: roll until the turn total is 20 or more, then hold. You build two
+things:
+
+- `HoldAt(limit)`, the strategy. Its method `wants_to_roll(game)` returns `True` when the player should roll again,
+  and `False` when the player should hold.
+- `play_turn(game, strategy)`, a function that plays the current player's turn: it rolls as long as the strategy
+  wants to, and then holds.
+
+When you are done, they can be used like this:
 
 ```python
 from pig.computer import HoldAt, play_turn
@@ -128,7 +135,10 @@ game = PigGame(["Ada", "Bo"])
 play_turn(game, HoldAt(20))  # Ada's turn, played by the computer
 ```
 
-The test list, in the order to take it:
+In 04 you made a test list from the rules of the game. Here you get one. Each item is a behaviour, and becomes a
+test. The items go from the simplest case to the hardest, and each asks for a little more code than the one before,
+so take them in order. In the list, *rolls* means that `wants_to_roll` returns `True`, and *holds* that it returns
+`False`:
 
 ```text
 HoldAt
@@ -143,20 +153,26 @@ HoldAt
 play_turn
   8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give a score of 22, and it is Bo's turn
   9. stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
- 10. returns the values it rolled
+ 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
  11. can win the game: score 95, a 6, and Ada has won
  12. two computer players play a whole game to the end
 ```
 
-Put the list as a comment at the top of the test file, and tick off each item as it turns green. Add an item when
-you think of a case the list does not have.
+You put the list at the top of the test file in the next step.
 
 ## 3. The first cycle
 
-**Red.** Create `tests/pig/test_computer.py` with a fixture for a game and the first test:
+**Red.** Create `tests/pig/test_computer.py` with the test list from step 2 as a comment, a fixture for a game and
+the first test:
 
 ```python
 """Tests for pig.computer: a computer player for Pig, built test first."""
+
+# The test list. Tick off each item as it turns green, [ ] to [x]:
+#
+# [ ] 1. HoldAt(20) rolls when the turn total is 0
+# [ ] 2. HoldAt(20) holds when the turn total is 20
+# ... the rest of the list from step 2, one line per item
 
 import pytest
 
@@ -174,7 +190,7 @@ def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
     assert HoldAt(20).wants_to_roll(game)
 ```
 
-Run it:
+Add an item to the list when you think of a case it does not have. Then run the test:
 
 ```bash
 uv run pytest tests/pig -v
