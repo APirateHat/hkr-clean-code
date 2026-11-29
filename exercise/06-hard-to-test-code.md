@@ -337,7 +337,13 @@ pass any function that returns a number. You could pass a `random.Random` instea
 longer calls `random.randint`, the characterisation tests stop reaching it, and you would have to move them to the
 new seam in the same step. Choose the seam that keeps the old tests working, and take the smaller step.
 
-Commit when the tests are green: `Refactor: pass in the die and the pause`.
+Commit when the tests are green:
+
+```bash
+uv run poe check
+git add src/pig_cli/play.py
+git commit -m "Refactor: pass in the die and the pause"
+```
 
 ## 9. Seam 3: input, output and the global score
 
