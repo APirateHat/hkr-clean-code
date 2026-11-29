@@ -1,6 +1,7 @@
 # Exercises
 
-Do them in order; each builds on the ones before. An exercise marked *optional* is extra. New exercises arrive from
+Work through all of them, in order; each builds on the ones before, and you need them to do Assignment 2 and 3.
+They are not assessed or graded, but they come with your submission of Assignment 3, since they are in this repo. An exercise marked *optional* is extra. New exercises arrive from
 the template during the course: pull them with `git pull upstream main`.
 
 ## Get started
