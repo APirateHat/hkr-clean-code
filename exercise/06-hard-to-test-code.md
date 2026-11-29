@@ -400,9 +400,14 @@ Look at your two test files side by side. Run only the unit tests with coverage:
 uv run pytest tests/pig_cli/test_play.py --cov=pig_cli.play --cov-report=term-missing
 ```
 
-What do they not reach?
-Probably `main()` and the defaults that connect the game to the real keyboard, screen and dice. That is the thin
-layer at the edge, and it is what the characterisation tests are still good for.
+Or see it line by line in the browser: make the report in HTML, open `htmlcov/index.html` and click `play.py`.
+
+```bash
+uv run pytest tests/pig_cli/test_play.py --cov=pig_cli.play --cov-report=html
+```
+
+What do they not reach? Probably `main()` and the defaults that connect the game to the real keyboard, screen and
+dice. That is the thin layer at the edge, and it is what the characterisation tests are still good for.
 
 When is which tool the right one?
 
