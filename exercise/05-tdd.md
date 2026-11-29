@@ -307,18 +307,9 @@ first.
 
 ## 5. Refactor, with the tests green
 
-After item 7 all the tests are green, and it is time to clean up. Your `wants_to_roll` probably asks two questions
-in one condition, something like this, although yours may look different:
-
-```python
-def wants_to_roll(self, game):
-    return (
-        game.turn_total < self.limit and game.scores[game.player] + game.turn_total < game.goal
-    )
-```
-
-It works, but the reader has to work out why the player holds. Make the three refactorings below, one at a time,
-and commit each. Run the tests after each change; they stay green all the way:
+After item 7 all the tests are green, and it is time to clean up. Read your code as someone who has not seen it.
+Below are three things to look at, one at a time. Change what your code needs, and commit each change. Run the tests
+after each change; they stay green all the way:
 
 ```bash
 uv run pytest tests/pig -v
@@ -328,12 +319,26 @@ A refactoring that turns a test red was not a refactoring: undo it and take a sm
 
 ### Name the two reasons to hold
 
-Give each reason a small method with a name that says it, so that `wants_to_roll` reads as the rule:
+The player holds for one of two reasons: the turn total has reached the limit, or holding would win the game. Can a
+reader of `wants_to_roll` see the two reasons, or do they have to work them out from the comparisons? Give each
+reason a name, so that `wants_to_roll` reads as the rule. A small method per reason is one way:
 
 ```python
 def wants_to_roll(self, game):
     return not (self._reached_the_limit(game) or self._holding_wins(game))
 ```
+
+A local variable per reason is another:
+
+```python
+def wants_to_roll(self, game):
+    reached_the_limit = game.turn_total >= self.limit
+    holding_wins = game.scores[game.player] + game.turn_total >= game.goal
+    return not (reached_the_limit or holding_wins)
+```
+
+Whether your code has one long condition or an `if` per reason, the change is the same: the comparisons get names.
+If your code already reads that way, leave it.
 
 ```bash
 uv run poe check
@@ -344,7 +349,7 @@ git commit -m "Refactor: name the two reasons to hold"
 ### Tidy the tests
 
 Read `tests/pig/test_computer.py` through. Are there tests that are the same but for a value, which `parametrize`
-could make one? Do the names say what should happen?
+could make one? Do the names say what should happen? Change what needs it, or go on if nothing does.
 
 ```bash
 uv run poe check
