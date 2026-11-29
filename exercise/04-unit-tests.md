@@ -1,9 +1,9 @@
 # 04 Unit tests and coverage: test the game of Pig
 
 You get the rules of a small dice game, Pig, as code without any tests. You play it by hand to learn the rules, then
-write the unit tests for it with pytest: one rule per test, the start of a game, the errors, and the edge cases. You
-use the coverage report to find what no test runs yet, and then find out why full coverage does not mean that the
-code is right. It takes about 1.5 to 2 hours. The exercises after this one build on the same game.
+write the unit tests for it with pytest: one rule per test, the start of a game, the errors, and the edge cases. You use
+the coverage report to find what no test runs yet, and then find out why full coverage does not mean that the code is
+right. The exercises after this one build on the same game.
 
 ## Background
 

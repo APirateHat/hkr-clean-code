@@ -3,8 +3,8 @@
 You get a small program that works but was written without a thought for tests: Pig in the terminal, you against the
 computer, with `input()` and `print()` mixed into the rules, and dice from `random` called directly. You first put it
 under test as it is, with *characterisation tests* that pin down what it does today. Then you open *seams* in small
-steps, so that the logic can be unit tested without tricks, and the first tests stay green all the way. That is the
-work your group does on the code in Assignment 2. It takes about 2 hours.
+steps, so that the logic can be unit tested without tricks, and the first tests stay green all the way. That is the work
+your group does on the code in Assignment 2.
 
 ## Background
 

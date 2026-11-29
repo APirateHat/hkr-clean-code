@@ -1,8 +1,8 @@
 # 05 TDD: a computer player, test first
 
-You add a new feature to your game of Pig: a computer player that decides when to roll and when to hold. You build
-it test first, in the cycle red, green, refactor, from a test list you are given, and you commit each step so that
-your history shows how you worked. That is how the new feature in Assignment 2 is built. It takes about 1.5 to 2 hours.
+You add a new feature to your game of Pig: a computer player that decides when to roll and when to hold. You build it
+test first, in the cycle red, green, refactor, from a test list you are given, and you commit each step so that your
+history shows how you worked. That is how the new feature in Assignment 2 is built.
 
 ## Background
 

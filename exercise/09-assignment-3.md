@@ -1,9 +1,9 @@
 # 09 Assignment 3: get started with the quiz
 
-Assignment 3 asks you to take a piece of poorly written code, put it under test, refactor it and measure it before
-and after. This exercise gives you that code, a quiz game for the terminal, and takes you through the first steps:
-you play it, read it, measure it and mark where you start, and write your first characterisation test. The rest is
-the assignment, and your own work. The exercise takes about 1.5 hours.
+Assignment 3 asks you to take a piece of poorly written code, put it under test, refactor it and measure it before and
+after. This exercise gives you that code, a quiz game for the terminal, and takes you through the first steps: you play
+it, read it, measure it and mark where you start, and write your first characterisation test. The rest is the
+assignment, and your own work.
 
 ## Background
 

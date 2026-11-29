@@ -3,8 +3,7 @@
 You write a short Markdown document about the `dice` example in your repo: what the code does, a piece of it, its
 measurements in a table, a screenshot of its test coverage, and two diagrams. You learn the Markdown you need for
 READMEs and for the report in Assignment 3, and you get to know the example code, the tests and the tools a little
-better on the way. Last, you set up the report itself, so that you can write in it as the course goes. It takes about
-45 to 60 minutes.
+better on the way. Last, you set up the report itself, so that you can write in it as the course goes.
 
 ## Background
 

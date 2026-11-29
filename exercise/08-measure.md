@@ -1,9 +1,8 @@
 # 08 Measure the code: the receipt before and after
 
 You measure the pizzeria receipt from 07 as it was before your refactoring and as it is now, with the tools in your
-repo, and put the numbers side by side in a table. Then you find out what the numbers say about the code, and, just
-as important, what they do not say. That is the Results part of your report in Assignment 3, in practice. It takes
-about 1.5 hours.
+repo, and put the numbers side by side in a table. Then you find out what the numbers say about the code, and, just as
+important, what they do not say. That is the Results part of your report in Assignment 3, in practice.
 
 ## Background
 

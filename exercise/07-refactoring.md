@@ -1,9 +1,9 @@
 # 07 Refactoring in small steps: the pizzeria receipt
 
-You get a short piece of code that works and has good tests, but was written in a hurry: the receipt of a pizzeria.
-You find its *code smells*, name them, and remove them one *refactoring* at a time, with the tests green after every
-step and a commit for each. You learn the names that programmers use for smells and refactorings, the ones your
-report in Assignment 3 asks for. It takes about 2 hours.
+You get a short piece of code that works and has good tests, but was written in a hurry: the receipt of a pizzeria. You
+find its *code smells*, name them, and remove them one *refactoring* at a time, with the tests green after every step
+and a commit for each. You learn the names that programmers use for smells and refactorings, the ones your report in
+Assignment 3 asks for.
 
 ## Background
 
