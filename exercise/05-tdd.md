@@ -372,16 +372,27 @@ git commit -m "Refactor: type hints and docstrings in computer.py"
 
 ## 6. Play a turn
 
-Now the function that plays a turn, items 8–11, in the same cycle. Import it in the test file, next to `HoldAt`. While
-`play_turn` does not exist, the import stops the whole file, and every test in it errors. Add a skeleton to
-`computer.py` first, then mark the test:
+Now `play_turn`, items 8–11, in the same cycle: red, green, refactor, a commit each. The tests go at the end of
+`tests/pig/test_computer.py`, after the tests of `HoldAt`, and the code at the end of `src/pig/computer.py`, after
+the class.
+
+### The first test, and a skeleton
+
+Import `play_turn` at the top of `tests/pig/test_computer.py`, next to `HoldAt`:
+
+```python
+from pig.computer import HoldAt, play_turn
+```
+
+While `play_turn` does not exist, the import stops the whole file, and every test in it errors, the tests of `HoldAt`
+too. Add a skeleton at the end of `src/pig/computer.py` first:
 
 ```python
 def play_turn(game, strategy):
     raise NotImplementedError
 ```
 
-The first test, with the fake die:
+Then add the first test at the end of `tests/pig/test_computer.py`. It uses the fake die:
 
 ```python
 def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
@@ -395,10 +406,23 @@ def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
 
 The fake die makes the turn the same every time: it rolls 6, 6 and 6 (18, under the limit), then 4 (22), and holds.
 If `play_turn` rolls once too often, the fake die runs out of values and the test fails with an `IndexError`: that
-is a useful failure too. Item 9 needs `play_turn` to stop on a 1 without holding, since the game has already passed
-the turn to Bo.
+is a useful failure too.
 
-Refactor when the tests are green, and commit each step.
+Run the tests of `play_turn`; `-k play_turn` picks the tests with `play_turn` in their name:
+
+```bash
+uv run pytest tests/pig -v -k play_turn
+```
+
+It fails on `NotImplementedError`. Mark it `@pytest.mark.xfail(strict=True, reason="play_turn is not written yet")`,
+run it again to see `XFAIL`, and commit the test and the skeleton together as the red step. Then write `play_turn`
+in `src/pig/computer.py`, remove the mark, run the same command until the test passes, and commit the green step.
+
+### The rest of the list
+
+Take items 9–11 in the same way, a test at a time at the end of the file. Item 9 needs `play_turn` to stop on a 1
+without holding, since the game has already passed the turn to Bo. Refactor when the tests are green, and commit each
+step.
 
 ## 7. A whole game
 
