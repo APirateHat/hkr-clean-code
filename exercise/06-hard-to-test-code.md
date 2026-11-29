@@ -427,9 +427,9 @@ unit tests, small steps with green tests. In Assignment 3 you do the same on you
 
 ## 11. Your findings on testable code
 
-Write a few lines in your `report.md`, under *3 Unit tests*, on what you saw in this exercise: what you did, with a
-commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some questions
-to start from:
+Write a few lines in your `report.md`, under *5 Code that is hard to test*, on what you saw in this exercise: what you
+did, with a commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now.
+Some questions to start from:
 
 - Which of the things that made the code hard to test was the hardest to get around, and which seam solved it?
 - Which characterisation tests would you keep now that the unit tests exist, and which would you delete? Why?

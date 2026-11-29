@@ -64,7 +64,7 @@ Read `src/quiz/quiz.py` from top to bottom, and `src/quiz/questions.json`. Make 
   in 07 (not every kind is there), and one more: a function that does several unrelated things (*mixed
   responsibilities*).
 
-These lists are the start of *8 My own refactoring* in your report, and your plan for the refactoring. Keep them,
+These lists are the start of *9 My own refactoring* in your report, and your plan for the refactoring. Keep them,
 for example as notes in `report.md`.
 
 Run the check:
@@ -206,12 +206,12 @@ you know:
 4. **The bugs,** each as its own change: a test that shows the bug, then the fix.
 5. **Measure again,** with the same function, into `metrics/a3-after.txt`, and tag `a3-after`, as in 08.
 
-Write in `report.md` as you go: what you saw, what you tried, what surprised you. *8 My own refactoring* is much
+Write in `report.md` as you go: what you saw, what you tried, what surprised you. *9 My own refactoring* is much
 easier to write from notes than from memory.
 
 ## 6. Your findings on the code you start from
 
-Write a few lines in your `report.md`, under *8 My own refactoring*, on what you saw in this exercise: what you did,
+Write a few lines in your `report.md`, under *9 My own refactoring*, on what you saw in this exercise: what you did,
 with a commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some
 questions to start from:
 

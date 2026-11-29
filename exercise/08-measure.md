@@ -2,7 +2,7 @@
 
 You measure the pizzeria receipt from 07 as it was before your refactoring and as it is now, with the tools in your
 repo, and put the numbers side by side in a table. Then you find out what the numbers say about the code, and, just as
-important, what they do not say. Your report in Assignment 3 does the same, in *6 Metrics* and *8 My own refactoring*.
+important, what they do not say. Your report in Assignment 3 does the same, in *7 Metrics* and *9 My own refactoring*.
 
 ## Background
 
@@ -214,13 +214,13 @@ The metrics are still useful, when you use them the right way:
 - **Put them next to what you saw,** when you read the code and changed it. When the numbers and your experience
   agree, that is evidence. When they disagree, find out why: that is often the most interesting thing to write about.
 
-In Assignment 3, your report has tables like this one: *8 My own refactoring* measures your refactoring before and
-after, and *6 Metrics* uses the numbers of your group's code too, with the commands and the tags that repeat them.
-*6 Metrics* is also where you weigh the numbers against your experience and the literature.
+In Assignment 3, your report has tables like this one: *9 My own refactoring* measures your refactoring before and
+after, and *7 Metrics* uses the numbers of your group's code too, with the commands and the tags that repeat them.
+*7 Metrics* is also where you weigh the numbers against your experience and the literature.
 
 ## 7. Your findings on metrics
 
-Write a few lines in your `report.md`, under *6 Metrics*, on what you saw in this exercise: what you did, with a commit
+Write a few lines in your `report.md`, under *7 Metrics*, on what you saw in this exercise: what you did, with a commit
 or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some questions to
 start from:
 

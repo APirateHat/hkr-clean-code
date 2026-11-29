@@ -26,7 +26,7 @@ Replace this comment with one to three paragraphs: what makes code easy or hard 
 own words, from the code you have met so far.
 
 Written at the end of exercise 03, before the course has said much about clean code, and committed then. Do not
-change the text afterwards: chapter 10 compares with it, and the commit shows when it was written.
+change the text afterwards: chapter 11 compares with it, and the commit shows when it was written.
 -->
 
 ## 2 The project and its tools
@@ -44,7 +44,7 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 ## 3 Unit tests
 
-<!-- Writing tests: what to test, arrange-act-assert, fixtures, test doubles, coverage and what it does not show. -->
+<!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
 ### What I did
 
@@ -62,7 +62,20 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 ### What I think now
 
-## 5 Clean code
+## 5 Code that is hard to test
+
+<!--
+Code that was not written to be tested: what made it hard (input, output, randomness, time, globals),
+characterisation tests, seams, test doubles and monkeypatch.
+-->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 6 Clean code
 
 <!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
 
@@ -72,7 +85,7 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 ### What I think now
 
-## 6 Metrics
+## 7 Metrics
 
 <!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
 
@@ -82,34 +95,34 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 ### What I think now
 
-## 7 Teamwork in Assignment 2
+## 8 Teamwork in Assignment 2
 
 <!--
 How your group split the work, worked in one repo (branches, merge requests, reviews, conflicts) and talked to each
 other. Back it with the history: `git shortlog -sn` and `git log --oneline --graph`. What was your own part?
 -->
 
-## 8 My own refactoring
+## 9 My own refactoring
 
 <!--
 A small refactoring of your own, in this repo: the code before, the tests you put around it first, the steps, and
 the code after, measured before and after. Link the commits, and the tags before and after.
 -->
 
-## 9 Optional parts
+## 10 Optional parts
 
 <!--
 For grade 4 and 5: one or two of the optional parts that doc/writing-the-report.md lists, such as a larger
 refactoring, a tool we did not choose tried against ours, or a TDD kata. If you do none, write "None." here.
 -->
 
-## 10 What I think clean code is, version 2
+## 11 What I think clean code is, version 2
 
 <!--
 Written last. What you think clean code is now, set next to version 1: what changed, what did not, and why. Point to
 the chapters that changed your mind.
 -->
 
-## 11 References
+## 12 References
 
 <!-- The sources you refer to in the text: at least one from the course and one from outside it. -->

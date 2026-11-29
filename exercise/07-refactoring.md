@@ -255,7 +255,7 @@ pass.
 
 ## 11. Your findings on refactoring
 
-Write a few lines in your `report.md`, under *5 Clean code*, on what you saw in this exercise: what you did, with a
+Write a few lines in your `report.md`, under *6 Clean code*, on what you saw in this exercise: what you did, with a
 commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some
 questions to start from:
 
@@ -264,7 +264,7 @@ questions to start from:
 - Where did the tests not protect you, and how did you notice?
 
 Use the names of the smells and the refactorings when you write. Practise them here, so that they come naturally
-when you write about your own refactoring in *8 My own refactoring*.
+when you write about your own refactoring in *9 My own refactoring*.
 
 ## Check and commit
 

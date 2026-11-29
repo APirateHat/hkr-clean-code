@@ -26,12 +26,13 @@ each exercise are worth far more than your memory of them weeks later, and a rep
 | Exercise | Chapter |
 |---|---|
 | 03 Markdown | 1 What I think clean code is, version 1, and 2 The project and its tools |
-| 04 Unit tests, 06 Hard-to-test code | 3 Unit tests |
+| 04 Unit tests | 3 Unit tests |
 | 05 TDD | 4 TDD |
-| 07 Refactoring | 5 Clean code |
-| 08 Measure | 6 Metrics |
-| 09 Assignment 3 | 8 My own refactoring |
-| Assignment 2 | 7 Teamwork in Assignment 2, and evidence for every concept chapter |
+| 06 Hard-to-test code | 5 Code that is hard to test |
+| 07 Refactoring | 6 Clean code |
+| 08 Measure | 7 Metrics |
+| 09 Assignment 3 | 9 My own refactoring |
+| Assignment 2 | 8 Teamwork in Assignment 2, and evidence for every concept chapter |
 
 ## Evidence
 
@@ -53,7 +54,7 @@ The grade is U, 3, 4 or 5.
 
 | Grade | Criteria |
 |---|---|
-| 3 | Every chapter has content, and the comments are gone. Each concept chapter (2 to 6) has at least one piece of evidence from your own work, an open question, and a position of your own on it. Version 1 and version 2 are there, the teamwork is described with evidence from the history, and your own refactoring is done and described. The text refers to at least one source from the course and one from outside it, and every source is in *11 References*. The code passes `uv run poe check`. |
+| 3 | Every chapter has content, and the comments are gone. Each concept chapter (2 to 7) has at least one piece of evidence from your own work, an open question, and a position of your own on it. Version 1 and version 2 are there, the teamwork is described with evidence from the history, and your own refactoring is done and described. The text refers to at least one source from the course and one from outside it, and every source is in *12 References*. The code passes `uv run poe check`. |
 | 4 | As for 3, plus one optional part. The chapters hang together: the text shows how one concept made another possible, for example how the tests made the refactoring safe, and how the metrics did, or did not, show it. |
 | 5 | As for 4, plus one more optional part, or one done in depth. The text is well written, and takes a position where your experience and the literature disagree. |
 
@@ -88,9 +89,10 @@ Written at the end of exercise 03, before the course has said much about clean c
 text replaces the comment under the heading. You do not change it afterwards: there is no right answer, and its
 point is to show where you started. The commit shows when it was written.
 
-### 2 to 6: the concept chapters (about half a page to a page each)
+### 2 to 7: the concept chapters (about half a page to a page each)
 
-*2 The project and its tools*, *3 Unit tests*, *4 TDD*, *5 Clean code* and *6 Metrics* have the same three parts:
+*2 The project and its tools*, *3 Unit tests*, *4 TDD*, *5 Code that is hard to test*, *6 Clean code* and *7 Metrics*
+have the same three parts:
 
 - **What I did.** What you did with the concept, in the exercises and in Assignment 2, with evidence. Choose the one
   or two examples that say the most, rather than all of them.
@@ -104,12 +106,13 @@ Questions to start from:
 | Chapter | Open questions |
 |---|---|
 | 2 The project and its tools | Which tool would you keep in your next project, and which would you swap for one of the alternatives we did not choose? Did a tool ever stop you from doing something you should have done, or let you get away with something you should not? |
-| 3 Unit tests | Which tests found the bugs: the tests through the user interface, or the unit tests? Which tests survived the refactoring, and which had to change? What does 100 % coverage tell you, and what does it not? |
+| 3 Unit tests | How did you choose what to test, and which case did you find only when a test failed? What does 100 % coverage tell you, and what does it not? |
 | 4 TDD | Was your red commit real test-first, or did you know the code already? When did writing the test first slow you down, and would you work that way in a hackathon? |
-| 5 Clean code | Show a place where you broke a rule on purpose, and defend it. Would a new member of your group read your code after the refactoring faster than before? |
-| 6 Metrics | Which number improved without the code getting better? Which metric would you drop, and which would you keep in a real project? |
+| 5 Code that is hard to test | Which tests found the bugs: the tests through the user interface, or the unit tests? Which characterisation tests would you keep once the unit tests exist, and which had to change in the refactoring? When is `monkeypatch` the right tool, and when is it a sign that the code should change? |
+| 6 Clean code | Show a place where you broke a rule on purpose, and defend it. Would a new member of your group read your code after the refactoring faster than before? |
+| 7 Metrics | Which number improved without the code getting better? Which metric would you drop, and which would you keep in a real project? |
 
-### 7 Teamwork in Assignment 2 (half a page to a page)
+### 8 Teamwork in Assignment 2 (half a page to a page)
 
 How your group split the work, worked in one repo, and talked to each other: the branches and merge requests, the
 reviews, the conflicts, in Git and between people. Back it with the history:
@@ -121,7 +124,7 @@ git log --oneline --graph
 
 Say what your own part was, and what you would do differently in the next group project.
 
-### 8 My own refactoring (about a page)
+### 9 My own refactoring (about a page)
 
 A small refactoring of your own, in this repo: a piece of code you put under test and made cleaner, for example a
 part of the quiz from [09 Assignment 3](../exercise/09-assignment-3.md), one function or one path through the game.
@@ -132,10 +135,10 @@ Not large, but complete:
 - The refactorings, in small steps with the tests green, named, a commit each.
 - The code after, and the numbers before and after, measured as in 08, with the tags.
 
-Link the commits and the tags. The chapter can be evidence in *5 Clean code* and *6 Metrics* too: point to it from
-there rather than telling it twice.
+Link the commits and the tags. The chapter can be evidence in *5 Code that is hard to test*, *6 Clean code* and *7
+Metrics* too: point to it from there rather than telling it twice.
 
-### 9 Optional parts (for grade 4 and 5)
+### 10 Optional parts (for grade 4 and 5)
 
 Each optional part is a piece of work of its own, with evidence, and a few paragraphs on what it showed you. Choose
 from:
@@ -149,12 +152,12 @@ from:
 
 If you do none, keep the heading and write "None." under it.
 
-### 10 What I think clean code is, version 2 (half a page)
+### 11 What I think clean code is, version 2 (half a page)
 
 Written last. What you think clean code is now, set next to version 1: what changed, what did not, and why. Point
 to the chapters, and the evidence, that changed your mind. If nothing changed, say why your first view held up.
 
-### 11 References
+### 12 References
 
 The sources you refer to in the text, in one consistent style. A simple author-year style works well:
 
@@ -162,7 +165,7 @@ The sources you refer to in the text, in one consistent style. A simple author-y
 Refactoring is "a change made to the internal structure of software to make it easier to understand and cheaper
 to modify without changing its observable behavior" (Fowler, 2018, ch. 2).
 
-## 11 References
+## 12 References
 
 - Fowler, M. (2018). *Refactoring: Improving the Design of Existing Code* (2nd ed.). Addison-Wesley.
 - Campbell, G. A. (2017). *Cognitive Complexity*. SonarSource.
