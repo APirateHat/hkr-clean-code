@@ -77,15 +77,16 @@ praise of good practice: the reader wants to know what *you* saw and what *you* 
 
 The headings are fixed and numbered. The whole report is often 5 to 10 pages when printed, figures and tables included.
 
-### Name, email, program, group and video
+### The title, and name, email, program, group and video
 
-At the top, where the reader looks first. Make sure the links work for someone who is not logged in.
+At the top, where the reader looks first. Give the report a title of your own after the colon: a few words that say
+what your view is, such as *Tests first, names second*. Make sure the links work for someone who is not logged in.
 
 ### 1 What I think clean code is, version 1 (a paragraph)
 
-Written at the end of exercise 03, before the course has said much about clean code, and committed then. You do not
-change it afterwards: there is no right answer, and its point is to show where you started. The commit shows when
-it was written.
+Written at the end of exercise 03, before the course has said much about clean code, and committed then. The
+paragraph replaces the comment under the heading. You do not change it afterwards: there is no right answer, and its
+point is to show where you started. The commit shows when it was written.
 
 ### 2 to 6: the concept chapters (about half a page to a page each)
 
@@ -146,7 +147,7 @@ from:
 - **A TDD kata**: a small problem solved test first, where the history shows red, green, refactor.
 - **Your own code from another course**: the course's tools on it, and what they show.
 
-Leave the chapter out if you do none.
+If you do none, keep the heading and write "None." under it.
 
 ### 10 What I think clean code is, version 2 (half a page)
 

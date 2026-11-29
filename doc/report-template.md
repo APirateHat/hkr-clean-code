@@ -22,10 +22,11 @@ doc/writing-the-report.md explains what each part should contain, and how it is 
 ## 1 What I think clean code is, version 1
 
 <!--
-Written at the end of exercise 03, before the course has said much about clean code, and committed on its own.
-Do not change it afterwards: chapter 10 compares with it, and the commit shows when it was written.
+Replace this comment with a paragraph: what makes code easy or hard to read, test and change, in your own words,
+from the code you have met so far.
 
-What makes code easy or hard to read, test and change, in your own words, from the code you have met so far.
+Written at the end of exercise 03, before the course has said much about clean code, and committed then. Do not
+change the paragraph afterwards: chapter 10 compares with it, and the commit shows when it was written.
 -->
 
 ## 2 The project and its tools
@@ -99,7 +100,7 @@ the code after, measured before and after. Link the commits, and the tags before
 
 <!--
 For grade 4 and 5: one or two of the optional parts that doc/writing-the-report.md lists, such as a larger
-refactoring, a tool we did not choose tried against ours, or a TDD kata. Leave the chapter out if you do none.
+refactoring, a tool we did not choose tried against ours, or a TDD kata. If you do none, write "None." here.
 -->
 
 ## 10 What I think clean code is, version 2
