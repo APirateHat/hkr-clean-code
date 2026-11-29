@@ -2,7 +2,7 @@
 
 You measure the pizzeria receipt from 07 as it was before your refactoring and as it is now, with the tools in your
 repo, and put the numbers side by side in a table. Then you find out what the numbers say about the code, and, just as
-important, what they do not say. That is the Results part of your report in Assignment 3, in practice.
+important, what they do not say. Your report in Assignment 3 does the same, in *6 Metrics* and *8 My own refactoring*.
 
 ## Background
 
@@ -107,8 +107,8 @@ not to work. `git switch -` takes you back to the branch you came from, with all
 uncommitted changes, commit them first, or put them aside with `git stash` and get them back with `git stash pop`.
 
 That is the point of a tag: anyone with your repo can repeat the measurement of the same code, also months later.
-Note the order: `complexipy` remembers its last run and shows the change, as in `(last: 4, Δ = +14)`. You can ignore
-that part.
+`complexipy` remembers its last run and shows the change, as in `(last: 4, Δ = +14)`. You measured the after first,
+so the change in `07-before.txt` compares with your refactored code. Ignore that part.
 
 ## 3. The table
 
@@ -151,18 +151,18 @@ Then look closer, and add a line or two on each question:
   *Background*: what did your refactorings do to each part? Many find that it goes *down* after a refactoring that
   made the code clearer, since named constants and small functions add lines and names, and the comments that went
   out gave a bonus.
-- **The two complexities.** ruff's limit is a cyclomatic complexity of 10, and `receipt` passed it before, although
-  radon gave it 11. Both measure the same thing, but radon also counts `and` and `or`: two tools, two numbers. Which
-  of cyclomatic and cognitive complexity agreed best with your own sense of which function was hard to read?
+- **The two complexities.** ruff warns above a cyclomatic complexity of 10, and it did not warn about `receipt` before,
+  although radon gave it 11. Both measure the same thing, but radon also counts `and` and `or`: two tools, two numbers.
+  Which of cyclomatic and cognitive complexity agreed best with your own sense of which function was hard to read?
 
 There is no right answer to each one: the point is to look at a number, and ask what produced it.
 
 ## 5. What the numbers do not say
 
-Three experiments. Do each on your code as it is now, and undo it afterwards:
+Three experiments. Do each on your code as it is now, and undo it before the next:
 
 ```bash
-git restore src/pizzeria/
+git restore src/pizzeria/ tests/pizzeria/
 ```
 
 **Rename back.** In `src/pizzeria/receipt.py`, rename one of your good names back to a one-letter name, everywhere it
@@ -191,10 +191,11 @@ uv run ruff check --select ALL --statistics src/pizzeria
 Most of the warnings are about missing type hints and docstrings, and they grow with the number of functions: by this
 count your refactoring may have made the code worse. A count of warnings means nothing without the rules behind it.
 
-Undo the experiments:
+When you are done, check that the code is back as it was: `git status` shows no changes in `src/` or `tests/`, and
+the check passes:
 
 ```bash
-git restore src/pizzeria/ tests/pizzeria/
+git status
 uv run poe check
 ```
 

@@ -10,9 +10,9 @@ Assignment 3 asks for.
 Martin Fowler defines a refactoring as *"a change made to the internal structure of software to make it easier to
 understand and cheaper to modify without changing its observable behavior"*. Two things follow from that:
 
-- **The behaviour does not change.** The tests that passed before pass after, without being changed. If you also
-  want to change what the code does, that is a separate step, with a test of its own. Kent Beck
-  calls it wearing *two hats*: you either add function or refactor, never both at once.
+- **The behaviour does not change.** The tests that passed before pass after, without being changed. If you also want to
+  change what the code does, that is a separate step, with a test of its own. Kent Beck calls it wearing *two
+  hats*: you either add function or refactor, never both at once.
 - **The steps are small.** Each refactoring is a small, named change that is easy to get right: rename a variable,
   extract a function. Many small steps add up to a big change, and when a step breaks a test you know exactly which
   change did it.
@@ -92,8 +92,8 @@ Run the check:
 uv run poe check
 ```
 
-It passes. None of these smells breaks a rule that ruff checks with the settings of this
-repo, which is common: the linter finds a certain kind of problem, and a person reading the code finds others.
+It passes. None of these smells breaks a rule that ruff checks with the settings of this repo, which is common: the
+linter finds a certain kind of problem, and a person reading the code finds others.
 
 ## 3. The rhythm
 
@@ -211,8 +211,7 @@ Replace the chain with a lookup in `MENU`, and do the same for the sizes. The te
 they reach. What did the old code do with the size `"medium"`, or `"Small"`? What does your new code do? None of the
 tests tries it, so they cannot tell you: you have to read the old code and make sure the new does the same. That is
 the limit of a safety net; when you find such a gap, add a test for it in `tests/pizzeria/test_receipt.py`, and
-commit it, before you refactor. (`dict.get` takes a
-default, which may help.)
+commit it, before you refactor. (`dict.get` takes a default, which may help.)
 
 An unknown pizza must still give `ValueError` with the same message, not a `KeyError`: there is a test for that.
 
@@ -251,13 +250,14 @@ git diff --stat 07-before 07-after
 ```
 
 The log should read as a list of named refactorings, each a small step. The diff should show changes in
-`src/pizzeria/` but not in `tests/pizzeria/`: the tests are the same, and they still pass.
+`src/pizzeria/`, and in `tests/pizzeria/` only the tests you added: the tests you got are the same, and they still
+pass.
 
 ## 11. Your findings on refactoring
 
 Write a few lines in your `report.md`, under *5 Clean code*, on what you saw in this exercise: what you did, with a
-commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some questions
-to start from:
+commit or a line as evidence, and a question you are not sure of the answer to. Bullets are fine for now. Some
+questions to start from:
 
 - Which refactoring made the biggest difference to how easy the code is to read? Which made the smallest?
 - Did a step ever go red? What had you missed, and did you undo or debug?
