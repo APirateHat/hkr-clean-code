@@ -307,25 +307,61 @@ first.
 
 ## 5. Refactor, with the tests green
 
-After item 7, `wants_to_roll` says two things in one line: it holds when the turn total has reached the limit, and
-when holding would win. Refactor it so that the code says that in words, for example:
+After item 7 all the tests are green, and it is time to clean up. Your `wants_to_roll` probably asks two questions
+in one condition, something like this, although yours may look different:
+
+```python
+def wants_to_roll(self, game):
+    return (
+        game.turn_total < self.limit and game.scores[game.player] + game.turn_total < game.goal
+    )
+```
+
+It works, but the reader has to work out why the player holds. Make the three refactorings below, one at a time,
+and commit each. Run the tests after each change; they stay green all the way:
+
+```bash
+uv run pytest tests/pig -v
+```
+
+A refactoring that turns a test red was not a refactoring: undo it and take a smaller step.
+
+### Name the two reasons to hold
+
+Give each reason a small method with a name that says it, so that `wants_to_roll` reads as the rule:
 
 ```python
 def wants_to_roll(self, game):
     return not (self._reached_the_limit(game) or self._holding_wins(game))
 ```
 
-with two small methods, one for each reason. Then look at the tests: are there tests that are the same but for a
-value, which `parametrize` could make one? Do the names say what should happen? Add type hints and docstrings to
-`computer.py`, as in `game.py`.
+```bash
+uv run poe check
+git add src/pig/computer.py
+git commit -m "Refactor: name the two reasons to hold"
+```
 
-Run the tests after each change, `uv run pytest tests/pig -v`; they stay green all the way. A refactoring that turns
-a test red was not a refactoring: undo it and take a smaller step. Commit:
+### Tidy the tests
+
+Read `tests/pig/test_computer.py` through. Are there tests that are the same but for a value, which `parametrize`
+could make one? Do the names say what should happen?
 
 ```bash
 uv run poe check
-git add src/pig/computer.py tests/pig/test_computer.py
-git commit -m "Refactor: name the two reasons to hold"
+git add tests/pig/test_computer.py
+git commit -m "Refactor: one parametrized test for the turn totals around the limit"
+```
+
+The message says what you did; yours may differ.
+
+### Type hints and docstrings
+
+Add type hints and docstrings to `computer.py`, the way `game.py` has them.
+
+```bash
+uv run poe check
+git add src/pig/computer.py
+git commit -m "Refactor: type hints and docstrings in computer.py"
 ```
 
 ## 6. Play a turn
