@@ -55,8 +55,7 @@ from 07.
 
 ## 2. Read it
 
-Read `src/quiz/quiz.py` from top to bottom, and `src/quiz/questions.json`. Make two lists, as you did in step 2 of
-06 and of 07:
+Read `src/quiz/quiz.py` from top to bottom, and `src/quiz/questions.json`. Make two lists, as in 06 and 07:
 
 - **What makes it hard to test?** For each thing, write down how a test could get around it today, from the
   outside, and which seam would make it easier later. Think of the keyboard and the screen, the random order, the
@@ -113,7 +112,7 @@ The assignment asks for this tag, `a3-before`, and its pair `a3-after` when you 
 
 ## 4. A first characterisation test
 
-Create `tests/quiz/test_characterisation.py` with a harness like the one in 06, step 3. The quiz needs more stand-ins
+Create `tests/quiz/test_characterisation.py` with a harness like the one in 06. The quiz needs more stand-ins
 than Pig did:
 
 ```python
