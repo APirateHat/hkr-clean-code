@@ -186,11 +186,22 @@ count as sources, and so does tool documentation when you use what it says.
 
 ## The video
 
-The video is the oral part: 5 to 7 minutes where you present your view on clean code and show two pieces of your
-evidence on the screen, for example a commit, a test or a table of numbers, and say what they show. Record your
-screen and your voice, with your face if you like (OBS Studio is free, and so is the screen recording built into
-Windows and macOS). Show code and history rather than slides full of text, and keep to the time. Upload it where the
-teacher can watch it through the link, for example YouTube as *unlisted*.
+The video is the oral part, 5 to 7 minutes. Follow this structure, so the teacher knows what each part is meant to
+show:
+
+| Part | Time | What you show |
+|---|---|---|
+| 1. Introduction | 0.5 min | Who you are, and the grade you aim for with your work. |
+| 2. The requirements for grade 3 | 3-4 min | Start from your report: your view on clean code, your own refactoring, the code before and after, and the evidence behind it. Show code, tests and history on the screen. |
+| 3. The requirements for grade 4 | 1 min | What you did for grade 4: the optional part, and how the chapters hang together. Show it in the report, and talk about the code. |
+| 4. The requirements for grade 5 | 1 min | What you did for grade 5: the second optional part or the one done in depth, and the position you take. |
+| 5. Summary | 0.5 min | Sum up: your main conclusions, and what you take with you. |
+
+If you aim for grade 3, leave out parts 3 and 4; for grade 4, leave out part 4.
+
+Record your screen and your voice, with your face if you like (OBS Studio is free, and so is the screen recording
+built into Windows and macOS). Show code and history rather than slides full of text, and keep to the time. Upload it
+where the teacher can watch it through the link, for example YouTube as *unlisted*.
 
 ## Markdown
 
