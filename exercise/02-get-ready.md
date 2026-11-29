@@ -102,6 +102,18 @@ Open the repo in your editor (`code .`) and accept the suggested extensions, Pyt
 - `CLAUDE.md` and `AGENTS.md`: context for an AI assistant (Claude Code, Codex, Copilot and others), so it helps you
   learn instead of writing your code. Read `CLAUDE.md` once; it is yours to change.
 
+`-m dice` tells Python to run the package `dice` as a program, and a package runs its `__main__.py`. The file ends
+with two lines you will see in many Python programs:
+
+```python
+if __name__ == "__main__":
+    main()
+```
+
+A file that Python runs as a program gets the name `"__main__"`, so `main()` is called. A file that is imported, as
+when a test imports it, gets its module name instead, here `dice.__main__`, and nothing runs until someone calls
+`main()`.
+
 Read `dice.py` and the test file through: they are short. The later exercises follow the same pattern: the code in a
 package in `src/`, its tests in a directory in `tests/`, like `dice`. Several exercises in a row may work on the same
 package. Every package in `src/` is installed in the virtual environment, so the tests and `python -m` find it.

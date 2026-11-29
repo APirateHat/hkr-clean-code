@@ -526,6 +526,10 @@ The two take turns to start, since the first player has an advantage. Run the pr
 uv run python -m pig.tournament
 ```
 
+`-m` runs a single module too, not only a package: `pig.tournament` is the file `src/pig/tournament.py`. Python runs
+it as a program, so `__name__` is `"__main__"` and the last two lines call `main()`. A test that imports the file
+gets the function without starting a tournament.
+
 It prints the wins for each limit, for example `{20: 521, 25: 479}`. Change `LIMITS` and run it again. Which limit
 wins most? Commit the program when you are done:
 
