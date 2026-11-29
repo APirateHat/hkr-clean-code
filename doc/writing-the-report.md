@@ -55,8 +55,8 @@ The grade is U, 3, 4 or 5.
 | Grade | Criteria |
 |---|---|
 | 3 | Every chapter has content, and the comments are gone. Each concept chapter (2 to 7) has at least one piece of evidence from your own work, an open question, and a position of your own on it. Version 1 and version 2 are there, the teamwork is described with evidence from the history, and your own refactoring is done and described. The text refers to at least one source from the course and one from outside it, and every source is in *12 References*. The code passes `uv run poe check`. |
-| 4 | As for 3, plus one optional part. The chapters hang together: the text shows how one concept made another possible, for example how the tests made the refactoring safe, and how the metrics did, or did not, show it. |
-| 5 | As for 4, plus one more optional part, or one done in depth. The text is well written, and takes a position where your experience and the literature disagree. |
+| 4 | As for 3, plus one optional part. The chapters hang together: the text shows how one concept made another possible, for example how a seam you opened in *5 Code that is hard to test* made the unit tests possible, how those tests made the refactoring safe, and how the metrics did, or did not, show it. |
+| 5 | As for 4, plus one more optional part, or one done in depth. The text is well written, and takes a position where your experience and the literature disagree. In *5 Code that is hard to test*, it weighs what the characterisation tests cost (they are brittle and tied to the output) against the unit tests, from your own evidence and a source. |
 
 The grade is U if something required for 3 is missing, or the work is not your own as the assignment in Canvas
 describes. You then get feedback and can hand in again at a re-examination.
