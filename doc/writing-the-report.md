@@ -47,7 +47,8 @@ Every claim about your own work needs evidence that only you have, and that the 
 
 A general definition without an example of your own does not count. "Small functions are easier to test" is a
 claim anyone can write; "`score_upper` went from 40 lines to 6, and its tests from none to twelve ([`a81c0d4`](...))"
-is evidence. When you link to your group's repo from Assignment 2, make sure the teacher can read it.
+is evidence. When you link to your group's repo from Assignment 2, make sure the teacher can read it; the link
+also shows which repo a commit is in, so link every commit rather than giving a bare SHA.
 
 Your group's commits count as evidence too, for example the red commits of the feature in *4 TDD*: say that they are
 the group's, and whose. Your own commits weigh more, from the exercises or from your part of the group's work, and a
@@ -61,15 +62,16 @@ The grade is U, 3, 4 or 5.
 |---|---|---|
 | 3 | The exercises, and a part of the quiz refactored. Every chapter but *10 The whole quiz* has content, and the comments are gone. Each concept chapter (2 to 7) has at least one piece of evidence from your own work, an open question, and a position of your own on it. Version 1 and version 2 are there, the teamwork is described with evidence from the history, and your own refactoring is done and described. The text refers to at least two sources from the course, and every source is in *12 References*. The code passes `uv run poe check`. | Chapters 1 to 9, 11 and 12 |
 | 4 | As for 3, and the whole quiz: every part of it under test and refactored, both bugs fixed test first, measured before and after. Each step has its reason: the smell it removes, and what the tests showed. | *10 The whole quiz* |
-| 5 | As for 4, and the report argues in depth, as the four points below describe. | Chapters 2 to 7, 10 and 11 |
+| 5 | As for 4, and the report argues in depth, as the four points below describe. | The whole report, most of all chapters 2 to 7, 10 and 11 |
 
 For grade 5, the report shows all four of these:
 
-- **Your evidence against the course's sources.** In at least two of the concept chapters, your position is set
-  against what a source from the course says, most of all the recorded lectures in Canvas: where your work agrees
-  with it, and where it does not. For example in *5 Code that is hard to test*, what the characterisation tests cost
-  you (they are brittle and tied to the output) against the unit tests, or in *7 Metrics*, the numbers before and
-  after against your own reading of the code.
+- **Your evidence against the course's sources.** In at least two of the concept chapters, your position is set against
+  what a source from the course says, most of all the recorded lectures in Canvas: where your work agrees with it, where
+  it does not, or what your evidence shows that the source does not say. Agreeing is as good as disagreeing when your
+  evidence shows it; do not look for a disagreement for its own sake. For example in *5 Code that is hard to test*, what
+  the characterisation tests cost you (they are brittle and tied to the output) against the unit tests, or in *7
+  Metrics*, the numbers before and after against your own reading of the code.
 - **The chapters hang together.** The text shows how one concept made another possible: how a seam you opened in
   *5 Code that is hard to test* made the unit tests possible, how those tests made the refactoring in *10 The whole
   quiz* safe, and how the metrics did, or did not, show it.
@@ -107,7 +109,7 @@ praise of good practice: the reader wants to know what *you* saw and what *you* 
 ## The parts, one by one
 
 The headings are fixed and numbered. The whole report is normally 6 to 10 pages when printed, figures and tables
-included.
+included. The sizes below are a guide, not a target to reach in every chapter: a longer report is not a better one.
 
 ### The title, and name, email, program, group and video
 
@@ -120,7 +122,7 @@ Written at the end of exercise 03, before the course has said much about clean c
 text replaces the comment under the heading. You do not change it afterwards: there is no right answer, and its
 point is to show where you started. The commit shows when it was written.
 
-### 2 to 7: the concept chapters (about half a page to a page each)
+### 2 to 7: the concept chapters (about half a page each, more where your evidence is)
 
 *2 The project and its tools*, *3 Unit tests*, *4 TDD*, *5 Code that is hard to test*, *6 Clean code* and *7 Metrics*
 have the same three parts:
@@ -172,18 +174,19 @@ Not large, but complete:
 - The code before, and what made it hard to read, test or change, named with the code smells from 07.
 - The tests you put around it first, and how you checked that they test something.
 - The refactorings, in small steps with the tests green, named, a commit each.
-- The code after, and the numbers before and after, measured as in 08, with the tags.
+- The code after, and the numbers before and after, measured as in 08: at `a3-before`, and at the end of the part.
 
-Link the commits and the tags. The chapter can be evidence in *5 Code that is hard to test*, *6 Clean code* and *7
+The end of the part is `a3-after` if this is all you refactor. If you go on to the whole quiz, it is the commit where
+this part was done, or a tag of your own there (such as `a3-part`): measure at it, and name it. Link the commits and
+the tags. The chapter can be evidence in *5 Code that is hard to test*, *6 Clean code* and *7
 Metrics* too: point to it from there rather than telling it twice.
 
 ### 10 The whole quiz (for grade 4 and 5, half a page to a page)
 
 For grade 4 and 5, you go on from *9 My own refactoring* to the whole quiz in
 [09 Assignment 3](../exercise/09-assignment-3.md): every part of it under test, the seams opened, refactored in small
-steps, and both bugs fixed test first, a red commit with the test before the commit with the fix. Measure it before
-and after, as in chapter 9; `a3-after` is then the end of the whole quiz, and chapter 9 points to the commit where
-its part was done.
+steps, and both bugs fixed test first, a red commit with the test before the commit with the fix. Measure it at
+`a3-before` and `a3-after`, as in chapter 9; `a3-after` always marks the end of all your work on the quiz.
 
 Do not tell the same steps twice: chapter 9 has the first part in detail, and this chapter what came after. Each
 step has its reason, the smell it removes and what the tests showed; the bugs, how you found them and the commits
@@ -228,12 +231,18 @@ page, are the sources the report is argued against, and the ones to set your evi
 | Code quality metrics and static code analysis | 7 Metrics, 9 My own refactoring, 10 The whole quiz |
 | Software development philosophies and principles | 6 Clean code, 11 What I think clean code is, version 2 |
 
-A recorded lecture is referred to like any other source:
+A recorded lecture is referred to like any other source. In the text, say where in the video it is said, so the
+reader can find it, the way a page number does in a book:
 
 ```markdown
+Coverage shows what no test runs, not what the tests check (Roos, *Unit testing*, at 14:20).
+
 - Roos, M. *Good and clean code* [recorded lecture]. DA214A, Kristianstad University.
   https://hkr.instructure.com/courses/9435/pages/lecture-good-and-clean-code
 ```
+
+A reference to "the lecture" as a whole, with no point in it, says little; the readings on a lecture's page and the
+articles in `doc/` count as much as the video, cited with their own author and title.
 
 ## The video
 
