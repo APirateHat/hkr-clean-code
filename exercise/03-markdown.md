@@ -153,11 +153,11 @@ write in it as you go: a few notes after each exercise are much easier than a wh
 
 ## 8. What I think clean code is, version 1
 
-Under *1 What I think clean code is, version 1*, write a paragraph in your own words: what makes code easy or hard to
-read, test and change, from the code you have met so far. Do it before the course tells you: there is no right
-answer, and no need to read up on it first.
+Under *1 What I think clean code is, version 1*, write one to three paragraphs in your own words: what makes code easy
+or hard to read, test and change, from the code you have met so far. Do it before the course tells you: there is no
+right answer, and no need to read up on it first.
 
-You do not change this paragraph later. The last chapter of the report, version 2, sets what you think at the end
+You do not change this text later. The last chapter of the report, version 2, sets what you think at the end
 next to it, and the commit below shows when version 1 was written.
 
 ## Check and commit

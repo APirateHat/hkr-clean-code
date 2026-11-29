@@ -82,10 +82,10 @@ The headings are fixed and numbered. The whole report is often 5 to 10 pages whe
 At the top, where the reader looks first. Give the report a title of your own after the colon: a few words that say
 what your view is, such as *Tests first, names second*. Make sure the links work for someone who is not logged in.
 
-### 1 What I think clean code is, version 1 (a paragraph)
+### 1 What I think clean code is, version 1 (one to three paragraphs)
 
 Written at the end of exercise 03, before the course has said much about clean code, and committed then. The
-paragraph replaces the comment under the heading. You do not change it afterwards: there is no right answer, and its
+text replaces the comment under the heading. You do not change it afterwards: there is no right answer, and its
 point is to show where you started. The commit shows when it was written.
 
 ### 2 to 6: the concept chapters (about half a page to a page each)

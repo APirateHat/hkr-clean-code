@@ -22,11 +22,11 @@ doc/writing-the-report.md explains what each part should contain, and how it is 
 ## 1 What I think clean code is, version 1
 
 <!--
-Replace this comment with a paragraph: what makes code easy or hard to read, test and change, in your own words,
-from the code you have met so far.
+Replace this comment with one to three paragraphs: what makes code easy or hard to read, test and change, in your
+own words, from the code you have met so far.
 
 Written at the end of exercise 03, before the course has said much about clean code, and committed then. Do not
-change the paragraph afterwards: chapter 10 compares with it, and the commit shows when it was written.
+change the text afterwards: chapter 10 compares with it, and the commit shows when it was written.
 -->
 
 ## 2 The project and its tools
