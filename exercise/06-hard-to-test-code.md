@@ -181,9 +181,7 @@ Line by line:
 - When the answers run out, `input()` raises `EOFError`. The fixture stops the game there, so a test can play just
   the part of a game it is about, and then look at the output.
 
-The fixture returns a function, so each test can call it with its own answers and dice. You could replace
-`builtins.input` instead of `sys.stdin`; feeding standard input has the advantage that it works however the code gets
-to `input`, which matters in step 8.
+The fixture returns a function, so each test can call it with its own answers and dice.
 
 ## 4. Let the code tell you what it does
 
@@ -348,7 +346,7 @@ each one.
 
 The default `ask=input` is the real `input`, picked when Python reads the `def` line. A test that replaced
 `builtins.input` afterwards would not reach the function any more; feeding `sys.stdin`, as your fixture does, still
-works. That is why it was chosen in step 3.
+works, since the real `input` reads from it. That is why the fixture feeds standard input.
 
 Now a turn can be tested with stand-ins, as plain function calls, without `monkeypatch` or `capsys`. A list's
 `append` is a *spy* that collects what the game says:
