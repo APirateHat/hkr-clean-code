@@ -52,14 +52,39 @@ is evidence. When you link to your group's repo from Assignment 2, make sure the
 
 The grade is U, 3, 4 or 5.
 
-| Grade | Criteria |
-|---|---|
-| 3 | Every chapter has content, and the comments are gone. Each concept chapter (2 to 7) has at least one piece of evidence from your own work, an open question, and a position of your own on it. Version 1 and version 2 are there, the teamwork is described with evidence from the history, and your own refactoring is done and described. The text refers to at least one source from the course and one from outside it, and every source is in *12 References*. The code passes `uv run poe check`. |
-| 4 | As for 3, plus one optional part. The chapters hang together: the text shows how one concept made another possible, for example how a seam you opened in *5 Code that is hard to test* made the unit tests possible, how those tests made the refactoring safe, and how the metrics did, or did not, show it. In *9 My own refactoring*, each step has its reason: the smell it removes, and what the tests showed. |
-| 5 | As for 4, plus one more optional part, or one done in depth. The text is well written, and takes a position where your experience and the literature disagree. In *5 Code that is hard to test*, it weighs what the characterisation tests cost (they are brittle and tied to the output) against the unit tests, from your own evidence and a source. In *9 My own refactoring*, it weighs the numbers before and after against your own reading of the code: what got better, what only the numbers say, and what you would do next. |
+| Grade | What you do | Where it shows |
+|---|---|---|
+| 3 | The exercises, and a part of the quiz refactored. Every chapter but *10 The whole quiz* has content, and the comments are gone. Each concept chapter (2 to 7) has at least one piece of evidence from your own work, an open question, and a position of your own on it. Version 1 and version 2 are there, the teamwork is described with evidence from the history, and your own refactoring is done and described. The text refers to at least two sources from the course, and every source is in *12 References*. The code passes `uv run poe check`. | Chapters 1 to 9, 11 and 12 |
+| 4 | As for 3, and the whole quiz: every part of it under test and refactored, both bugs fixed test first, measured before and after. Each step has its reason: the smell it removes, and what the tests showed. | *10 The whole quiz* |
+| 5 | As for 4, and the report argues in depth, as the four points below describe. | Chapters 2 to 7, 10 and 11 |
 
-The grade is U if something required for 3 is missing, or the work is not your own as the assignment in Canvas
-describes. You then get feedback and can hand in again at a re-examination.
+For grade 5, the report shows all four of these:
+
+- **Your evidence against the course's sources.** In at least two of the concept chapters, your position is set
+  against what a source from the course says, most of all the recorded lectures in Canvas: where your work agrees
+  with it, and where it does not. For example in *5 Code that is hard to test*, what the characterisation tests cost
+  you (they are brittle and tied to the output) against the unit tests, or in *7 Metrics*, the numbers before and
+  after against your own reading of the code.
+- **The chapters hang together.** The text shows how one concept made another possible: how a seam you opened in
+  *5 Code that is hard to test* made the unit tests possible, how those tests made the refactoring in *10 The whole
+  quiz* safe, and how the metrics did, or did not, show it.
+- **Version 2 answers version 1.** *11 What I think clean code is, version 2* says what changed from version 1, and
+  which of your evidence changed it.
+- **Full of your own material.** Every claim rests on something you did, and each chapter has evidence of its own,
+  not only a pointer to another chapter.
+
+What counts against the grade, at every level:
+
+- **General claims.** A sentence anyone could write without taking the course, such as "clean code is easier to
+  maintain" or "tests make the code better", says nothing about your view. A chapter made of such claims, without
+  evidence of your own, does not meet the criteria for 3.
+- **Sources instead of evidence.** Sources from outside the course are welcome when they help your argument, but
+  they give no extra credit. The report is argued against the course's own material: the recorded lectures, their
+  reading lists, and the articles in `doc/`.
+
+The language is not graded as such: write plainly and correctly enough to be understood; the argument is what
+counts. The grade is U if something required for 3 is missing, or the work is not your own as the assignment in
+Canvas describes. You then get feedback and can hand in again at a re-examination.
 
 Grade 3 is within reach for everyone who does the exercises and writes the *Your findings* steps as they go: most of
 the material is then already there.
@@ -99,7 +124,7 @@ have the same three parts:
 - **An open question.** A question about the concept that the textbook does not settle, and that your work gave you
   reason to think about. Choose one of the questions below, or ask your own.
 - **What I think now.** Your position on the question, argued from your evidence, with a source from the course (a
-  lecture, a slide deck, an article in `doc/`) and preferably one from outside it.
+  recorded lecture, a slide deck, an article in `doc/`).
 
 Questions to start from:
 
@@ -146,19 +171,20 @@ Not large, but complete:
 Link the commits and the tags. The chapter can be evidence in *5 Code that is hard to test*, *6 Clean code* and *7
 Metrics* too: point to it from there rather than telling it twice.
 
-### 10 Optional parts (for grade 4 and 5)
+### 10 The whole quiz (for grade 4 and 5, half a page to a page)
 
-Each optional part is a piece of work of its own, with evidence, and a few paragraphs on what it showed you. Choose
-from:
+For grade 4 and 5, you go on from *9 My own refactoring* to the whole quiz in
+[09 Assignment 3](../exercise/09-assignment-3.md): every part of it under test, the seams opened, refactored in small
+steps, and both bugs fixed test first, a red commit with the test before the commit with the fix. Measure it before
+and after, as in chapter 9; `a3-after` is then the end of the whole quiz, and chapter 9 points to the commit where
+its part was done.
 
-- **A larger refactoring**: the code in [09 Assignment 3](../exercise/09-assignment-3.md), all the way, measured
-  before and after.
-- **Try an alternative**: a tool we did not choose, against ours, on the same code: `unittest` against pytest, make
-  against poe, pip and venv against uv, pylint against ruff.
-- **A TDD kata**: a small problem solved test first, where the history shows red, green, refactor.
-- **Your own code from another course**: the course's tools on it, and what they show.
+Do not tell the same steps twice: chapter 9 has the first part in detail, and this chapter what came after. Each
+step has its reason, the smell it removes and what the tests showed; the bugs, how you found them and the commits
+that show the test first; and the numbers for the whole quiz before and after, with what they show and what they do
+not.
 
-If you do none, keep the heading and write "None." under it.
+If you aim for grade 3, keep the heading and write "Not done." under it.
 
 ### 11 What I think clean code is, version 2 (half a page to a page)
 
@@ -184,6 +210,25 @@ Each source in the list is referred to in the text, and each reference in the te
 its author or organisation, title, year and address. The course's lectures, slide decks and articles in `doc/`
 count as sources, and so does tool documentation when you use what it says.
 
+Use the course's own material first. The recorded lectures in Canvas, and the *Read and study* list on each lecture's
+page, are the sources the report is argued against, and the ones to set your evidence next to for grade 5:
+
+| Recorded lecture | Fits chapters |
+|---|---|
+| Introduction to software testing | 3 Unit tests |
+| Unit testing | 3 Unit tests, 5 Code that is hard to test |
+| Test-driven development | 4 TDD |
+| Good and clean code | 6 Clean code, 11 What I think clean code is, version 2 |
+| Code quality metrics and static code analysis | 7 Metrics, 9 My own refactoring, 10 The whole quiz |
+| Software development philosophies and principles | 6 Clean code, 11 What I think clean code is, version 2 |
+
+A recorded lecture is referred to like any other source:
+
+```markdown
+- Roos, M. *Good and clean code* [recorded lecture]. DA214A, Kristianstad University.
+  https://hkr.instructure.com/courses/9435/pages/lecture-good-and-clean-code
+```
+
 ## The video
 
 The video is the oral part, 5 to 7 minutes. Follow this structure, so the teacher knows what each part is meant to
@@ -193,8 +238,8 @@ show:
 |---|---|---|
 | 1. Introduction | 0.5 min | Who you are, and the grade you aim for with your work. |
 | 2. The requirements for grade 3 | 3-4 min | Start from your report: your view on clean code, your own refactoring, the code before and after, and the evidence behind it. Show code, tests and history on the screen. |
-| 3. The requirements for grade 4 | 1 min | What you did for grade 4: the optional part, and how the chapters hang together. Show it in the report, and talk about the code. |
-| 4. The requirements for grade 5 | 1 min | What you did for grade 5: the second optional part or the one done in depth, and the position you take. |
+| 3. The requirements for grade 4 | 1 min | What you did for grade 4: the whole quiz, the bugs fixed test first, the numbers. Show it in the report, and talk about the code. |
+| 4. The requirements for grade 5 | 1 min | What you did for grade 5: where your evidence agrees or disagrees with the course's sources, and how the chapters hang together. |
 | 5. Summary | 0.5 min | Sum up: your main conclusions, and what you take with you. |
 
 If you aim for grade 3, leave out parts 3 and 4; for grade 4, leave out part 4.
@@ -218,8 +263,10 @@ report on your remote as well as in the editor, since that is where the teacher 
 - [ ] The links to commits, lines and your group's repo work for someone who is not logged in.
 - [ ] Your own refactoring is committed, the tags `a3-before` and `a3-after` are pushed, and `uv run poe check`
       passes.
-- [ ] Sources from the course and from outside it are referred to, and every one of them is in References, and the
-      other way round.
+- [ ] At least two sources from the course are referred to, every source is in References, and the other way
+      round.
+- [ ] No chapter rests on general claims: each has evidence of your own.
+- [ ] *10 The whole quiz* is done, or says "Not done."
 - [ ] Your name, email, program, group and a link to the video are at the top, and the video plays for
       someone who is not logged in.
 - [ ] The report looks right on GitLab or GitHub: tables, code, images and diagrams.

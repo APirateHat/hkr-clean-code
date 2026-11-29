@@ -109,11 +109,11 @@ A small refactoring of your own, in this repo: the code before, the tests you pu
 the code after, measured before and after. Link the commits, and the tags before and after.
 -->
 
-## 10 Optional parts
+## 10 The whole quiz
 
 <!--
-For grade 4 and 5: one or two of the optional parts that doc/writing-the-report.md lists, such as a larger
-refactoring, a tool we did not choose tried against ours, or a TDD kata. If you do none, write "None." here.
+For grade 4 and 5: the rest of the quiz after chapter 9, under test and refactored, both bugs fixed test first,
+measured before and after. If you aim for grade 3, write "Not done." here.
 -->
 
 ## 11 What I think clean code is, version 2
