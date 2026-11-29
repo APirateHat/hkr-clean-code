@@ -11,7 +11,7 @@ Martin Fowler defines a refactoring as *"a change made to the internal structure
 understand and cheaper to modify without changing its observable behavior"*. Two things follow from that:
 
 - **The behaviour does not change.** The tests that passed before pass after, without being changed. If you also
-  want to change what the code does, that is a separate step, with a test of its own, as in 04 and 06. Kent Beck
+  want to change what the code does, that is a separate step, with a test of its own. Kent Beck
   calls it wearing *two hats*: you either add function or refactor, never both at once.
 - **The steps are small.** Each refactoring is a small, named change that is easy to get right: rename a variable,
   extract a function. Many small steps add up to a big change, and when a step breaks a test you know exactly which
@@ -149,7 +149,7 @@ Commit after each kind of rename, with the tests green.
 
 Look at the three comments in the code:
 
-- `# order is a list of (pizza, size, extras)` explains a name. After step 4, the code says it, and the comment can
+- `# order is a list of (pizza, size, extras)` explains a name. With good names, the code says it, and the comment can
   go, or move into the docstring, where it describes what the caller passes in.
 - `# 10 % off for students and seniors`: is that what the code does? Check the tests. A comment that lies is worse
   than none. Remove it, or make it true. Do not change the code to match the comment: that would change the
@@ -238,7 +238,7 @@ one long function.
 ## 10. Look back
 
 Read your `receipt.py` from top to bottom, as someone who has not seen it before. Is there a smell left on your list
-from step 2? You may choose to leave one, as long as you can say why. One that is often left: the order is still a
+of smells? You may choose to leave one, as long as you can say why. One that is often left: the order is still a
 list of tuples (*primitive obsession*). Changing it into a class of its own (*Introduce Parameter Object*) would
 change how every caller makes an order, the tests included: a bigger step, with its own trade-offs.
 
