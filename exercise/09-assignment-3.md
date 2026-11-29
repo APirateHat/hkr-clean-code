@@ -17,8 +17,8 @@ You have the tools for every part of it:
 
 | What you do in Assignment 3 | Where you practised it |
 |---|---|
-| Characterisation tests from the outside, with `monkeypatch` and `capsys` | [06 Testing hard-to-test code](06-hard-to-test-code.md), step 3–5 |
-| Seams: pass in input, output, the random generator and the clock | 06, step 7–9 |
+| Characterisation tests from the outside, with `monkeypatch` and `capsys` | [06 Testing hard-to-test code](06-hard-to-test-code.md), steps 3 to 5 |
+| Seams: pass in input, output, the random generator and the clock | 06, steps 7 to 9 |
 | Refactor in small, named steps, one commit each | [07 Refactoring in small steps](07-refactoring.md) |
 | Measure before and after, at two tags, and read the numbers | [08 Measure the code](08-measure.md) |
 

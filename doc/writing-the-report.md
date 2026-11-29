@@ -53,7 +53,7 @@ The grade is U, 3, 4 or 5.
 
 | Grade | Criteria |
 |---|---|
-| 3 | Every chapter has content, and the comments are gone. Each concept chapter (2–6) has at least one piece of evidence from your own work, an open question, and a position of your own on it. Version 1 and version 2 are there, the teamwork is described with evidence from the history, and your own refactoring is done and described. The text refers to at least one source from the course and one from outside it, and every source is in *11 References*. The code passes `uv run poe check`. |
+| 3 | Every chapter has content, and the comments are gone. Each concept chapter (2 to 6) has at least one piece of evidence from your own work, an open question, and a position of your own on it. Version 1 and version 2 are there, the teamwork is described with evidence from the history, and your own refactoring is done and described. The text refers to at least one source from the course and one from outside it, and every source is in *11 References*. The code passes `uv run poe check`. |
 | 4 | As for 3, plus one optional part. The chapters hang together: the text shows how one concept made another possible, for example how the tests made the refactoring safe, and how the metrics did, or did not, show it. |
 | 5 | As for 4, plus one more optional part, or one done in depth. The text is well written, and takes a position where your experience and the literature disagree. |
 
@@ -75,7 +75,7 @@ praise of good practice: the reader wants to know what *you* saw and what *you* 
 
 ## The parts, one by one
 
-The headings are fixed and numbered. The whole report is often 5–7 pages when printed, figures and tables included.
+The headings are fixed and numbered. The whole report is often 5 to 7 pages when printed, figures and tables included.
 
 ### Name, email, program, group and video
 
@@ -87,7 +87,7 @@ Written at the end of exercise 03, before the course has said much about clean c
 change it afterwards: there is no right answer, and its point is to show where you started. The commit shows when
 it was written.
 
-### 2–6 The concept chapters (about half a page to a page each)
+### 2 to 6: the concept chapters (about half a page to a page each)
 
 *2 The project and its tools*, *3 Unit tests*, *4 TDD*, *5 Clean code* and *6 Metrics* have the same three parts:
 
@@ -174,7 +174,7 @@ count as sources, and so does tool documentation when you use what it says.
 
 ## The video
 
-The video is the oral part: 5–7 minutes where you present your view on clean code and show two pieces of your
+The video is the oral part: 5 to 7 minutes where you present your view on clean code and show two pieces of your
 evidence on the screen, for example a commit, a test or a table of numbers, and say what they show. Record your
 screen and your voice, with your face if you like (OBS Studio is free, and so is the screen recording built into
 Windows and macOS). Show code and history rather than slides full of text, and keep to the time. Upload it where the

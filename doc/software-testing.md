@@ -127,7 +127,7 @@ Code coverage is the share of the code that ran during the tests: lines, or bett
 Coverage is good at one thing: showing **what is not tested at all**. A line the tests never run is a line no test
 can protect. It is bad at showing that the tests are good: a test that runs a line but checks nothing still counts.
 Use coverage to find gaps, and do not chase a number for its own sake. A common target for logic, such as the rules
-of a game, is around 80–90 % branch coverage; code that only draws a user interface is often tested less, or in other
+of a game, is around 80 to 90 % branch coverage; code that only draws a user interface is often tested less, or in other
 ways.
 
 ## Testing and the way you work

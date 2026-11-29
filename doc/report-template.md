@@ -17,7 +17,7 @@ doc/writing-the-report.md explains what each part should contain, and how it is 
 - **Email:** *your email*
 - **Education program:** *your program*
 - **Group in Assignment 2:** *the group, and a link to its repo*
-- **Video:** *link to your video, 5–7 minutes*
+- **Video:** *link to your video, 5 to 7 minutes*
 
 ## 1 What I think clean code is, version 1
 

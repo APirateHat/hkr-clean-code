@@ -13,7 +13,7 @@ follows is that common ground, plus a few choices we made for the course.
 
 | Need | We use | It replaces |
 |---|---|---|
-| Configuration of the project and every tool | `pyproject.toml` | `setup.py`, `setup.cfg`, `requirements.txt`, `.flake8`, `.pylintrc`, `.coveragerc`, … |
+| Configuration of the project and every tool | `pyproject.toml` | `setup.py`, `setup.cfg`, `requirements.txt`, `.flake8`, `.pylintrc`, `.coveragerc` and more |
 | Python version, virtual environment, packages | uv | installing Python by hand, `venv`, `pip`, `pip-tools`, Poetry, pyenv |
 | Exact versions for everyone | `uv.lock` (committed) | `requirements.txt` with pinned versions |
 | Tests | pytest | `unittest` (still works, pytest runs those tests too) |

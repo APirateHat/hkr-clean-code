@@ -133,7 +133,7 @@ And the costs:
   they give.
 
 **What the research says** is mixed. Industrial case studies at IBM and Microsoft (Nagappan et al., 2008) found
-40–90 % fewer defects with TDD, at 15–35 % more initial development time. Controlled experiments give smaller and less
+40 to 90 % fewer defects with TDD, at 15 to 35 % more initial development time. Controlled experiments give smaller and less
 consistent effects. A study that took the process apart (Fucci et al., 2017) suggests that much of the benefit comes
 from working in **small, steady steps with tests**, more than from writing the test *before* the code. That is a
 useful lesson whatever you call your way of working.
@@ -147,7 +147,7 @@ written less carefully, or not at all when time runs out, and the code was not d
 steps: you are red for a long time and the design is not shaped by the tests one at a time.
 
 **Behaviour-driven development (BDD)** grew out of TDD (Dan North, 2006). It keeps the cycle but phrases tests as
-behaviour in the language of the domain, often as *Given … When … Then …* scenarios that non-programmers can read.
+behaviour in the language of the domain, often as *Given ... When ... Then ...* scenarios that non-programmers can read.
 Tools such as behave and pytest-bdd run such scenarios.
 
 **Acceptance test-driven development (ATDD)** works one level up: the team and the customer write the acceptance

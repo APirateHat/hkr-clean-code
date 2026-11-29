@@ -144,7 +144,7 @@ with too few sides too.*
 
 It shows the same way in the VS Code preview, on GitLab and on GitHub. The alt text and the caption do different
 jobs: the alt text replaces the image for someone who cannot see it, the caption is for every reader and says what
-to notice. In the text, refer to the figure by its number: "as Figure 1 shows, …".
+to notice. In the text, refer to the figure by its number: "as Figure 1 shows, ...".
 
 ## Diagrams with Mermaid
 
