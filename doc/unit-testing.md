@@ -207,9 +207,12 @@ thin layer that prints; the logic it calls is fully tested, so the gap is accept
 ## Read more
 
 - pytest, how to write and run tests: https://docs.pytest.org/en/stable/how-to/index.html
+- pytest, how to invoke pytest: https://docs.pytest.org/en/stable/how-to/usage.html
 - pytest, fixtures: https://docs.pytest.org/en/stable/how-to/fixtures.html
 - pytest, parametrize: https://docs.pytest.org/en/stable/how-to/parametrize.html
 - pytest, monkeypatch: https://docs.pytest.org/en/stable/how-to/monkeypatch.html
+- Coverage.py, the tool that measures the coverage: https://coverage.readthedocs.io/en/latest/
+- pytest-cov, the plugin behind `--cov`: https://pytest-cov.readthedocs.io/en/latest/
 - `unittest.mock` in the Python documentation: https://docs.python.org/3/library/unittest.mock.html
 - Martin Fowler, *Mocks Aren't Stubs*: https://martinfowler.com/articles/mocksArentStubs.html
 - Martin Fowler, *Unit Test*: https://martinfowler.com/bliki/UnitTest.html
