@@ -160,7 +160,7 @@ from:
 
 If you do none, keep the heading and write "None." under it.
 
-### 11 What I think clean code is, version 2 (half a page)
+### 11 What I think clean code is, version 2 (half a page to a page)
 
 Written last. What you think clean code is now, set next to version 1: what changed, what did not, and why. Point
 to the chapters, and the evidence, that changed your mind. If nothing changed, say why your first view held up.
