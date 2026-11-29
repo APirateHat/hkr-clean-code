@@ -163,7 +163,9 @@ play_turn
 
 ## 3. The first cycle
 
-**Red.** Create `tests/pig/test_computer.py` with the test list as a comment, a fixture for a game and the first test:
+### Red: write the test
+
+Create `tests/pig/test_computer.py` with the test list as a comment, a fixture for a game and the first test:
 
 ```python
 """Tests for pig.computer: a computer player for Pig, built test first."""
@@ -202,9 +204,13 @@ It fails before the test even runs: pytest cannot import the file, since there i
 E   ModuleNotFoundError: No module named 'pig.computer'
 ```
 
-That is a fine first red, and the message says exactly what is missing. But an `xfail` mark cannot help here: the
-mark is on the test, and pytest never gets that far. Give the test something to call, a *skeleton*. Create
-`src/pig/computer.py` with the class and the method that the test asks for, and no logic at all:
+That is a fine first red, and the message says exactly what is missing.
+
+### Red: a skeleton, then the mark
+
+An `xfail` mark cannot help here: the mark is on the test, and pytest never gets that far. Give the test something to
+call, a *skeleton*. Create `src/pig/computer.py` with the class and the method that the test asks for, and no logic at
+all:
 
 ```python
 """Computer players for Pig."""
@@ -242,7 +248,9 @@ git add tests/pig/test_computer.py src/pig/computer.py
 git commit -m "Red: HoldAt rolls when the turn total is 0"
 ```
 
-**Green.** Make the test pass with the simplest code. In `wants_to_roll`, replace `raise NotImplementedError` with:
+### Green: fake it
+
+Make the test pass with the simplest code. In `wants_to_roll`, replace `raise NotImplementedError` with:
 
 ```python
         return True
@@ -271,7 +279,9 @@ git commit -m "Green: HoldAt rolls when the turn total is 0"
 git push
 ```
 
-**Refactor.** Look at the code and the test: is there a name to improve, something duplicated? Not yet. Go on to
+### Refactor
+
+Look at the code and the test: is there a name to improve, something duplicated? Not yet. Go on to
 the next item.
 
 ## 4. Red, green, through the list
