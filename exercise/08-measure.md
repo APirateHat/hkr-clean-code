@@ -112,7 +112,8 @@ that part.
 
 ## 3. The table
 
-Create `metrics/07.md` with a table of the numbers before and after, and a few lines on how to repeat them:
+Create `metrics/07.md`: a table of the numbers before and after, and a line on how to repeat them. Here is a
+template to copy into the file. The before column is filled in; the after column is yours to fill:
 
 ```markdown
 # The pizzeria receipt, before and after the refactoring in 07
@@ -132,9 +133,10 @@ Measured with the commands in metrics/07-before.txt and metrics/07-after.txt, at
 | ruff warnings | 0 | |
 ```
 
-The before column above is the code as you got it; check it against your file. Fill in the after column from yours:
-your refactoring was your own, so your numbers are too. Add a row if your output shows something else worth
-comparing, such as the number of files. `---:` aligns a column to the right, which makes numbers easy to compare.
+The before column is the code as you got it; check it against `metrics/07-before.txt`. The after column comes from
+`metrics/07-after.txt`: your refactoring was your own, so your numbers are too. Add a row if your output shows something
+else worth comparing, such as the number of files. `---:` aligns a column to the right, which makes numbers easy to
+compare.
 
 ## 4. What do the numbers say?
 
