@@ -4,7 +4,7 @@ A unit test checks one small piece of code, a function or a class, on its own an
 write good unit tests in Python with pytest, the tool your repo uses, and what makes code easy or hard to test. It
 builds on [Software testing](software-testing.md); the examples use the dice in `src/dice/`.
 
-The recorded lecture *Unit testing* in Canvas covers the ideas; it uses Python's `unittest`, and pytest runs those
+The recorded theme *Unit testing* in Canvas covers the ideas; it uses Python's `unittest`, and pytest runs those
 tests too.
 
 ## A test with pytest

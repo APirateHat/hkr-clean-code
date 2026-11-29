@@ -4,7 +4,7 @@ This article gives an overview of software testing: why we test, what a test is,
 will hear about. It is the background for the two that follow, [Unit testing with pytest](unit-testing.md) and
 [Test-driven development](test-driven-development.md).
 
-The recorded lecture *Introduction to software testing* in Canvas covers the same ground.
+The recorded theme *Introduction to software testing* in Canvas covers the same ground.
 
 ## Why we test
 
@@ -144,7 +144,7 @@ Whichever way, the tests that end up in the repo are what protects the code the 
 
 ## Read more
 
-- The recorded lectures *Introduction to software testing* and *Unit testing* in Canvas.
+- The recorded themes *Introduction to software testing* and *Unit testing* in Canvas.
 - Martin Fowler, *The Practical Test Pyramid* (Ham Vocke): https://martinfowler.com/articles/practical-test-pyramid.html
 - Martin Fowler, *Test Coverage*: https://martinfowler.com/bliki/TestCoverage.html
 - Michael Feathers, *Working Effectively with Legacy Code* (Prentice Hall, 2004): characterisation tests and seams.

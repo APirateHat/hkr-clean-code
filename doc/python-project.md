@@ -103,7 +103,7 @@ pytest is the de facto standard for tests in Python. A test is a plain function 
 you check with a plain `assert`: when it fails, pytest shows the values on both sides. Fixtures (shared setup),
 `pytest.raises`, `monkeypatch` and parametrised tests cover what you need in this course. The standard library's
 `unittest` is the older alternative, in the style of JUnit, with test classes and `self.assertEqual`. It still works,
-and pytest runs `unittest` tests too; some of the recorded lectures use it.
+and pytest runs `unittest` tests too; some of the recorded themes use it.
 
 coverage.py measures which lines and branches of `src/` the tests run. pytest-cov runs it as part of pytest
 (`uv run poe coverage`). We measure *branch* coverage, which also tells you when only one side of an `if` was tested.

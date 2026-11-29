@@ -17,7 +17,7 @@ A *software metric* is a number computed from the code. The tools in this repo g
 | Coverage | `pytest --cov` | The lines and branches the tests run |
 | Lint warnings | `ruff check` | Breaks of the rules selected in `pyproject.toml` |
 
-[A Python project in 2026](../doc/python-project.md) has more on each tool, and the recorded lecture *Code quality
+[A Python project in 2026](../doc/python-project.md) has more on each tool, and the recorded theme *Code quality
 metrics and static code analysis* in Canvas on what the metrics are good for.
 
 A metric is a *proxy*: it counts something that is easy to count, in the hope that it follows something that is

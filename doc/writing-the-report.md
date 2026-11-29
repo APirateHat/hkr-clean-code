@@ -67,7 +67,7 @@ The grade is U, 3, 4 or 5.
 For grade 5, the report shows all four of these:
 
 - **Your evidence against the course's sources.** In at least two of the concept chapters, your position is set against
-  what a source from the course says, most of all the recorded lectures in Canvas: where your work agrees with it, where
+  what a source from the course says, most of all the recorded themes in Canvas: where your work agrees with it, where
   it does not, or what your evidence shows that the source does not say. Agreeing is as good as disagreeing when your
   evidence shows it; do not look for a disagreement for its own sake. For example in *5 Code that is hard to test*, what
   the characterisation tests cost you (they are brittle and tied to the output) against the unit tests, or in *7
@@ -86,7 +86,7 @@ What counts against the grade, at every level:
   maintain" or "tests make the code better", says nothing about your view. A chapter made of such claims, without
   evidence of your own, does not meet the criteria for 3.
 - **Sources instead of evidence.** Sources from outside the course are welcome when they help your argument, but
-  they give no extra credit. The report is argued against the course's own material: the recorded lectures, their
+  they give no extra credit. The report is argued against the course's own material: the recorded themes, their
   reading lists, and the articles in `doc/`.
 
 The language is not graded as such: write plainly and correctly enough to be understood; the argument is what
@@ -132,7 +132,7 @@ have the same three parts:
 - **An open question.** A question about the concept that the textbook does not settle, and that your work gave you
   reason to think about. Choose one of the questions below, or ask your own.
 - **What I think now.** Your position on the question, argued from your evidence, with a source from the course (a
-  recorded lecture, a slide deck, an article in `doc/`).
+  recorded theme, a slide deck, an article in `doc/`).
 
 Questions to start from:
 
@@ -219,10 +219,10 @@ Each source in the list is referred to in the text, and each reference in the te
 its author or organisation, title, year and address. The course's lectures, slide decks and articles in `doc/`
 count as sources, and so does tool documentation when you use what it says.
 
-Use the course's own material first. The recorded lectures in Canvas, and the *Read and study* list on each lecture's
+Use the course's own material first. The recorded themes in Canvas, and the *Read and study* list on each theme's
 page, are the sources the report is argued against, and the ones to set your evidence next to for grade 5:
 
-| Recorded lecture | Fits chapters |
+| Recorded theme | Fits chapters |
 |---|---|
 | Introduction to software testing | 3 Unit tests |
 | Unit testing | 3 Unit tests, 5 Code that is hard to test |
@@ -231,14 +231,14 @@ page, are the sources the report is argued against, and the ones to set your evi
 | Code quality metrics and static code analysis | 7 Metrics, 9 My own refactoring, 10 The whole quiz |
 | Software development philosophies and principles | 6 Clean code, 11 What I think clean code is, version 2 |
 
-A recorded lecture is referred to like any other source. In the text, say where in the video it is said, so the
+A recorded theme is referred to like any other source. In the text, say where in the video it is said, so the
 reader can find it, the way a page number does in a book:
 
 ```markdown
 Coverage shows what no test runs, not what the tests check (Roos, *Unit testing*, at 14:20).
 
-- Roos, M. *Good and clean code* [recorded lecture]. DA214A, Kristianstad University.
-  https://hkr.instructure.com/courses/9435/pages/lecture-good-and-clean-code
+- Roos, M. *Good and clean code* [recorded theme]. DA214A, Kristianstad University.
+  https://hkr.instructure.com/courses/9435/pages/theme-good-and-clean-code
 ```
 
 A reference to "the lecture" as a whole, with no point in it, says little; the readings on a lecture's page and the

@@ -5,7 +5,7 @@ make it pass, then clean up, in a cycle of a few minutes. This article explains 
 and compares TDD with other ways of working. It builds on [Software testing](software-testing.md) and
 [Unit testing with pytest](unit-testing.md).
 
-The recorded lecture *Test-driven development* in Canvas covers the same ground.
+The recorded theme *Test-driven development* in Canvas covers the same ground.
 
 ## Red, green, refactor
 
@@ -174,7 +174,7 @@ is merged unless it is green. TDD is one way to get that suite; it is not the on
 
 ## Read more
 
-- The recorded lecture *Test-driven development* in Canvas.
+- The recorded theme *Test-driven development* in Canvas.
 - Kent Beck, *Test-Driven Development: By Example* (Addison-Wesley, 2002), the book that defined it.
 - Kent Beck, *Canon TDD* (2023), a short description of what TDD is and is not: https://tidyfirst.substack.com/p/canon-tdd
 - Martin Fowler, *Test Driven Development*: https://martinfowler.com/bliki/TestDrivenDevelopment.html
