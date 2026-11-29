@@ -214,6 +214,13 @@ joins strings that stand next to each other, so a long output can be written one
 ```
 
 The answers you type are not in the output, since they came from `StringIO` and not from a keyboard that echoes them.
+The output also ends in the middle of a line: the game asked its question, found no more answers and stopped. So the
+last string is the question with the space after it, and no `\n`:
+
+```python
+        "Your turn total is 0. Roll or hold? [r/h] "
+```
+
 Run the test again: it passes. You have pinned down one path through the game.
 
 ## 5. Pin down every path
