@@ -115,6 +115,27 @@ The flow, for each piece of work:
    what comes up with more commits on the same branch, and push.
 5. When it looks good and `poe check` passes, merge it, and delete the branch. Then everyone pulls `main`.
 
+You can also merge a branch yourself, in the terminal, without a merge request:
+
+```bash
+git switch main
+git pull
+git merge scoring-tests
+uv run poe check
+git push
+git branch -d scoring-tests
+```
+
+It works, and it is what GitLab does when it merges. But `main` changes before anyone else has seen the code. That is
+why a group works with merge requests:
+
+- **Review before `main`**: another member reads the change while it can still be changed.
+- **The talk is kept**: the comments and the fixes stay with the change, and are easy to find later.
+- **Checks can run on it**: in a real project, a pipeline runs the tests on the branch before the merge.
+- **`main` can be protected**: no one pushes to it directly, and every change goes through a merge request.
+
+In Assignment 2, from phase 4, each member works on a branch, merged through a merge request.
+
 Keep the branches short-lived: a few days, not weeks. The longer a branch lives, the further it drifts from `main`
 and the harder it is to merge. If `main` has moved on while you work, bring it into your branch:
 
