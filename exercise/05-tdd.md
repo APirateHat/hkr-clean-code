@@ -67,13 +67,13 @@ the goal is fixed, and your work is committed. Pull the latest material:
 git pull --no-edit upstream main
 ```
 
-The code of this exercise is your own: you write it in `src/pig/` and `tests/pig/`, where your code from 04 is.
+The code of this exercise is your own: you write it in `src/pig/` and `tests/pig/`, next to the game and its tests.
 
 ## 1. Refactor first: share the fake die
 
-The tests of the computer player need the `FakeDie` you wrote in 04, but it is in `test_game.py`. Rather than a
-copy, make it a fixture that every test in `tests/pig/` can use. That is a refactoring of the tests: the structure
-changes, the behaviour does not, and the tests are green before and after.
+The tests of the computer player need `FakeDie` too, but it is in `test_game.py`. Rather than a copy, make it a fixture
+that every test in `tests/pig/` can use. That is a refactoring of the tests: the structure changes, the behaviour does
+not, and the tests are green before and after.
 
 Create `tests/pig/conftest.py`, and move the `FakeDie` class there from `test_game.py`, with a fixture that hands it
 out:
@@ -93,9 +93,9 @@ def fake_die():
     return FakeDie
 ```
 
-pytest reads `conftest.py` by itself and gives its fixtures to every test in the directory. The `...` in the
-class above stands for the whole class from 04; it is no longer in `test_game.py`. A test that used
-`FakeDie(5, 1)` now asks for the fixture as a parameter and calls it, for example (your test names may differ):
+pytest reads `conftest.py` by itself and gives its fixtures to every test in the directory. The `...` in the class above
+stands for the whole class, moved as it is; it is no longer in `test_game.py`. A test that used `FakeDie(5, 1)` now asks
+for the fixture as a parameter and calls it, for example (your test names may differ):
 
 ```python
 def test_a_one_loses_the_turn_total(game, fake_die):
@@ -135,10 +135,9 @@ game = PigGame(["Ada", "Bo"])
 play_turn(game, HoldAt(20))  # Ada's turn, played by the computer
 ```
 
-In 04 you made a test list from the rules of the game. Here you get one. Each item is a behaviour, and becomes a
-test. The items go from the simplest case to the hardest, and each asks for a little more code than the one before,
-so take them in order. In the list, *rolls* means that `wants_to_roll` returns `True`, and *holds* that it returns
-`False`:
+Each item on the test list is a behaviour, and becomes a test. The items go from the simplest case to the hardest, and
+each asks for a little more code than the one before, so take them in order. In the list, *rolls* means that
+`wants_to_roll` returns `True`, and *holds* that it returns `False`:
 
 ```text
 HoldAt
@@ -158,12 +157,9 @@ play_turn
  12. two computer players play a whole game to the end
 ```
 
-You put the list at the top of the test file in the next step.
-
 ## 3. The first cycle
 
-**Red.** Create `tests/pig/test_computer.py` with the test list from step 2 as a comment, a fixture for a game and
-the first test:
+**Red.** Create `tests/pig/test_computer.py` with the test list as a comment, a fixture for a game and the first test:
 
 ```python
 """Tests for pig.computer: a computer player for Pig, built test first."""
@@ -172,7 +168,7 @@ the first test:
 #
 # [ ] 1. HoldAt(20) rolls when the turn total is 0
 # [ ] 2. HoldAt(20) holds when the turn total is 20
-# ... the rest of the list from step 2, one line per item
+# ... the rest of the list, one line per item
 
 import pytest
 
@@ -290,7 +286,7 @@ Some hints:
 - **Item 4** is a default value for `limit`.
 - **Item 6** needs the player's score: `game.scores[game.player]` and `game.goal`. Item 7 checks the edge next to it.
   The condition may get longer than the 100 characters ruff allows in this repo: break it over lines inside
-  parentheses, or leave it to the refactoring in step 5, which splits it.
+  parentheses, or leave it to the refactoring, which splits it.
 
 Keep the steps small. If a test needs more than a few lines of new code, the step is too big: write a smaller test
 first.
@@ -320,9 +316,9 @@ git commit -m "Refactor: name the two reasons to hold"
 
 ## 6. Play a turn
 
-Now the function that plays a turn, items 8–11, in the same cycle. Import it in the test file, next to `HoldAt`. The
-first test meets the same problem as in step 3: while `play_turn` does not exist, the import stops the whole file,
-and every test in it errors. Add a skeleton to `computer.py` first, then mark the test:
+Now the function that plays a turn, items 8–11, in the same cycle. Import it in the test file, next to `HoldAt`. While
+`play_turn` does not exist, the import stops the whole file, and every test in it errors. Add a skeleton to
+`computer.py` first, then mark the test:
 
 ```python
 def play_turn(game, strategy):

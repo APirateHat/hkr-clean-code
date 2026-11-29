@@ -39,7 +39,7 @@ uv sync
 
 ## 1. Play the game
 
-Start with the game as a program, the way you ran the dice in 02:
+Start with the game as a program:
 
 ```bash
 uv run python -m pig_cli
@@ -352,7 +352,7 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
 ```
 
 pytest runs it once per value: the parameter `value` gets 2 the first time, then 3, and so on. The test covers
-what `test_a_roll_adds_to_the_turn_total` from step 6 did, which only tried a 5.
+what `test_a_roll_adds_to_the_turn_total` did, which only tried a 5.
 
 In `tests/pig/test_game.py`, replace `test_a_roll_adds_to_the_turn_total` with this test. Then run the tests:
 
@@ -389,8 +389,7 @@ def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total):
 `FakeDie(*rolls)` gives the values of the list one by one, as if you had written `FakeDie(5, 3)`. A comment at the
 end of a row says why the case is there, when it is not obvious.
 
-In `tests/pig/test_game.py`, replace `test_rolls_add_up_during_a_turn` from step 7 with this test, which tries more
-cases. Run it:
+In `tests/pig/test_game.py`, replace `test_rolls_add_up_during_a_turn` with this test, which tries more cases. Run it:
 
 ```bash
 uv run pytest tests/pig -v -k add_up
@@ -482,7 +481,7 @@ def test_no_hold_after_the_game_is_over(game):
 - **After the game is over.** Play a game to its end first, in the arrange: with the goal 20 in the fixture, a few
   rolls of 6 and a hold. Which exception does `game.py` raise then?
 - **A table of errors.** The three tests of `ValueError` differ only in the players or the goal, and the message.
-  When they work, try to make them one test with a table, as in step 8.
+  When they work, try to make them one test with a table of cases.
 
 Try each on your own first. If you are stuck, compare with a solution:
 
@@ -600,7 +599,7 @@ You have 100 % coverage. Every line has run, and every `if` has gone both ways. 
 
 Look at your list again, and at the edges of each rule. The docstring says that the first player whose score
 *reaches* the goal wins. Do your tests say what happens when a hold gives a score exactly at the goal, 20 in your
-fixture? None of the tests so far does: the game that is over in step 11 ends at 24.
+fixture? None of the tests so far does: the games they play to the end stop at 24.
 
 Add this test to `tests/pig/test_game.py`. Four rolls of 6, 6, 4 and 4 make 20, and the hold should win the game:
 
@@ -646,8 +645,8 @@ The game compares with `>`, so the score has to pass the goal, not reach it. It 
 
 </details>
 
-You wrote the test before you fixed the code, so you have seen it fail for the right reason: that is the start of the
-next exercise, test-driven development.
+You wrote the test before you fixed the code, so you have seen it fail for the right reason: that is the idea
+behind test-driven development.
 
 ## 15. Your findings on unit tests
 
