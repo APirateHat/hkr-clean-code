@@ -38,7 +38,8 @@ each exercise are worth far more than your memory of them weeks later, and a rep
 
 Every claim about your own work needs evidence that only you have, and that the reader can check:
 
-- **A commit**, linked, with its short SHA: "the red test came first ([`3f2a9c1`](https://...))".
+- **A commit**, as a link to it on GitLab or GitHub with its short SHA as the text: "the red test came first
+  ([`3f2a9c1`](https://...))".
 - **A line of code**, as a short excerpt or a link to the line on GitLab or GitHub.
 - **A number you measured**, with the command and the version of the code (a commit or a tag).
 - **A mistake you made**, and how you found it: a test that went red, a bug the coverage did not show.
@@ -47,6 +48,10 @@ Every claim about your own work needs evidence that only you have, and that the 
 A general definition without an example of your own does not count. "Small functions are easier to test" is a
 claim anyone can write; "`score_upper` went from 40 lines to 6, and its tests from none to twelve ([`a81c0d4`](...))"
 is evidence. When you link to your group's repo from Assignment 2, make sure the teacher can read it.
+
+Your group's commits count as evidence too, for example the red commits of the feature in *4 TDD*: say that they are
+the group's, and whose. Your own commits weigh more, from the exercises or from your part of the group's work, and a
+chapter with only the group's evidence is noted in the grading.
 
 ## How the report is graded
 
@@ -101,7 +106,8 @@ praise of good practice: the reader wants to know what *you* saw and what *you* 
 
 ## The parts, one by one
 
-The headings are fixed and numbered. The whole report is often 5 to 10 pages when printed, figures and tables included.
+The headings are fixed and numbered. The whole report is normally 6 to 10 pages when printed, figures and tables
+included.
 
 ### The title, and name, email, program, group and video
 
@@ -237,12 +243,13 @@ show:
 | Part | Time | What you show |
 |---|---|---|
 | 1. Introduction | 0.5 min | Who you are, and the grade you aim for with your work. |
-| 2. The requirements for grade 3 | 3-4 min | Start from your report: your view on clean code, your own refactoring, the code before and after, and the evidence behind it. Show code, tests and history on the screen. |
+| 2. The requirements for grade 3 | 3-4 min, more if you aim for 3 | Start from your report: your view on clean code, your own refactoring, the code before and after, and the evidence behind it. Show code, tests and history on the screen. |
 | 3. The requirements for grade 4 | 1 min | What you did for grade 4: the whole quiz, the bugs fixed test first, the numbers. Show it in the report, and talk about the code. |
 | 4. The requirements for grade 5 | 1 min | What you did for grade 5: where your evidence agrees or disagrees with the course's sources, and how the chapters hang together. |
 | 5. Summary | 0.5 min | Sum up: your main conclusions, and what you take with you. |
 
-If you aim for grade 3, leave out parts 3 and 4; for grade 4, leave out part 4.
+If you aim for grade 3, leave out parts 3 and 4; for grade 4, leave out part 4. Give the time to part 2 instead:
+the whole video is 5 to 7 minutes.
 
 Record your screen and your voice, with your face if you like (OBS Studio is free, and so is the screen recording
 built into Windows and macOS). Show code and history rather than slides full of text, and keep to the time. Upload it
