@@ -54,7 +54,11 @@ git tag 07-before <commit>
 ```
 
 The last commit in that list is where the package arrived. `07-after` is your last refactoring of the receipt:
-`git tag 07-after` if it is the commit you are on now, or `git tag 07-after <commit>`.
+
+```bash
+git tag 07-after            # if it is the commit you are on now
+git tag 07-after <commit>   # otherwise
+```
 
 </details>
 
@@ -153,7 +157,11 @@ There is no right answer to each one: the point is to look at a number, and ask 
 
 ## 5. What the numbers do not say
 
-Three experiments. Do each on your code as it is now, and undo it afterwards with `git restore`.
+Three experiments. Do each on your code as it is now, and undo it afterwards:
+
+```bash
+git restore src/pizzeria/
+```
 
 **Rename back.** In `src/pizzeria/receipt.py`, rename one of your good names back to a one-letter name, everywhere it
 is used: `total` to `t`, for example. Use the editor's rename (F2 in VS Code), which changes every use and nothing

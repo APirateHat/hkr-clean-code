@@ -68,7 +68,13 @@ roll, so that you can follow it.
 <summary>Nothing happens in Git Bash when you start the game</summary>
 
 Some versions of Git Bash cannot run an interactive program directly. Start it through `winpty`, which comes with
-Git Bash: `winpty uv run python -m pig_cli`. Or use the terminal in VS Code.
+Git Bash:
+
+```bash
+winpty uv run python -m pig_cli
+```
+
+Or use the terminal in VS Code.
 
 </details>
 
@@ -89,7 +95,13 @@ def test_holding_at_once_gives_a_score_of_0():
     assert play.scores["you"] == 0
 ```
 
-Run it, `uv run pytest tests/pig_cli`. It fails with `reading from stdin while output is captured`: the function
+Run it:
+
+```bash
+uv run pytest tests/pig_cli
+```
+
+It fails with `reading from stdin while output is captured`: the function
 waits for someone to type an answer, and in a test there is no one. Look through the code and write down each thing
 that makes it hard to test. You should find at least these:
 
@@ -224,7 +236,13 @@ The tests protect you, but at a price. Try this: in `play.py`, change `"You roll
 `"You rolled {value}."`. Run the tests. How many fail? The game is as good as before, but the tests check every
 character of the output.
 
-Undo the change, `git restore src/pig_cli/play.py`, and think about what else would break them:
+Undo the change:
+
+```bash
+git restore src/pig_cli/play.py
+```
+
+Think about what else would break them:
 
 - They know the code calls `random.randint` and `time.sleep` by name: that is how the code is written, not what it
   does. Change the die to `random.choice(range(1, 7))` and most tests fail, although the game is the same;
@@ -341,8 +359,13 @@ git commit -m "Refactor: pass in input and output, and return the scores instead
 
 ## 10. Which tests, and which tool
 
-Look at your two test files side by side. Run only the unit tests with coverage,
-`uv run pytest tests/pig_cli/test_play.py --cov=pig_cli.play --cov-report=term-missing`: what do they not reach?
+Look at your two test files side by side. Run only the unit tests with coverage:
+
+```bash
+uv run pytest tests/pig_cli/test_play.py --cov=pig_cli.play --cov-report=term-missing
+```
+
+What do they not reach?
 Probably `main()` and the defaults that connect the game to the real keyboard, screen and dice. That is the thin
 layer at the edge, and it is what the characterisation tests are still good for.
 

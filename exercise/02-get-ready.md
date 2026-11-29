@@ -143,7 +143,11 @@ some have no tests yet, and a few functions are marked `FAILED` by complexipy, o
 improve, not an error in your setup. You learn what the numbers mean later in the course; for now, just see that they
 are there.
 
-When the checks find something, `uv run poe fix` lets ruff fix and format what it can.
+When the checks find something, ruff can fix and format what it can:
+
+```bash
+uv run poe fix
+```
 
 The commands you need day to day are collected in [Tools](../doc/tools.md). Why these tools and not others, and why
 the code is organised as it is, is explained in
@@ -195,8 +199,13 @@ git pull upstream main
 You get "Already up to date" if nothing is new. Later in the course you have commits of your own when you pull. Then
 Git merges the new material with your work and makes a *merge commit*. It may open an editor with a message for it;
 the message is fine as it is, so save and close the editor. In Vim, the default editor of Git Bash, type `:wq` and
-press Enter. To skip the editor, pull with `git pull --no-edit upstream main`. Push afterwards, so your remote has
-the new material too.
+press Enter. To skip the editor, pull like this:
+
+```bash
+git pull --no-edit upstream main
+```
+
+Push afterwards, so your remote has the new material too.
 
 ## Check and commit
 
@@ -240,8 +249,13 @@ before you run it.
 <details>
 <summary><code>ModuleNotFoundError: No module named 'dice'</code></summary>
 
-The project is not installed in the virtual environment, or you run Python outside it. Run `uv sync` in the root of
-the repo, and run the code with `uv run`, for example `uv run python -m dice`.
+The project is not installed in the virtual environment, or you run Python outside it. In the root of the repo,
+install it, and run the code with `uv run`:
+
+```bash
+uv sync
+uv run python -m dice
+```
 
 </details>
 

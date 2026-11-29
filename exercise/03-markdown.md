@@ -163,7 +163,13 @@ next to it, and the commit below shows when version 1 was written.
 ## Check and commit
 
 `uv run poe check` checks the Python in your Markdown files too, so a code block that is not formatted the way ruff
-wants makes it fail. `uv run poe fix` formats it.
+wants makes it fail. This formats it:
+
+```bash
+uv run poe fix
+```
+
+Then check and commit:
 
 ```bash
 uv run poe check

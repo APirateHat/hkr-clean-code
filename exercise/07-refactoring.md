@@ -86,7 +86,13 @@ easier to see what is wrong while it still is. You should find at least:
 - an `if`/`elif` chain that is a menu in disguise,
 - a function, `receipt`, that does five things.
 
-Run `uv run poe check`: it passes. None of these smells breaks a rule that ruff checks with the settings of this
+Run the check:
+
+```bash
+uv run poe check
+```
+
+It passes. None of these smells breaks a rule that ruff checks with the settings of this
 repo, which is common: the linter finds a certain kind of problem, and a person reading the code finds others.
 
 ## 3. The rhythm
@@ -94,9 +100,17 @@ repo, which is common: the linter finds a certain kind of problem, and a person 
 Each step from now on goes the same way:
 
 1. Make one refactoring, as small as you can.
-2. Run the tests, `uv run poe test` (or `uv run pytest tests/pizzeria`, which is faster).
-3. Green: commit, with the name of the refactoring in the message. Red: undo the change with
-   `git restore src/pizzeria/`, and take a smaller step.
+2. Run the tests of the pizzeria:
+
+   ```bash
+   uv run pytest tests/pizzeria
+   ```
+
+3. Green: commit, with the name of the refactoring in the message. Red: undo the change, and take a smaller step:
+
+   ```bash
+   git restore src/pizzeria/
+   ```
 
 Undo rather than debug. A failing test after a small step means that the step was not what you thought, and it is
 faster to do it again, smaller, than to find out why. The commit messages are of the form
@@ -262,8 +276,13 @@ git push
 git push origin 07-after
 ```
 
-If you made the tag `07-after` before the last commit of your refactoring, move it with `git tag -f 07-after`, and
-push it with `git push -f origin 07-after`.
+If you made the tag `07-after` before the last commit of your refactoring, move it to where you are now, and push it
+again:
+
+```bash
+git tag -f 07-after
+git push -f origin 07-after
+```
 
 ### Verify
 

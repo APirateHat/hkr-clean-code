@@ -81,7 +81,14 @@ when you roll or hold after the game is over, and when you create a game with on
 <summary>Nothing happens in Git Bash when you start <code>uv run python</code></summary>
 
 Some versions of Git Bash cannot run an interactive program directly. Start it through `winpty`, which comes with
-Git Bash: `winpty uv run python`, or `winpty uv run python -m pig_cli` for the game. Or use the terminal in VS Code.
+Git Bash:
+
+```bash
+winpty uv run python              # the interpreter
+winpty uv run python -m pig_cli    # the game
+```
+
+Or use the terminal in VS Code.
 
 </details>
 
@@ -129,9 +136,14 @@ Run the test:
 uv run pytest tests/pig -v
 ```
 
-`-v` lists each test by name, with `PASSED` or `FAILED`. Run only the tests whose names contain a word with `-k`, for
-example `-k goal`. `uv run poe test` runs all the tests; when you choose what to run, call pytest directly, since
-`poe test` is pytest with a name.
+`-v` lists each test by name, with `PASSED` or `FAILED`. Two more ways to run them:
+
+```bash
+uv run pytest tests/pig -v -k goal   # only the tests whose names contain goal
+uv run poe test                      # all the tests in the repo
+```
+
+When you choose what to run, call pytest directly, since `poe test` is pytest with a name.
 
 ## 5. Write the tests of a new game
 
@@ -608,9 +620,14 @@ uv run pytest --cov --cov-report=html
 
 Open `htmlcov/index.html` and click the row `src/pig/game.py` (the report lists every package; the others are for
 later). Green lines are run by a test, red lines are not, and a yellow line is an `if` where the tests only took one
-of the two ways. `uv run poe coverage` shows the same in the terminal, in the row for `src/pig/game.py`: the
-`Missing` column has the lines no test ran, and an arrow such as `55->56` a jump from one line to another that no
-test made.
+of the two ways. This shows the same in the terminal:
+
+```bash
+uv run poe coverage
+```
+
+In the row for `src/pig/game.py`, the `Missing` column has the lines no test ran, and an arrow such as `55->56` a
+jump from one line to another that no test made.
 
 Check that `src/pig/game.py` has 100 % coverage, lines and branches. If it has not, find the red and yellow lines,
 and write the tests that are missing until it has.

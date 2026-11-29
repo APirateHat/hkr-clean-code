@@ -68,7 +68,13 @@ Read `src/quiz/quiz.py` from top to bottom, and `src/quiz/questions.json`. Make 
 These lists are the start of *8 My own refactoring* in your report, and your plan for the refactoring. Keep them,
 for example as notes in `report.md`.
 
-Run `uv run poe check`: it passes. As in 07, the linter does not see what you just found.
+Run the check:
+
+```bash
+uv run poe check
+```
+
+It passes: the linter does not see what you just found.
 
 ## 3. Measure, and mark where you start
 
@@ -154,12 +160,24 @@ What each stand-in does, and the rest of the harness:
 
 Now write one test that plays a whole game, in one category, and answers every question right. Read `questions.json` to
 find the right letters: with no shuffling, a game is the first five questions of the category, with the options in the
-order of the file. Start by printing the output, `print(out)` and `uv run pytest tests/quiz -s`, to see what the game
-does, then turn what you see into asserts: the number of right answers, the points for one of them, the final score, the
-line with the verdict. Check the highscore file too.
+order of the file. Start by printing the output: put `print(out)` in the test, and run it with `-s`, which lets the
+print through:
+
+```bash
+uv run pytest tests/quiz -s
+```
+
+See what the game does, then turn what you see into asserts: the number of right answers, the points for one of them,
+the final score, the line with the verdict. Check the highscore file too.
 
 When it passes, check that it tests something: change a number in `quiz.py`, the bonus for a fast answer for example,
-and see the test go red. Then undo the change with `git restore src/quiz/`. (If the test stays red after the restore,
+and see the test go red. Then undo the change:
+
+```bash
+git restore src/quiz/
+```
+
+(If the test stays red after the restore,
 which can happen when the change and the restore come within the same second, delete `src/quiz/__pycache__` and run it
 again.)
 
