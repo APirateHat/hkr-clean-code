@@ -17,7 +17,20 @@ used in this exercise:
   not decide what is right; you run the code and record the result, bugs included. It is a safety net for changing
   code you did not write and do not fully understand yet.
 - A **seam** is a place where you can change what the code does without editing it there: a parameter, an object
-  passed in, a function the code looks up when it runs. Opening a seam is a small refactoring that lets a test step in.
+  passed in, a function the code looks up when it runs. You have used one already: `PigGame` takes its die from
+  outside, so a test can give it a `FakeDie`, and the rules run with the dice the test decides. Code that calls
+  `random` directly has no such place, and opening a seam is the small refactoring that makes one:
+
+  ```python
+  def roll():  # no seam: a test cannot choose the value
+      return random.randint(1, 6)
+
+
+  def roll(rng=random):  # a seam: a test can pass its own rng
+      return rng.randint(1, 6)
+  ```
+
+  The program does the same as before, since it still gets `random` by default. Only a test passes something else.
 - A **test double** stands in for a real thing in a test (see the table in
   [Unit testing with pytest](../doc/unit-testing.md)). Here a *stub* gives the dice and the answers, and a *spy*
   collects what the game says. The `FakeDie` in the tests of `pig` is, despite its name, a stub too: it gives dice
