@@ -3,7 +3,7 @@
 You get the rules of a small dice game, Pig, as code without any tests. You play it by hand to learn the rules, then
 write the unit tests for it with pytest: one rule per test, the start of a game, the errors, and the edge cases. You
 use the coverage report to find what no test runs yet, and then find out why full coverage does not mean that the
-code is right. It takes about 1.5–2 hours. The exercises after this one build on the same game.
+code is right. It takes about 1.5 to 2 hours. The exercises after this one build on the same game.
 
 ## Background
 
@@ -29,8 +29,8 @@ touched. It cannot tell you whether the tests check the right things.
 
 ## Before you start
 
-You have done [02 Get ready](02-get-ready.md), and your work is committed. Pull the new material, which includes
-the code of this exercise:
+You have done [03 Markdown](03-markdown.md), so `report.md` is in your repo, and your work is committed. Pull the
+new material, which includes the code of this exercise:
 
 ```bash
 git pull --no-edit upstream main
@@ -46,7 +46,7 @@ uv run python -m pig_cli
 ```
 
 Play a game against the computer: `r` to roll, `h` to hold, `Ctrl-C` to quit in the middle. This is a quick version
-of Pig in the terminal, which you come back to in [06](06-hard-to-test-code.md). It has its own copy of the rules.
+of Pig in the terminal, with its own copy of the rules.
 
 ## 2. Play the rules by hand
 
@@ -150,8 +150,14 @@ def test_the_goal_is_100_when_none_is_given():
     pytest.fail("write this test")
 ```
 
-Run the tests: the three new ones fail, with your message. `pytest.fail` marks a test that is not written yet, so
-it cannot pass by mistake. Replace it, one test at a time, with what the test checks, and run the tests after each:
+Run the tests:
+
+```bash
+uv run pytest tests/pig -v
+```
+
+The three new ones fail, with your message. `pytest.fail` marks a test that is not written yet, so it cannot pass by
+mistake. Replace it, one test at a time, with what the test checks, and run the tests after each:
 
 - **The scores start at zero.** What does `game.scores` hold for a new game?
 - **A new game is not over.** Which method of `PigGame` tells you?
@@ -224,7 +230,7 @@ game = PigGame(["Ada", "Bo"], die=FakeDie(5, 1))  # when the test creates its ow
 
 The first roll is then a 5, the second a 1.
 
-Here is the first test of a rule, with a `FakeDie`. Add it to your file and run it:
+Here is the first test of a rule, with a `FakeDie`. Add it to your file:
 
 ```python
 def test_a_roll_adds_to_the_turn_total(game):
@@ -235,7 +241,13 @@ def test_a_roll_adds_to_the_turn_total(game):
     assert game.turn_total == 5
 ```
 
-It has three parts, each separated by an empty line:
+Run the tests:
+
+```bash
+uv run pytest tests/pig -v
+```
+
+The test has three parts, each separated by an empty line:
 
 - **Arrange**: set up what the test needs. The fixture gives the game, and the `FakeDie` decides that the roll is
   a 5.
@@ -271,6 +283,12 @@ that and nothing more. For each test, decide first what the die shows, then what
   fine here: they check the two halves of one rule.
 - **A hold adds the turn total to the score.** A roll, then a hold.
 - **A hold without any roll passes the turn.** No `FakeDie` needed.
+
+Replace `pytest.fail` one test at a time, and run the tests after each:
+
+```bash
+uv run pytest tests/pig -v
+```
 
 Try each on your own first. If you are stuck, compare with a solution:
 
@@ -407,7 +425,7 @@ def test_the_turn_goes_round_to_the_first_player_again(count):
 ```
 
 - The fixture has two players, so the test creates a game of its own, with `count` players.
-- A hold without any roll passes the turn, as your last test showed. How many holds bring the turn back to the first
+- A hold without any roll passes the turn. How many holds bring the turn back to the first
   player?
 
 Try it on your own first. If you are stuck, compare with a solution:
@@ -443,7 +461,11 @@ def test_pig_needs_at_least_two_players():
 ```
 
 The test passes only if the code inside the `with` raises a `ValueError` whose message matches. Add it to your file
-and run it.
+and run the tests:
+
+```bash
+uv run pytest tests/pig -v
+```
 
 ## 11. Write the tests of the errors
 
@@ -578,7 +600,7 @@ fixture, `won_game`, could hold it.
 
 ## 12. Find what no test runs
 
-Make the coverage report in HTML, as in [03 Markdown](03-markdown.md):
+Make the coverage report in HTML:
 
 ```bash
 uv run pytest --cov --cov-report=html

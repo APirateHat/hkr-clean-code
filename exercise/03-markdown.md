@@ -4,7 +4,7 @@ You write a short Markdown document about the `dice` example in your repo: what 
 measurements in a table, a screenshot of its test coverage, and two diagrams. You learn the Markdown you need for
 READMEs and for the report in Assignment 3, and you get to know the example code, the tests and the tools a little
 better on the way. Last, you set up the report itself, so that you can write in it as the course goes. It takes about
-45–60 minutes.
+45 to 60 minutes.
 
 ## Background
 
@@ -90,10 +90,16 @@ uv run pytest --cov --cov-report=html
 ```
 
 Open `htmlcov/index.html` in your browser, click the row `src/dice/dice.py` and take a screenshot of the part that
-shows the lines and their colours (Win+Shift+S on Windows, Cmd+Shift+4 on macOS, lets you select an area). Make the
-directory first, `mkdir img`, save the image as `img/coverage.png` in your repo, and show it under *Test coverage*
-with an alt text that says what it shows, and a caption under it, *Figure 1. …* (see
-[A caption](../doc/markdown.md#a-caption)). Write a sentence on what the report tells you: is there a line no test runs?
+shows the lines and their colours (Win+Shift+S on Windows, Cmd+Shift+4 on macOS, lets you select an area). Make a
+directory for the images in the root of your repo:
+
+```bash
+mkdir img
+```
+
+Save the image as `img/coverage.png`, and show it under *Test coverage* with an alt text that says what it shows, and
+a caption under it, *Figure 1. ...* (see [A caption](../doc/markdown.md#a-caption)). Write a sentence on what the
+report tells you: is there a line no test runs?
 
 ## 6. Two diagrams
 

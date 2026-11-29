@@ -87,8 +87,8 @@ You rolled: 6 5 4 4 4 = 23
 ```
 
 It rolls a hand of five dice and prints them and their sum, and the result is different each time. Keep that in
-mind: how do you write a test for code whose result you cannot know in advance? The tests in this repo show one way,
-and you write one of your own in step 6.
+mind: how do you write a test for code whose result you cannot know in advance? The tests in this repo show one
+way.
 
 Open the repo in your editor (`code .`) and accept the suggested extensions, Python and Ruff. Then find these:
 
@@ -159,9 +159,15 @@ def test_hand_has_five_dice_by_default():
     assert len(Hand().dice) == 5
 ```
 
-Run the tests: they pass. Now check that the test can fail: change the default `count` in `Hand.__init__` to `6` and
-run the tests again. The new test fails and pytest shows you why. Change it back and run them once more. A test you
-have never seen fail might not test anything.
+Run the tests of `dice`:
+
+```bash
+uv run pytest tests/dice -v
+```
+
+They pass. Now check that the test can fail: change the default `count` in `Hand.__init__` to `6` and run the tests
+again, with the same command. The new test fails and pytest shows you why. Change it back and run them once more. A
+test you have never seen fail might not test anything.
 
 Then run the full check before you commit:
 

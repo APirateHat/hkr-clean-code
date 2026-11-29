@@ -2,7 +2,7 @@
 
 You add a new feature to your game of Pig: a computer player that decides when to roll and when to hold. You build
 it test first, in the cycle red, green, refactor, from a test list you are given, and you commit each step so that
-your history shows how you worked. That is how the new feature in Assignment 2 is built. It takes about 1.5–2 hours.
+your history shows how you worked. That is how the new feature in Assignment 2 is built. It takes about 1.5 to 2 hours.
 
 ## Background
 
@@ -54,7 +54,7 @@ uv run poe check                          # lint, format and all the tests: befo
 ```
 
 The mark hides why a test fails, and a typo in the test makes it fail too: that is why you run it without the mark
-first. To see the real failure again later, `uv run pytest tests/pig --runxfail` ignores the mark. In Assignment 2,
+first. To see the real failure again later, run with `--runxfail`, which ignores the mark. In Assignment 2,
 your group's history should show the new feature built the same way: a commit that adds the mark, then a commit that
 removes it with the code.
 
@@ -111,6 +111,7 @@ uv run pytest tests/pig -v
 They pass, as before. Commit:
 
 ```bash
+uv run poe check
 git add tests/pig/
 git commit -m "Refactor: share the fake die through conftest.py"
 ```
@@ -132,6 +133,7 @@ When you are done, they can be used like this:
 
 ```python
 from pig.computer import HoldAt, play_turn
+from pig.game import PigGame
 
 game = PigGame(["Ada", "Bo"])
 play_turn(game, HoldAt(20))  # Ada's turn, played by the computer
@@ -281,12 +283,11 @@ git push
 
 ### Refactor
 
-Look at the code and the test: is there a name to improve, something duplicated? Not yet. Go on to
-the next item.
+Look at the code and the test: is there a name to improve, something duplicated? Not yet. Go on to the next item.
 
 ## 4. Red, green, through the list
 
-Take items 2–7 one at a time, each in its own cycle: write the test, see it fail and read why, mark it and commit
+Take items 2 to 7 one at a time, each in its own cycle: write the test, see it fail and read why, mark it and commit
 red; make it pass, remove the mark and commit green; refactor if there is something to improve, and commit that too.
 Some hints:
 
@@ -372,7 +373,7 @@ git commit -m "Refactor: type hints and docstrings in computer.py"
 
 ## 6. Play a turn
 
-Now `play_turn`, items 8–11, in the same cycle. The tests go at the end of `tests/pig/test_computer.py`, after the
+Now `play_turn`, items 8 to 11, in the same cycle. The tests go at the end of `tests/pig/test_computer.py`, after the
 tests of `HoldAt`, and the code at the end of `src/pig/computer.py`, after the class.
 
 ### Red: write the test
@@ -463,7 +464,7 @@ commit with a message that starts with `Refactor:`. If nothing needs it, go on.
 
 ### The rest of the list
 
-Take items 9–11 in the same way, a test at a time at the end of the file: red with the mark, green without it,
+Take items 9 to 11 in the same way, a test at a time at the end of the file: red with the mark, green without it,
 refactor, a commit each. Item 9 needs `play_turn` to stop on a 1 without holding, since the game has already passed
 the turn to Bo.
 
@@ -484,6 +485,9 @@ def test_a_game_between_two_computer_players_ends():
 
     assert game.scores[game.winner] >= 100
 ```
+
+With `play_turn` done, the test probably passes at once. Then it is not red: commit it without a mark, as a green
+step, and tick off the last item.
 
 ### Which strategy is best?
 

@@ -184,7 +184,7 @@ In VS Code, install two extensions (the Extensions view, `Ctrl+Shift+X`):
 - **Python** (from Microsoft): runs and debugs Python, and finds the tests.
 - **Ruff** (from Astral): shows lint errors as you type and formats the code when you save.
 
-Your exercise repo suggests them when you open it, so you can also wait until the next exercise.
+Your exercise repo suggests them when you open it, so you can also install them then.
 
 ## Try the tools
 
@@ -228,6 +228,20 @@ A short round to see that everything works together.
 
 Git Bash was open during the install. Close all Git Bash windows and open a new one. If it still fails, restart the
 computer, so Windows updates the `PATH`. The installer puts `uv` in `~/.local/bin`; `ls ~/.local/bin` shows it.
+
+</details>
+
+<details>
+<summary>Nothing happens in Git Bash when you start <code>uv run --python 3.13 python</code></summary>
+
+Some versions of Git Bash cannot run an interactive program directly. Start it through `winpty`, which comes with
+Git Bash:
+
+```bash
+winpty uv run --python 3.13 python
+```
+
+Or use the terminal in VS Code.
 
 </details>
 
