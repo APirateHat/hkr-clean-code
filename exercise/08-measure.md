@@ -12,7 +12,7 @@ A *software metric* is a number computed from the code. The tools in this repo g
 |---|---|---|
 | Cyclomatic complexity | `radon cc` | The number of paths through a function: each `if`, loop, `and` and `or` adds one. Roughly how many tests it takes to run every path |
 | Cognitive complexity | `complexipy` | How hard a function is for a person to follow: like cyclomatic complexity, but nesting costs more |
-| Maintainability index | `radon mi` | One number per file, 0–100, computed from the lines, the cyclomatic complexity and the Halstead volume (the number of operators and operands), with a bonus for comments |
+| Maintainability index | `radon mi` | One number per file, 0 to 100, computed from the lines, the cyclomatic complexity and the Halstead volume (the number of operators and operands), with a bonus for comments |
 | Raw size | `radon raw` | Lines: all (LOC), lines of code (SLOC), logical lines (LLOC), comments, blank lines |
 | Coverage | `pytest --cov` | The lines and branches the tests run |
 | Lint warnings | `ruff check` | Breaks of the rules selected in `pyproject.toml` |
@@ -24,7 +24,7 @@ A metric is a *proxy*: it counts something that is easy to count, in the hope th
 hard to count, such as how easy the code is to understand and to change. Most of the time it does. But the economist
 Charles Goodhart noticed a pattern, often quoted as **Goodhart's law**: *"When a measure becomes a target, it ceases
 to be a good measure."* Once people are rewarded for a number, they find ways to move the number that do nothing for
-the thing it was meant to follow. You will try some of them in step 5.
+the thing it was meant to follow. You will try some of them on your receipt.
 
 ## Before you start
 
@@ -211,9 +211,9 @@ The metrics are still useful, when you use them the right way:
 - **Put them next to what you saw,** when you read the code and changed it. When the numbers and your experience
   agree, that is evidence. When they disagree, find out why: that is often the most interesting thing to write about.
 
-In Assignment 3, part *4 Results* of your report is a table like yours, of your own refactoring and of your group's
-code, with the commands and the tags that repeat it. Part *6 Discussion* is where you weigh the numbers against your
-experience and the literature, the way you did in steps 4 and 5.
+In Assignment 3, your report has tables like this one: *8 My own refactoring* measures your refactoring before and
+after, and *6 Metrics* uses the numbers of your group's code too, with the commands and the tags that repeat them.
+*6 Metrics* is also where you weigh the numbers against your experience and the literature.
 
 ## 7. Your findings on metrics
 
