@@ -122,8 +122,9 @@ Say what your own part was, and what you would do differently in the next group 
 
 ### 8 My own refactoring (about a page)
 
-A small refactoring of your own, in this repo: a piece of code you put under test and made cleaner. Not large, but
-complete:
+A small refactoring of your own, in this repo: a piece of code you put under test and made cleaner, for example a
+part of the quiz from [09 Assignment 3](../exercise/09-assignment-3.md), one function or one path through the game.
+Not large, but complete:
 
 - The code before, and what made it hard to read, test or change, named with the code smells from 07.
 - The tests you put around it first, and how you checked that they test something.

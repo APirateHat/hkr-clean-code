@@ -195,7 +195,9 @@ assignment goes on. When you write a second test file, move the fixture to `test
 
 This exercise stops here; the rest is Assignment 3. Read the assignment in Canvas, *Assignment 3: Sustainable
 Programming*, and [Writing the report for Assignment 3](../doc/writing-the-report.md), which explains each part of
-the report and the criteria it is graded against. In short, the work goes on in the order you know:
+the report and the criteria it is graded against. For grade 3, a part of the quiz is enough, one function or one
+path through the game; the whole quiz is an optional part for grade 4 and 5. In short, the work goes on in the order
+you know:
 
 1. **More characterisation tests,** until every path you are going to change is pinned down. When a test pins down a
    bug, say so in its name or a comment: the test describes what the code does, not what it should do.
