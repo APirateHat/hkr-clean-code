@@ -180,6 +180,10 @@ names are worth knowing:
 | **Mock** | Expects certain calls, and the test checks them | `unittest.mock.Mock` with `assert_called_once_with(...)` |
 | **Fake** | A working but simpler implementation | A dictionary instead of a database |
 
+In everyday speech the names are used loosely: "mock" and "fake" often mean any test double. The `FakeDie` in the
+tests of `pig` is, despite its name, a stub: it returns dice values given in advance, and nothing checks how it was
+called.
+
 Python's standard library has `unittest.mock` (`Mock`, `MagicMock`, `patch`), which can play any of these roles.
 Use it with care: a test full of mocks checks how the code calls things, which is implementation, and breaks when you
 refactor. Prefer stubs and fakes that you pass in, and check results rather than calls.

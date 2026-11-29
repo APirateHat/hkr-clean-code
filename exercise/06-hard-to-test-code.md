@@ -20,7 +20,8 @@ used in this exercise:
   passed in, a function the code looks up when it runs. Opening a seam is a small refactoring that lets a test step in.
 - A **test double** stands in for a real thing in a test (see the table in
   [Unit testing with pytest](../doc/unit-testing.md)). Here a *stub* gives the dice and the answers, and a *spy*
-  collects what the game says.
+  collects what the game says. The `FakeDie` in the tests of `pig` is, despite its name, a stub too: it gives dice
+  values decided in advance.
 - **`monkeypatch`** replaces something from the outside, for one test, without changing the code: a function in a
   module, `sys.stdin`. **Dependency injection** changes the code so that it gets what it depends on as a parameter,
   and the test passes its own. The first works on any code, today. The second needs a refactoring, and gives simpler
