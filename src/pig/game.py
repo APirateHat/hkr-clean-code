@@ -12,6 +12,15 @@ class PigGame:
     whose score reaches the goal wins, and the game is over.
     """
 
+    #What to test:
+
+    #New game, starting player, score amount and goal amount(cant be negative)
+    #Player rolls a 1
+    #Dice roll with fixed values
+    #Player hold
+    #Check for winner
+    #Player Switch
+
     def __init__(self, players: list[str], goal: int = 100, die: Die | None = None) -> None:
         if len(players) < 2:
             raise ValueError(f"Pig needs at least 2 players, got {len(players)}")
