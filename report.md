@@ -1,10 +1,10 @@
 # My view on clean code: *a title of your own*
 
 - **Name:** *Anton Bjäreborn*
-- **Email:** *your email*
-- **Education program:** *System Development*
+- **Email:** *anton.bjareborn0157@stud.hkr.se*
+- **Education program:** *Software Development*
 - **Group in Assignment 2:** *Group 7*
-[Repo]RepoLink
+[Repo](https://github.com/johannaidaa/group13_assignment2)
 - **Video:** *link to your video, 5 to 7 minutes*
 
 ## 1 What I think clean code is, version 1
