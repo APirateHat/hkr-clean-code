@@ -16,7 +16,7 @@ def test_the_first_player_starts(game):
 
 
 def test_the_scores_start_at_zero(game):
-    assert game.scores == 0
+    assert game.scores == {"Ada":0, "Bo":0}
 
 
 def test_a_new_game_is_not_over(game):
