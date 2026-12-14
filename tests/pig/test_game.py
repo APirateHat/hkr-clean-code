@@ -11,6 +11,11 @@ def game():
     return PigGame(["Ada", "Bo"], goal=20)
 
 
+@pytest.fixture
+def game2():
+    """A two-player game with a low goal, so that a few rolls can win it."""
+    return PigGame(["Ada", "Bo"])
+
 def test_the_first_player_starts(game):
     assert game.player == "Ada"
 
@@ -23,5 +28,5 @@ def test_a_new_game_is_not_over(game):
     assert game.is_over() == False
 
 
-def test_the_goal_is_100_when_none_is_given():
-    assert game.goal == 100
+def test_the_goal_is_100_when_none_is_given(game2):
+    assert game2.goal == 100
