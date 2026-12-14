@@ -13,3 +13,15 @@ def game():
 
 def test_the_first_player_starts(game):
     assert game.player == "Ada"
+
+
+def test_the_scores_start_at_zero(game):
+    pytest.fail("write this test")
+
+
+def test_a_new_game_is_not_over(game):
+    pytest.fail("write this test")
+
+
+def test_the_goal_is_100_when_none_is_given():
+    pytest.fail("write this test")
