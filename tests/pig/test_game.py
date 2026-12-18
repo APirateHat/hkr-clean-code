@@ -45,9 +45,17 @@ def test_a_roll_adds_to_the_turn_total(game):
 
     assert game.turn_total == 5
 
-
+#Roll dice twice and then check result
 def test_rolls_add_up_during_a_turn(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(5)
+
+    game.roll()
+
+    game.die = FakeDie(3)
+
+    game.roll()
+
+    assert game.turn_total == 8
 
 
 def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
