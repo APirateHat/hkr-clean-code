@@ -21,11 +21,6 @@ def game():
     return PigGame(["Ada", "Bo"], goal=20)
 
 
-# @pytest.fixture
-# def game2():
-#     """A two-player game with a low goal, so that a few rolls can win it."""
-#     return PigGame(["Ada", "Bo"])
-
 def test_the_first_player_starts(game):
     assert game.player == "Ada"
 
@@ -42,3 +37,27 @@ def test_the_goal_is_100_when_none_is_given():
     game = PigGame(["Ada", "Bo"])
 
     assert game.goal == 100
+
+def test_a_roll_adds_to_the_turn_total(game):
+    game.die = FakeDie(5)
+
+    game.roll()
+
+    assert game.turn_total == 5
+
+
+def test_rolls_add_up_during_a_turn(game):
+    pytest.fail("write this test")
+
+
+def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
+    pytest.fail("write this test")
+
+
+def test_a_hold_adds_the_turn_total_to_the_score(game):
+    pytest.fail("write this test")
+
+
+def test_a_hold_without_any_roll_passes_the_turn(game):
+    pytest.fail("write this test")
+
