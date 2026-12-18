@@ -59,7 +59,16 @@ def test_rolls_add_up_during_a_turn(game):
 
 
 def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(5)
+
+    game.roll()
+
+    game.die = FakeDie(1)
+
+    game.roll()
+
+    assert game.turn_total == 0
+    assert game.player == "Bo"
 
 
 def test_a_hold_adds_the_turn_total_to_the_score(game):
