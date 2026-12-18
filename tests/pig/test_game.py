@@ -81,5 +81,6 @@ def test_a_hold_adds_the_turn_total_to_the_score(game):
 
 
 def test_a_hold_without_any_roll_passes_the_turn(game):
-    pytest.fail("write this test")
+    game.hold()
+    assert game.player == "Bo"
 
