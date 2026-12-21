@@ -119,7 +119,8 @@ def test_the_goal_must_be_at_least_1():
 
 
 def test_a_goal_of_1_is_allowed():
-    pytest.fail("write this test")
+    game = PigGame(["P1", "P2"], goal=1)
+    assert game.goal == 1
 
 
 def test_no_roll_after_the_game_is_over(game):
