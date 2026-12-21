@@ -30,7 +30,28 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 ### What I did
 
+I added tests according to the exercise. Here I test when the player loses a turn it should pass the turn to the other player [25db120
+](https://github.com/APirateHat/hkr-clean-code/commit/25db120bf0fadb2b5f5821b85452385d7f961f65). Two players "Ada" and "Bo" are playing, Ada loses her turn and it should pass over to Bo. The test passes which shows that it does.
+
+Tests seem to be a good way to find unintended behaviour, but that also is dependant on actually writing the correct test cases. 
+
+If you want to keep a certain behaviour while still changing the code I can see how tests are very useful.
+
+**Coverage ran the line with the bug, and both of its branches. Why did that not find it?**
+
+I assume it was because the method was covered in a different test case. Coverage doesn't check for all cases because it wouldn't know them.
+
+**What does 100 % coverage tell you, and what does it not? Is a low coverage more or less informative than a high?**
+
+Coverage tells you which methods have test cases but won't tell you more than that which makes 100% basically as informative as 0%. It does give some kind of metric which might be useful which I'm unaware of at this time.
+
+**Which other edges of the rules would you test: a hold with a turn total of zero, a goal of 1?**
+
+Why not both?
+
 ### An open question
+
+Wouldn't test driven development be useless if you haven't found the correct cases to test?
 
 ### What I think now
 
