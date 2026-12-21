@@ -88,3 +88,15 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
     assert game.turn_total == value
 
 
+@pytest.mark.parametrize("count", [2, 3, 4])
+def test_the_turn_goes_round_to_the_first_player_again(count):
+    players = [f"P{n}" for n in range(1, count + 1)]
+    game = PigGame(players)
+    for _ in range(count):
+        game.hold()
+
+    assert game.player == "P2"
+
+
+
+
