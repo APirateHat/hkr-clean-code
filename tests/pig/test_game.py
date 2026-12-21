@@ -124,8 +124,20 @@ def test_a_goal_of_1_is_allowed():
 
 
 def test_no_roll_after_the_game_is_over(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(6,6,6,6)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.roll()
 
 
 def test_no_hold_after_the_game_is_over(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(6,6,6,6)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+    
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.hold()
