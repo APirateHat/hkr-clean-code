@@ -95,7 +95,7 @@ def test_the_turn_goes_round_to_the_first_player_again(count):
     for _ in range(count):
         game.hold()
 
-    assert game.player == "P2"
+    assert game.player == "P1"
 
 
 
