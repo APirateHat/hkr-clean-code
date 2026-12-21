@@ -103,3 +103,26 @@ def test_pig_needs_at_least_two_players():
         PigGame(["Ada"])
 
 
+def test_pig_needs_at_least_two_players_also_with_none():
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame([])
+
+
+def test_the_players_need_different_names():
+    pytest.fail("write this test")
+
+
+def test_the_goal_must_be_at_least_1():
+    pytest.fail("write this test")
+
+
+def test_a_goal_of_1_is_allowed():
+    pytest.fail("write this test")
+
+
+def test_no_roll_after_the_game_is_over(game):
+    pytest.fail("write this test")
+
+
+def test_no_hold_after_the_game_is_over(game):
+    pytest.fail("write this test")
