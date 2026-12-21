@@ -98,5 +98,8 @@ def test_the_turn_goes_round_to_the_first_player_again(count):
     assert game.player == "P1"
 
 
+def test_pig_needs_at_least_two_players():
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame(["Ada"])
 
 
