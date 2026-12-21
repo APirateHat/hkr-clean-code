@@ -38,12 +38,6 @@ def test_the_goal_is_100_when_none_is_given():
 
     assert game.goal == 100
 
-def test_a_roll_adds_to_the_turn_total(game):
-    game.die = FakeDie(5)
-
-    game.roll()
-
-    assert game.turn_total == 5
 
 #Roll dice twice and then check result
 def test_rolls_add_up_during_a_turn(game):
@@ -83,4 +77,14 @@ def test_a_hold_adds_the_turn_total_to_the_score(game):
 def test_a_hold_without_any_roll_passes_the_turn(game):
     game.hold()
     assert game.player == "Bo"
+
+
+@pytest.mark.parametrize("value", [2, 3, 4, 5, 6])
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
+    game.die = FakeDie(value)
+
+    game.roll()
+
+    assert game.turn_total == value
+
 
