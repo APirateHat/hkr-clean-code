@@ -51,3 +51,27 @@ def test_limit_is_20_by_default():
     strategy = HoldAt()
 
     assert strategy.limit == 20
+
+def test_limit_can_be_chosen_hold_10_holds_at_10():
+    pass
+
+def test_holds_below_the_limit_when_holding_wins_the_game():
+    pass
+
+def test_rolls_when_holding_is_one_short_of_winning():
+    pass
+
+def test_rolls_until_the_strategy_holds_then_holds():
+    pass
+
+def test_stops_on_a_1():
+    pass
+
+def test_returns_the_values_it_rolled():
+    pass
+
+def can_win_the_game():
+    pass
+
+def test_two_computer_players_play_a_whole_game_to_the_end():
+    pass
