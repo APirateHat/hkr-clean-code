@@ -44,3 +44,10 @@ def test_hold_at_20_rolls_when_the_turn_total_is_19_and_holds_at_25(game):
     game.turn_total = 25
 
     assert strategy.wants_to_roll(game)
+
+
+@pytest.mark.xfail(strict=True, reason="No default value assigned yet")
+def test_limit_is_20_by_default():
+    strategy = HoldAt()
+
+    assert strategy.limit == 20
